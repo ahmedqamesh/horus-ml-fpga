@@ -1,0 +1,82 @@
+================================================================
+== Design Size Report
+================================================================
+
+* Total Instructions per Compilation Phase
++---------------+----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Phase         | Step                       | Instructions | Description                                                                            |
++---------------+----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Compile/Link  |                            |  25,272      | After all functions are compiled and linked into a single design                       |
+|               |                            |              |                                                                                        |
+| Unroll/Inline |                            |              | After user unroll and inline pragmas are applied                                       |
+|               | (1) unroll                 | 238,570 *    | user unroll pragmas are applied                                                        |
+|               | (2) simplification         |  69,957      | simplification of applied user unroll pragmas                                          |
+|               | (3) inline                 |  69,415      | user inline pragmas are applied                                                        |
+|               | (4) simplification         |  68,633      | simplification of applied user inline pragmas                                          |
+|               |                            |              |                                                                                        |
+| Array/Struct  |                            |              | After user array partition and struct aggregate/disaggregate pragmas are applied       |
+|               | (1) array partition        |  42,260      | user array partition pragmas are applied                                               |
+|               | (2) simplification         |  17,288      | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
+|               | (3) aggregate/disaggregate |  17,288      | user struct aggregate/disaggregate pragmas are applied                                 |
+|               | (4) array reshape          |  11,164      | apply array reshape pragmas                                                            |
+|               | (5) access patterns        |  11,022      | array access pattern optmizations                                                      |
+|               |                            |              |                                                                                        |
+| Performance   |                            |              | After transformations are applied to meet performance pragma targets                   |
+|               | (1) loop simplification    |  10,062      | loop and instruction simplification                                                    |
+|               | (2) parallelization        |   9,840      | loops are unrolled or pipelined to meet performance targets                            |
+|               | (3) array partition        |   9,646      | arrays are partitioned to meet performance targets                                     |
+|               | (4) simplification         |   9,646      | simplification of design after performance transformations                             |
+|               |                            |              |                                                                                        |
+| HW Transforms |                            |              | After hardware transfomations                                                          |
+|               | (1) lowering               |   9,556      | initial conversion to HW specific instructions                                         |
+|               | (2) optimizations          |   9,531      | high level synthesis optimizations                                                     |
++---------------+----------------------------+--------------+----------------------------------------------------------------------------------------+
+    * - Exceeded design size warning message threshold
+
+* Instructions per Function for each Compilation Phase
++---------------------------------------+-------------------------+--------------+------------------+------------------+-------------+---------------+
+| Function                              | Location                | Compile/Link | Unroll/Inline    | Array/Struct     | Performance | HW Transforms |
++---------------------------------------+-------------------------+--------------+------------------+------------------+-------------+---------------+
+| + myproject                           | myproject.cpp:7         | 25,272       | 68,633           | 11,022           | 9,646       | 9,531         |
+|    q_dense_iq<ap_fixed<13, 10, ...    | nnet_code_gen.h:27      | 2,603        |                  |                  |             |               |
+|  + dense<ap_fixed<12, 10, (ap_q...    | nnet_dense.h:41         |   658        |                  |                  |             |               |
+|   + dense                             | nnet_dense.h:50         |   656        |                  |                  |             |               |
+|    + dense_latency<ap_fixed<12, 1...  | nnet_dense_latency.h:13 |   654        |                  |                  |             |               |
+|       product                         | nnet_mult.h:70          |   141        |                  |                  |             |               |
+|       cast<ap_fixed<12, 10, (ap_q_... | nnet_mult.h:110         |    59        |                  |                  |             |               |
+|    relu<ap_fixed<14, 12, (ap_q_...    | nnet_activation.h:39    |   228        |   447            |   321            |  257        |               |
+|    q_dense_1_iq<ap_fixed<11, 9,...    | nnet_code_gen.h:49      | 9,412        |                  |                  |             |               |
+|  + dense<ap_fixed<10, 9, (ap_q_...    | nnet_dense.h:41         |   646        |                  |                  |             |               |
+|   + dense                             | nnet_dense.h:50         |   644        |                  |                  |             |               |
+|    + dense_latency<ap_fixed<10, 9...  | nnet_dense_latency.h:13 |   642        |                  |                  |             |               |
+|       product                         | nnet_mult.h:70          |   141        |                  |                  |             |               |
+|       cast<ap_fixed<10, 9, (ap_q_m... | nnet_mult.h:110         |    59        |                  |                  |             |               |
+|    relu<ap_fixed<14, 11, (ap_q_...    | nnet_activation.h:39    |   228        |   223            |   161            |  129        |               |
+|    q_dense_2_iq<ap_fixed<11, 8,...    | nnet_code_gen.h:119     | 4,723        |                  |                  |             |               |
+|  + dense<ap_fixed<10, 8, (ap_q_...    | nnet_dense.h:41         |   595        |                  |                  |             |               |
+|   + dense                             | nnet_dense.h:50         |   593        |                  |                  |             |               |
+|    + dense_latency<ap_fixed<10, 8...  | nnet_dense_latency.h:13 |   591        |                  |                  |             |               |
+|       product                         | nnet_mult.h:70          |   141        |                  |                  |             |               |
+|       cast<ap_fixed<10, 8, (ap_q_m... | nnet_mult.h:110         |    59        |                  |                  |             |               |
+|    relu<ap_fixed<15, 10, (ap_q_...    | nnet_activation.h:39    |   228        |   223            |   161            |  129        |  130          |
+|    q_dense_3_iq<ap_fixed<12, 7,...    | nnet_code_gen.h:157     | 5,253        |                  |                  |             |               |
+|  + dense<ap_fixed<11, 7, (ap_q_...    | nnet_dense.h:41         |   602        |                  |                  |             |               |
+|   + dense                             | nnet_dense.h:50         |   600        |                  |                  |             |               |
+|    + dense_latency<ap_fixed<11, 7...  | nnet_dense_latency.h:13 |   598        |                  |                  |             |               |
+|       product                         | nnet_mult.h:70          |   141        |                  |                  |             |               |
+|       cast<ap_fixed<11, 7, (ap_q_m... | nnet_mult.h:110         |     3        |                  |                  |             |               |
+|  + dense_latency<ap_fixed<12, 1...    | nnet_dense_latency.h:13 |              | 16,134           | 1,684            | 1,256       |               |
+|     cast<ap_fixed<12, 10, (ap_q_...   | nnet_mult.h:110         |              |   256 (64 calls) |   256 (64 calls) |             |               |
+|    dense_latency<ap_fixed<10, 9...    | nnet_dense_latency.h:13 |              | 31,526           | 3,390            | 2,944       |               |
+|    dense_latency<ap_fixed<10, 8...    | nnet_dense_latency.h:13 |              | 15,900           | 2,302            | 2,112       | 2,113         |
+|    dense_latency<ap_fixed<11, 7...    | nnet_dense_latency.h:13 |              | 2,501            | 1,235            | 1,203       | 1,204         |
++---------------------------------------+-------------------------+--------------+------------------+------------------+-------------+---------------+
+
+* Design Size Message Settings
++---------------------------------------------+--------+------------------------------------------------------------------+
+| Message Setting                             | Value  | Description                                                      |
++---------------------------------------------+--------+------------------------------------------------------------------+
+| config_compile -design_size_maximum_warning | 100000 | Show a warning when total design instructions exceeds this value |
++---------------------------------------------+--------+------------------------------------------------------------------+
+
+

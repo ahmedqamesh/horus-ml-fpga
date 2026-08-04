@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Aug  2 16:40:20 2026
+# Process ID         : 3586848
+# Current directory  : /home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.runs/impl_1
+# Command line       : vivado -log bd_0_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source bd_0_wrapper.tcl -notrace
+# Log file           : /home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.runs/impl_1/bd_0_wrapper.vdi
+# Journal file       : /home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.runs/impl_1/vivado.jou
+# Running On         : aq-21me000tge
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.4 LTS
+# Processor Detail   : AMD Ryzen 7 PRO 8840HS w/ Radeon 780M Graphics
+# CPU Frequency      : 2087.586 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 62817 MB
+# Swap memory        : 10486 MB
+# Total Virtual      : 73304 MB
+# Available Virtual  : 50430 MB
+#-----------------------------------------------------------
+source bd_0_wrapper.tcl -notrace

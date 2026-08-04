@@ -1,0 +1,52 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'myproject'" level="0">
+<item name = "Date">Sun Aug  2 14:30:44 2026
+</item>
+<item name = "Version">2025.2 (Build 6295257 on Nov 14 2025)</item>
+<item name = "Project">pitaya_hls_component</item>
+<item name = "Solution">hls (Vivado IP Flow Target)</item>
+<item name = "Product family">zynq</item>
+<item name = "Target device">xc7z010-clg400-1</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">5.00 ns, 6.950 ns, 1.35 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">46, 46, 0.320 us, 0.320 us, 1, 1, yes</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+<column name="grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301">dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s, 5, 5, 25.000 ns, 25.000 ns, 1, 1, yes</column>
+<column name="call_ret2_relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s_fu_321">relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s, 0, 0, 0 ns, 0 ns, 1, 1, yes</column>
+<column name="grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378">dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s, 9, 9, 62.550 ns, 62.550 ns, 1, 1, yes</column>
+<column name="call_ret4_relu_ap_fixed_14_11_5_3_0_ap_fixed_11_8_5_3_0_relu_config7_s_fu_435">relu_ap_fixed_14_11_5_3_0_ap_fixed_11_8_5_3_0_relu_config7_s, 0, 0, 0 ns, 0 ns, 1, 1, yes</column>
+<column name="grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466">dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s, 9, 9, 62.550 ns, 62.550 ns, 1, 1, yes</column>
+<column name="call_ret_relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s_fu_497">relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s, 0, 0, 0 ns, 0 ns, 1, 1, yes</column>
+<column name="grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533">dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s, 9, 9, 62.550 ns, 62.550 ns, 1, 1, yes</column>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+</profile>

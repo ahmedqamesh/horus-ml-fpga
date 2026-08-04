@@ -1,0 +1,296 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Aug  3 23:54:31 2026
+# Process ID         : 626234
+# Current directory  : /home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.runs/pitaya_ml_bd_rst_ps7_0_50M_0_synth_1
+# Command line       : vivado -log pitaya_ml_bd_rst_ps7_0_50M_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source pitaya_ml_bd_rst_ps7_0_50M_0.tcl
+# Log file           : /home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.runs/pitaya_ml_bd_rst_ps7_0_50M_0_synth_1/pitaya_ml_bd_rst_ps7_0_50M_0.vds
+# Journal file       : /home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.runs/pitaya_ml_bd_rst_ps7_0_50M_0_synth_1/vivado.jou
+# Running On         : aq-21me000tge
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.4 LTS
+# Processor Detail   : AMD Ryzen 7 PRO 8840HS w/ Radeon 780M Graphics
+# CPU Frequency      : 3967.631 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 62817 MB
+# Swap memory        : 10486 MB
+# Total Virtual      : 73304 MB
+# Available Virtual  : 47324 MB
+#-----------------------------------------------------------
+source pitaya_ml_bd_rst_ps7_0_50M_0.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/aq/git/horus-ml-fpga/sources/ip_repo'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/aq/installations/xilinx_2025/2025.2/data/ip'.
+Command: synth_design -top pitaya_ml_bd_rst_ps7_0_50M_0 -part xc7z010clg400-1 -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Device 21-403] Loading part xc7z010clg400-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 626701
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2322.359 ; gain = 483.695 ; free physical = 9254 ; free virtual = 36323
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'pitaya_ml_bd_rst_ps7_0_50M_0' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ip/pitaya_ml_bd_rst_ps7_0_50M_0/synth/pitaya_ml_bd_rst_ps7_0_50M_0.vhd:74]
+	Parameter C_FAMILY bound to: zynq - type: string 
+	Parameter C_EXT_RST_WIDTH bound to: 4 - type: integer 
+	Parameter C_AUX_RST_WIDTH bound to: 4 - type: integer 
+	Parameter C_EXT_RESET_HIGH bound to: 1'b0 
+	Parameter C_AUX_RESET_HIGH bound to: 1'b0 
+	Parameter C_NUM_BUS_RST bound to: 1 - type: integer 
+	Parameter C_NUM_PERP_RST bound to: 1 - type: integer 
+	Parameter C_NUM_INTERCONNECT_ARESETN bound to: 1 - type: integer 
+	Parameter C_NUM_PERP_ARESETN bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'proc_sys_reset' declared at '/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1243' bound to instance 'U0' of component 'proc_sys_reset' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ip/pitaya_ml_bd_rst_ps7_0_50M_0/synth/pitaya_ml_bd_rst_ps7_0_50M_0.vhd:139]
+INFO: [Synth 8-638] synthesizing module 'proc_sys_reset' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1302]
+	Parameter INIT bound to: 1'b1 
+INFO: [Synth 8-113] binding component instance 'FDRE_inst' to cell 'FDRE' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1371]
+	Parameter INIT bound to: 1'b1 
+INFO: [Synth 8-113] binding component instance 'FDRE_BSR' to cell 'FDRE' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1387]
+	Parameter INIT bound to: 1'b0 
+INFO: [Synth 8-113] binding component instance 'FDRE_BSR_N' to cell 'FDRE' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1413]
+	Parameter INIT bound to: 1'b1 
+INFO: [Synth 8-113] binding component instance 'FDRE_PER' to cell 'FDRE' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1436]
+	Parameter INIT bound to: 1'b0 
+INFO: [Synth 8-113] binding component instance 'FDRE_PER_N' to cell 'FDRE' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1460]
+INFO: [Synth 8-638] synthesizing module 'lpf' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:821]
+INFO: [Synth 8-3491] module 'SRL16' declared at '/home/aq/installations/xilinx_2025/2025.2/Vivado/scripts/rt/data/unisim_comp.v:165318' bound to instance 'POR_SRL_I' of component 'SRL16' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:873]
+INFO: [Synth 8-6157] synthesizing module 'SRL16' [/home/aq/installations/xilinx_2025/2025.2/Vivado/scripts/rt/data/unisim_comp.v:165318]
+INFO: [Synth 8-6155] done synthesizing module 'SRL16' (0#1) [/home/aq/installations/xilinx_2025/2025.2/Vivado/scripts/rt/data/unisim_comp.v:165318]
+	Parameter DEST_SYNC_FF bound to: 4 - type: integer 
+	Parameter INIT_SYNC_FF bound to: 0 - type: integer 
+	Parameter SIM_ASSERT_CHK bound to: 0 - type: integer 
+	Parameter SRC_INPUT_REG bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_cdc_single' declared at '/home/aq/installations/xilinx_2025/2025.2/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152' bound to instance 'ACT_LO_EXT' of component 'xpm_cdc_single' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:968]
+INFO: [Synth 8-6157] synthesizing module 'xpm_cdc_single' [/home/aq/installations/xilinx_2025/2025.2/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_cdc_single' (0#1) [/home/aq/installations/xilinx_2025/2025.2/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152]
+	Parameter DEST_SYNC_FF bound to: 4 - type: integer 
+	Parameter INIT_SYNC_FF bound to: 0 - type: integer 
+	Parameter SIM_ASSERT_CHK bound to: 0 - type: integer 
+	Parameter SRC_INPUT_REG bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_cdc_single' declared at '/home/aq/installations/xilinx_2025/2025.2/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152' bound to instance 'ACT_LO_AUX' of component 'xpm_cdc_single' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1015]
+INFO: [Synth 8-256] done synthesizing module 'lpf' (0#1) [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:821]
+INFO: [Synth 8-638] synthesizing module 'sequence_psr' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:304]
+INFO: [Synth 8-638] synthesizing module 'upcnt_n' [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:126]
+INFO: [Synth 8-256] done synthesizing module 'upcnt_n' (0#1) [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:126]
+INFO: [Synth 8-256] done synthesizing module 'sequence_psr' (0#1) [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:304]
+INFO: [Synth 8-256] done synthesizing module 'proc_sys_reset' (0#1) [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ipshared/9438/hdl/proc_sys_reset_v5_0_vh_rfs.vhd:1302]
+INFO: [Synth 8-256] done synthesizing module 'pitaya_ml_bd_rst_ps7_0_50M_0' (0#1) [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ip/pitaya_ml_bd_rst_ps7_0_50M_0/synth/pitaya_ml_bd_rst_ps7_0_50M_0.vhd:74]
+INFO: [Synth 8-7129] Port src_clk in module xpm_cdc_single is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2413.297 ; gain = 574.633 ; free physical = 8291 ; free virtual = 35361
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2428.141 ; gain = 589.477 ; free physical = 8245 ; free virtual = 35315
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2428.141 ; gain = 589.477 ; free physical = 8245 ; free virtual = 35315
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2434.078 ; gain = 0.000 ; free physical = 8183 ; free virtual = 35253
+INFO: [Netlist 29-17] Analyzing 1 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ip/pitaya_ml_bd_rst_ps7_0_50M_0/pitaya_ml_bd_rst_ps7_0_50M_0_ooc.xdc] for cell 'U0'
+Finished Parsing XDC File [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ip/pitaya_ml_bd_rst_ps7_0_50M_0/pitaya_ml_bd_rst_ps7_0_50M_0_ooc.xdc] for cell 'U0'
+Parsing XDC File [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ip/pitaya_ml_bd_rst_ps7_0_50M_0/pitaya_ml_bd_rst_ps7_0_50M_0_board.xdc] for cell 'U0'
+Finished Parsing XDC File [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.gen/sources_1/bd/pitaya_ml_bd/ip/pitaya_ml_bd_rst_ps7_0_50M_0/pitaya_ml_bd_rst_ps7_0_50M_0_board.xdc] for cell 'U0'
+Parsing XDC File [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.runs/pitaya_ml_bd_rst_ps7_0_50M_0_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.runs/pitaya_ml_bd_rst_ps7_0_50M_0_synth_1/dont_touch.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/aq/installations/xilinx_2025/2025.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_single.tcl]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/pitaya_ml_bd_rst_ps7_0_50M_0_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/pitaya_ml_bd_rst_ps7_0_50M_0_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+INFO: [Project 1-1714] 2 XPM XDC files have been applied to the design.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2535.879 ; gain = 0.000 ; free physical = 7616 ; free virtual = 34689
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1 instances were transformed.
+  SRL16 => SRL16E: 1 instance 
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2535.914 ; gain = 0.000 ; free physical = 7607 ; free virtual = 34679
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 2535.914 ; gain = 697.250 ; free physical = 6660 ; free virtual = 33737
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z010clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 2543.883 ; gain = 705.219 ; free physical = 6660 ; free virtual = 33737
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 2543.883 ; gain = 705.219 ; free physical = 6660 ; free virtual = 33737
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2543.883 ; gain = 705.219 ; free physical = 6656 ; free virtual = 33735
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input    6 Bit       Adders := 1     
++---Registers : 
+	                6 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 3     
+	                1 Bit    Registers := 14    
++---Muxes : 
+	   2 Input    6 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 80 (col length:40)
+BRAMs: 120 (col length: RAMB18 40 RAMB36 20)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7129] Port src_clk in module xpm_cdc_single is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 2543.883 ; gain = 705.219 ; free physical = 6594 ; free virtual = 33680
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 2594.883 ; gain = 756.219 ; free physical = 6460 ; free virtual = 33547
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 2595.883 ; gain = 757.219 ; free physical = 6452 ; free virtual = 33539
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 2623.930 ; gain = 785.266 ; free physical = 6413 ; free virtual = 33500
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 2791.742 ; gain = 953.078 ; free physical = 5479 ; free virtual = 32567
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 2791.742 ; gain = 953.078 ; free physical = 5479 ; free virtual = 32567
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 2791.742 ; gain = 953.078 ; free physical = 5479 ; free virtual = 32567
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 2791.742 ; gain = 953.078 ; free physical = 5479 ; free virtual = 32567
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 2791.742 ; gain = 953.078 ; free physical = 5479 ; free virtual = 32567
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 2791.742 ; gain = 953.078 ; free physical = 5479 ; free virtual = 32567
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+------+------+
+|      |Cell  |Count |
++------+------+------+
+|1     |LUT1  |     5|
+|2     |LUT2  |     9|
+|3     |LUT3  |     1|
+|4     |LUT4  |     6|
+|5     |LUT5  |     3|
+|6     |LUT6  |     1|
+|7     |SRL16 |     1|
+|8     |FDRE  |    36|
+|9     |FDSE  |     4|
++------+------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 2791.742 ; gain = 953.078 ; free physical = 5479 ; free virtual = 32567
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 2791.742 ; gain = 845.305 ; free physical = 5447 ; free virtual = 32535
+Synthesis Optimization Complete : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 2791.750 ; gain = 953.078 ; free physical = 5447 ; free virtual = 32535
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2791.750 ; gain = 0.000 ; free physical = 5447 ; free virtual = 32535
+INFO: [Netlist 29-17] Analyzing 1 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2847.770 ; gain = 0.000 ; free physical = 5271 ; free virtual = 32373
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1 instances were transformed.
+  SRL16 => SRL16E: 1 instance 
+
+Synth Design complete | Checksum: 84a8bb60
+INFO: [Common 17-83] Releasing license: Synthesis
+48 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:24 ; elapsed = 00:00:22 . Memory (MB): peak = 2847.805 ; gain = 1179.664 ; free physical = 5209 ; free virtual = 32321
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1669.964; main = 1669.964; forked = 187.150
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3531.676; main = 2847.773; forked = 995.793
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2871.781 ; gain = 0.000 ; free physical = 5200 ; free virtual = 32313
+INFO: [Common 17-1381] The checkpoint '/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.runs/pitaya_ml_bd_rst_ps7_0_50M_0_synth_1/pitaya_ml_bd_rst_ps7_0_50M_0.dcp' has been generated.
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP pitaya_ml_bd_rst_ps7_0_50M_0, cache-ID = eb4e0c6c0d19bd68
+INFO: [Coretcl 2-1174] Renamed 6 cell refs.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2871.781 ; gain = 0.000 ; free physical = 5373 ; free virtual = 32465
+INFO: [Common 17-1381] The checkpoint '/home/aq/git/horus-ml-fpga/vivado/horus-ml-pitaya/horus-ml-pitaya.runs/pitaya_ml_bd_rst_ps7_0_50M_0_synth_1/pitaya_ml_bd_rst_ps7_0_50M_0.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file pitaya_ml_bd_rst_ps7_0_50M_0_utilization_synth.rpt -pb pitaya_ml_bd_rst_ps7_0_50M_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Mon Aug  3 23:55:01 2026...

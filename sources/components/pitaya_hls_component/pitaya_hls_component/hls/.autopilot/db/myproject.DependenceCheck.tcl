@@ -1,0 +1,31 @@
+
+
+set RtlHierarchyInfo {[
+	{"ID" : "0", "Level" : "0", "Path" : "`AUTOTB_DUT_INST"},
+	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301"},
+	{"ID" : "2", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301.mul_11s_6s_17_2_0_U1"},
+	{"ID" : "3", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301.mul_12s_7ns_19_2_0_U2"},
+	{"ID" : "4", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.call_ret2_relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s_fu_321"},
+	{"ID" : "5", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378"},
+	{"ID" : "6", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378.mul_9s_8ns_16_5_0_U74"},
+	{"ID" : "7", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378.mul_9s_9ns_17_5_0_U75"},
+	{"ID" : "8", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378.mul_9s_8s_16_5_0_U76"},
+	{"ID" : "9", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378.mul_10s_8s_17_5_0_U77"},
+	{"ID" : "10", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378.mul_10s_8ns_18_5_0_U78"},
+	{"ID" : "11", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378.mul_9s_8ns_16_5_0_U79"},
+	{"ID" : "12", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378.mul_8s_8s_14_5_0_U80"},
+	{"ID" : "13", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.call_ret4_relu_ap_fixed_14_11_5_3_0_ap_fixed_11_8_5_3_0_relu_config7_s_fu_435"},
+	{"ID" : "14", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466"},
+	{"ID" : "15", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466.mul_9s_7ns_15_5_0_U167"},
+	{"ID" : "16", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466.mul_10s_6s_15_5_0_U168"},
+	{"ID" : "17", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466.mul_10s_7ns_16_5_0_U169"},
+	{"ID" : "18", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466.mul_10s_5ns_15_5_0_U170"},
+	{"ID" : "19", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.call_ret_relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s_fu_497"},
+	{"ID" : "20", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533"},
+	{"ID" : "21", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533.mul_11s_6ns_17_2_0_U234"},
+	{"ID" : "22", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533.mul_11s_7ns_18_2_0_U235"},
+	{"ID" : "23", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533.mul_10s_6ns_16_5_0_U236"},
+	{"ID" : "24", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533.mul_10s_5ns_15_5_0_U237"},
+	{"ID" : "25", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533.mul_9s_7ns_16_5_0_U238"},
+	{"ID" : "26", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533.mul_11s_10s_21_2_0_U239"}]}
+set DependenceCheckSize 0

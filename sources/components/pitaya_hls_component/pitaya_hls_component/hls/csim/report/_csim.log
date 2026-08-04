@@ -1,0 +1,11 @@
+INFO: [SIM 2] *************** CSIM start ***************
+make: 'csim.exe' is up to date.
+INFO: Unable to open input/predictions file, using default input.
+-1.125 0.722656 -1.73438 1.57813 0.375 
+-1.125 0.722656 -1.73438 1.57813 0.375 
+-1.125 0.722656 -1.73438 1.57813 0.375 
+-1.125 0.722656 -1.73438 1.57813 0.375 
+-1.125 0.722656 -1.73438 1.57813 0.375 
+INFO: Saved inference results to file: tb_data/csim_results.log
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

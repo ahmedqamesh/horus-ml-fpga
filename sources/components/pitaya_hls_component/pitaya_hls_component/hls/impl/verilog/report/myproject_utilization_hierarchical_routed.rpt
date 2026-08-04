@@ -1,0 +1,42 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sun Aug  2 16:41:08 2026
+| Host         : aq-21me000tge running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_utilization -hierarchical -hierarchical_depth 6 -file ./report/myproject_utilization_hierarchical_routed.rpt
+| Design       : bd_0_wrapper
+| Device       : xc7z010clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                                         Instance                                         |                                            Module                                           | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| bd_0_wrapper                                                                             |                                                                                       (top) |       6081 |       5766 |       0 |  315 | 9715 |      0 |      0 |         18 |
+|   bd_0_i                                                                                 |                                                                                        bd_0 |       6081 |       5766 |       0 |  315 | 9715 |      0 |      0 |         18 |
+|     hls_inst                                                                             |                                                                             bd_0_hls_inst_0 |       6081 |       5766 |       0 |  315 | 9715 |      0 |      0 |         18 |
+|       inst                                                                               |                                                                   bd_0_hls_inst_0_myproject |       6081 |       5766 |       0 |  315 | 9715 |      0 |      0 |         18 |
+|         (inst)                                                                           |                                                                   bd_0_hls_inst_0_myproject |        569 |        569 |       0 |    0 | 1479 |      0 |      0 |          0 |
+|         call_ret2_relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s_fu_321    |      bd_0_hls_inst_0_myproject_relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s |        198 |        198 |       0 |    0 |    0 |      0 |      0 |          0 |
+|         grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466      |  bd_0_hls_inst_0_myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s |       1720 |       1647 |       0 |   73 | 2596 |      0 |      0 |          4 |
+|           (grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466)  |  bd_0_hls_inst_0_myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s |       1720 |       1647 |       0 |   73 | 2596 |      0 |      0 |          0 |
+|         grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378      |  bd_0_hls_inst_0_myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s |       1362 |       1255 |       0 |  107 | 2313 |      0 |      0 |          6 |
+|           (grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378)  |  bd_0_hls_inst_0_myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s |       1362 |       1255 |       0 |  107 | 2313 |      0 |      0 |          0 |
+|         grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533     | bd_0_hls_inst_0_myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s |       1113 |        992 |       0 |  121 | 1777 |      0 |      0 |          6 |
+|           (grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533) | bd_0_hls_inst_0_myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s |       1076 |        955 |       0 |  121 | 1777 |      0 |      0 |          0 |
+|         grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301     | bd_0_hls_inst_0_myproject_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s |       1120 |       1106 |       0 |   14 | 1550 |      0 |      0 |          2 |
+|           (grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301) | bd_0_hls_inst_0_myproject_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s |       1106 |       1092 |       0 |   14 | 1550 |      0 |      0 |          0 |
++------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

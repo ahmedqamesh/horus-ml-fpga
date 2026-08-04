@@ -1,0 +1,393 @@
+  **** HLS Build v2025.2 6295257
+INFO: [HLS 200-2005] Using work_dir /home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component'.
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp' from hls_config.cfg(7)
+INFO: [HLS 200-10] Adding design file '/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/myproject_test.cpp' from hls_config.cfg(8)
+INFO: [HLS 200-10] Adding test bench file '/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/myproject_test.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=myproject' from hls_config.cfg(10)
+INFO: [HLS 200-1465] Applying config ini 'flow_target=vivado' from hls_config.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z010clg400-1' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z010-clg400-1'
+INFO: [HLS 200-1465] Applying config ini 'clock=5ns' from hls_config.cfg(9)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 5ns.
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(5)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/vitis-comp.json
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 6.21 seconds. CPU system time: 1.12 seconds. Elapsed time: 7.29 seconds; current allocated memory: 630.320 MB.
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+INFO: [HLS 200-10] Analyzing design file '/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp' ... 
+WARNING: [HLS 207-7036] unexpected pragma argument 'softmax', expects function/operation (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_activation.h:402:36)
+WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_resource.h:33:13)
+WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_resource.h:107:13)
+WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_resource.h:189:13)
+WARNING: [HLS 207-6591] unused parameter 'keep' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_helpers.h:285:99)
+WARNING: [HLS 207-6591] unused parameter 'data' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:14:36)
+WARNING: [HLS 207-6591] unused parameter 'buffer' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:15:36)
+WARNING: [HLS 207-6591] unused parameter 'partition' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:16:44)
+WARNING: [HLS 207-6591] unused parameter 'data' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:24:24)
+WARNING: [HLS 207-6591] unused parameter 'buffer' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:25:24)
+WARNING: [HLS 207-6591] unused parameter 'partition' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:26:32)
+WARNING: [HLS 207-6591] unused parameter 'data' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:33:30)
+WARNING: [HLS 207-6591] unused parameter 'res' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:33:58)
+WARNING: [HLS 207-6591] unused parameter 'weights' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:34:51)
+WARNING: [HLS 207-6591] unused parameter 'biases' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:35:49)
+WARNING: [HLS 207-6591] unused parameter 'data' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:42:30)
+WARNING: [HLS 207-6591] unused parameter 'res' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:42:58)
+WARNING: [HLS 207-6591] unused parameter 'weights' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:43:51)
+WARNING: [HLS 207-6591] unused parameter 'biases' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:44:49)
+WARNING: [HLS 207-6591] unused parameter 'data' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:51:29)
+WARNING: [HLS 207-6591] unused parameter 'res' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:51:80)
+WARNING: [HLS 207-6591] unused parameter 'weights' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:52:50)
+WARNING: [HLS 207-6591] unused parameter 'biases' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_function_stubs.h:53:48)
+WARNING: [HLS 207-6591] unused parameter 'data' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_code_gen.h:16:39)
+WARNING: [HLS 207-6591] unused parameter 'res' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_code_gen.h:17:38)
+WARNING: [HLS 207-6591] unused parameter 'weights' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_code_gen.h:18:60)
+WARNING: [HLS 207-6591] unused parameter 'biases' (/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_code_gen.h:19:58)
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 22.75 seconds. CPU system time: 2 seconds. Elapsed time: 25.45 seconds; current allocated memory: 636.312 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 25,272 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+WARNING: [HLS 200-1995] There were 238,570 instructions in the design after the 'Unroll/Inline' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 69,957 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 69,415 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 68,633 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 42,260 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 17,288 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 17,288 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 11,164 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 11,022 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 10,062 instructions in the design after the 'Performance' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 9,840 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 9,646 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 9,646 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 9,556 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 9,531 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-131] Inlining function 'nnet::product::mult<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<11, 4, (ap_q_mode)5, (ap_o_mode)3, 0> >::product(ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<11, 4, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void nnet::dense_latency<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, config3>(ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>*, config3::weight_t*, config3::bias_t*)' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:42:27)
+INFO: [HLS 214-131] Inlining function 'nnet::DenseLatency<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, config3>::dense(ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<11, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<5, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*)' into 'void nnet::dense<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, config3>(ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>*, config3::weight_t*, config3::bias_t*)' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense.h:45:5)
+INFO: [HLS 214-131] Inlining function 'nnet::product::mult<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<11, 3, (ap_q_mode)5, (ap_o_mode)3, 0> >::product(ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<11, 3, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void nnet::dense_latency<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config6>(ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>*, config6::weight_t*, config6::bias_t*)' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:42:27)
+INFO: [HLS 214-131] Inlining function 'nnet::DenseLatency<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config6>::dense(ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<11, 3, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<5, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*)' into 'void nnet::dense<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config6>(ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>*, config6::weight_t*, config6::bias_t*)' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense.h:45:5)
+INFO: [HLS 214-131] Inlining function 'nnet::product::mult<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<9, 2, (ap_q_mode)5, (ap_o_mode)3, 0> >::product(ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<9, 2, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void nnet::dense_latency<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config9>(ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, config9::weight_t*, config9::bias_t*)' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:42:27)
+INFO: [HLS 214-131] Inlining function 'nnet::DenseLatency<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config9>::dense(ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<9, 2, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<8, 4, (ap_q_mode)5, (ap_o_mode)3, 0>*)' into 'void nnet::dense<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config9>(ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, config9::weight_t*, config9::bias_t*)' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense.h:45:5)
+INFO: [HLS 214-131] Inlining function 'nnet::product::mult<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<10, 3, (ap_q_mode)5, (ap_o_mode)3, 0> >::product(ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<10, 3, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void nnet::dense_latency<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>(ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, config12::weight_t*, config12::bias_t*)' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:42:27)
+INFO: [HLS 214-131] Inlining function 'nnet::DenseLatency<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>::dense(ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<10, 3, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<10, 2, (ap_q_mode)5, (ap_o_mode)3, 0>*)' into 'void nnet::dense<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>(ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, config12::weight_t*, config12::bias_t*)' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense.h:45:5)
+INFO: [HLS 214-131] Inlining function 'void nnet::q_dense_iq<ap_fixed<13, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0> >(ap_fixed<13, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*)' into 'myproject(ap_fixed<13, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*)' (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:68:5)
+INFO: [HLS 214-131] Inlining function 'void nnet::dense<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>(ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, config12::weight_t*, config12::bias_t*)' into 'myproject(ap_fixed<13, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*)' (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:88:5)
+INFO: [HLS 214-131] Inlining function 'void nnet::dense<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, config3>(ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>*, config3::weight_t*, config3::bias_t*)' into 'myproject(ap_fixed<13, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*)' (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:70:5)
+INFO: [HLS 214-131] Inlining function 'void nnet::q_dense_1_iq<ap_fixed<11, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0> >(ap_fixed<11, 9, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>*)' into 'myproject(ap_fixed<13, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*)' (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:74:5)
+INFO: [HLS 214-131] Inlining function 'void nnet::q_dense_3_iq<ap_fixed<12, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0> >(ap_fixed<12, 7, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>*)' into 'myproject(ap_fixed<13, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*)' (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:86:5)
+INFO: [HLS 214-131] Inlining function 'void nnet::dense<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config6>(ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>*, config6::weight_t*, config6::bias_t*)' into 'myproject(ap_fixed<13, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*)' (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:76:5)
+INFO: [HLS 214-131] Inlining function 'void nnet::q_dense_2_iq<ap_fixed<11, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0> >(ap_fixed<11, 8, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>*)' into 'myproject(ap_fixed<13, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*)' (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:80:5)
+INFO: [HLS 214-131] Inlining function 'void nnet::dense<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config9>(ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, config9::weight_t*, config9::bias_t*)' into 'myproject(ap_fixed<13, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*)' (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:82:5)
+INFO: [HLS 214-291] Loop 'Result' is marked as complete unroll implied by the pipeline pragma (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:64:5)
+INFO: [HLS 214-291] Loop 'Accum1' is marked as complete unroll implied by the pipeline pragma (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:54:5)
+INFO: [HLS 214-291] Loop 'Accum2' is marked as complete unroll implied by the pipeline pragma (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:56:9)
+INFO: [HLS 214-291] Loop 'ResetAccum' is marked as complete unroll implied by the pipeline pragma (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:48:5)
+INFO: [HLS 214-291] Loop 'Product1' is marked as complete unroll implied by the pipeline pragma (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:37:5)
+INFO: [HLS 214-291] Loop 'Product2' is marked as complete unroll implied by the pipeline pragma (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:40:9)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_43_1' is marked as complete unroll implied by the pipeline pragma (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_activation.h:43:22)
+INFO: [HLS 214-186] Unrolling loop 'Result' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:64:5) in function 'nnet::dense_latency<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>' completely with a factor of 5 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum1' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:54:5) in function 'nnet::dense_latency<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum2' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:56:9) in function 'nnet::dense_latency<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>' completely with a factor of 5 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'ResetAccum' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:48:5) in function 'nnet::dense_latency<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>' completely with a factor of 5 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product1' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:37:5) in function 'nnet::dense_latency<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product2' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:40:9) in function 'nnet::dense_latency<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>' completely with a factor of 5 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_43_1' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_activation.h:43:22) in function 'nnet::relu<ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<12, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, relu_config10>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_activation.h:39:0)
+INFO: [HLS 214-186] Unrolling loop 'Result' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:64:5) in function 'nnet::dense_latency<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config9>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum1' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:54:5) in function 'nnet::dense_latency<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config9>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum2' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:56:9) in function 'nnet::dense_latency<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config9>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'ResetAccum' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:48:5) in function 'nnet::dense_latency<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config9>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product1' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:37:5) in function 'nnet::dense_latency<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config9>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product2' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:40:9) in function 'nnet::dense_latency<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config9>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_43_1' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_activation.h:43:22) in function 'nnet::relu<ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<11, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, relu_config7>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_activation.h:39:0)
+INFO: [HLS 214-186] Unrolling loop 'Result' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:64:5) in function 'nnet::dense_latency<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config6>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum1' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:54:5) in function 'nnet::dense_latency<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config6>' completely with a factor of 64 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum2' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:56:9) in function 'nnet::dense_latency<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config6>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'ResetAccum' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:48:5) in function 'nnet::dense_latency<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config6>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product1' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:37:5) in function 'nnet::dense_latency<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config6>' completely with a factor of 64 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product2' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:40:9) in function 'nnet::dense_latency<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config6>' completely with a factor of 32 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_43_1' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_activation.h:43:22) in function 'nnet::relu<ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<11, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, relu_config4>' completely with a factor of 64 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_activation.h:39:0)
+INFO: [HLS 214-186] Unrolling loop 'Result' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:64:5) in function 'nnet::dense_latency<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, config3>' completely with a factor of 64 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum1' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:54:5) in function 'nnet::dense_latency<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, config3>' completely with a factor of 16 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum2' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:56:9) in function 'nnet::dense_latency<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, config3>' completely with a factor of 64 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'ResetAccum' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:48:5) in function 'nnet::dense_latency<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, config3>' completely with a factor of 64 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product1' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:37:5) in function 'nnet::dense_latency<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, config3>' completely with a factor of 16 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product2' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:40:9) in function 'nnet::dense_latency<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, config3>' completely with a factor of 64 (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-178] Inlining function 'std::enable_if<!(std::is_same<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_uint<1> >::value), ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0> >::type nnet::cast<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config6>(config6::accum_t)' into 'void nnet::dense_latency<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config6>(ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>*, config6::weight_t*, config6::bias_t*)' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-178] Inlining function 'std::enable_if<!(std::is_same<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_uint<1> >::value), ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0> >::type nnet::cast<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config9>(config9::accum_t)' into 'void nnet::dense_latency<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config9>(ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, config9::weight_t*, config9::bias_t*)' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-178] Inlining function 'std::enable_if<!(std::is_same<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_uint<1> >::value), ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0> >::type nnet::cast<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>(config12::accum_t)' into 'void nnet::dense_latency<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>(ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, config12::weight_t*, config12::bias_t*)' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-248] Applying array_partition to 'b12': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/weights/b12.h:12:0)
+INFO: [HLS 214-248] Applying array_partition to 'b9': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/weights/b9.h:12:0)
+INFO: [HLS 214-248] Applying array_partition to 'b6': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/weights/b6.h:12:0)
+INFO: [HLS 214-248] Applying array_partition to 'b3': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/weights/b3.h:12:0)
+INFO: [HLS 214-248] Applying array_partition to 'mult': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:17:32)
+INFO: [HLS 214-248] Applying array_partition to 'layer2_out': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:38:18)
+INFO: [HLS 214-248] Applying array_partition to 'layer3_out': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:41:15)
+INFO: [HLS 214-248] Applying array_partition to 'layer4_out': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:44:20)
+INFO: [HLS 214-248] Applying array_partition to 'layer5_out': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:47:20)
+INFO: [HLS 214-248] Applying array_partition to 'layer6_out': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:50:17)
+INFO: [HLS 214-248] Applying array_partition to 'layer7_out': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:53:22)
+INFO: [HLS 214-248] Applying array_partition to 'layer8_out': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:56:20)
+INFO: [HLS 214-248] Applying array_partition to 'layer9_out': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:59:17)
+INFO: [HLS 214-248] Applying array_partition to 'layer10_out': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:62:22)
+INFO: [HLS 214-248] Applying array_partition to 'layer11_out': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:65:20)
+INFO: [HLS 214-248] Applying array_partition to 'layer12_out': Complete partitioning on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:10:0)
+INFO: [HLS 214-248] Applying array_reshape to 'input_layer': Complete reshaping on dimension 1. (scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:10:0)
+INFO: [HLS 214-364] Automatically inlining function 'std::enable_if<!(std::is_same<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_uint<1> >::value), ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0> >::type nnet::cast<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, config3>(config3::accum_t)' to improve effectiveness of pipeline pragma in function 'void nnet::dense_latency<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, config3>(ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>*, config3::weight_t*, config3::bias_t*)' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:66:21)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 106.99 seconds. CPU system time: 1.93 seconds. Elapsed time: 113.19 seconds; current allocated memory: 645.086 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 645.086 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.21 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.25 seconds; current allocated memory: 654.523 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.23 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.25 seconds; current allocated memory: 658.648 MB.
+INFO: [XFORM 203-11] Balancing expressions in function 'nnet::dense_latency<ap_fixed<12, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 12, (ap_q_mode)5, (ap_o_mode)3, 0>, config3>' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_mult.h:33:12)...141 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'nnet::dense_latency<ap_fixed<11, 7, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<20, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:26:21)...113 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'nnet::dense_latency<ap_fixed<10, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<14, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config6>' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:33:21)...410 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'nnet::dense_latency<ap_fixed<10, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, ap_fixed<15, 10, (ap_q_mode)5, (ap_o_mode)3, 0>, config9>' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:26:21)...292 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.76 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.81 seconds; current allocated memory: 688.793 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 1.06 seconds. CPU system time: 0.05 seconds. Elapsed time: 1.14 seconds; current allocated memory: 764.117 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'myproject' ...
+WARNING: [SYN 201-103] Legalizing function name 'dense_latency<ap_fixed<12, 10, 5, 3, 0>, ap_fixed<14, 12, 5, 3, 0>, config3>' to 'dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s'.
+WARNING: [SYN 201-103] Legalizing function name 'relu<ap_fixed<14, 12, 5, 3, 0>, ap_fixed<11, 9, 5, 3, 0>, relu_config4>' to 'relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s'.
+WARNING: [SYN 201-103] Legalizing function name 'dense_latency<ap_fixed<10, 9, 5, 3, 0>, ap_fixed<14, 11, 5, 3, 0>, config6>' to 'dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s'.
+WARNING: [SYN 201-103] Legalizing function name 'relu<ap_fixed<14, 11, 5, 3, 0>, ap_fixed<11, 8, 5, 3, 0>, relu_config7>' to 'relu_ap_fixed_14_11_5_3_0_ap_fixed_11_8_5_3_0_relu_config7_s'.
+WARNING: [SYN 201-103] Legalizing function name 'dense_latency<ap_fixed<10, 8, 5, 3, 0>, ap_fixed<15, 10, 5, 3, 0>, config9>' to 'dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s'.
+WARNING: [SYN 201-103] Legalizing function name 'relu<ap_fixed<15, 10, 5, 3, 0>, ap_fixed<12, 7, 5, 3, 0>, relu_config10>' to 'relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s'.
+WARNING: [SYN 201-103] Legalizing function name 'dense_latency<ap_fixed<11, 7, 5, 3, 0>, ap_fixed<20, 10, 5, 3, 0>, config12>' to 'dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'dense_latency<ap_fixed<12, 10, 5, 3, 0>, ap_fixed<14, 12, 5, 3, 0>, config3>'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 6, function 'dense_latency<ap_fixed<12, 10, 5, 3, 0>, ap_fixed<14, 12, 5, 3, 0>, config3>'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.3 seconds. CPU system time: 0.07 seconds. Elapsed time: 0.38 seconds; current allocated memory: 771.445 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Starting global binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.12 seconds; current allocated memory: 771.445 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'relu<ap_fixed<14, 12, 5, 3, 0>, ap_fixed<11, 9, 5, 3, 0>, relu_config4>'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, function 'relu<ap_fixed<14, 12, 5, 3, 0>, ap_fixed<11, 9, 5, 3, 0>, relu_config4>'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.23 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.25 seconds; current allocated memory: 772.051 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 772.051 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [HLS 200-1015] Estimated delay Estimated delay (6.950ns)  of 'mul' operation 18 bit ('mult', scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:42->scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:54) exceeds the target cycle time (target cycle time: 5.000ns, clock uncertainty: 1.350ns, effective cycle time: 3.650ns).
+
+Resolution: For help on HLS 200-1015 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1015.html
+INFO: [SCHED 204-61] Pipelining function 'dense_latency<ap_fixed<10, 9, 5, 3, 0>, ap_fixed<14, 11, 5, 3, 0>, config6>'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 10, function 'dense_latency<ap_fixed<10, 9, 5, 3, 0>, ap_fixed<14, 11, 5, 3, 0>, config6>'
+WARNING: [HLS 200-871] Estimated clock period (6.950 ns) exceeds the target (target clock period: 5.000 ns, clock uncertainty: 1.350 ns, effective delay budget: 3.650 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s' consists of the following:
+	wire read operation ('conv4_i_i_i_i433_i_read') on port 'conv4_i_i_i_i433_i' [64]  (0.000 ns)
+	'mul' operation 18 bit ('mult', scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:42->scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:54) [571]  (6.950 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.45 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.46 seconds; current allocated memory: 785.930 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Starting global binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.22 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.24 seconds; current allocated memory: 785.930 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'relu_ap_fixed_14_11_5_3_0_ap_fixed_11_8_5_3_0_relu_config7_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'relu<ap_fixed<14, 11, 5, 3, 0>, ap_fixed<11, 8, 5, 3, 0>, relu_config7>'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, function 'relu<ap_fixed<14, 11, 5, 3, 0>, ap_fixed<11, 8, 5, 3, 0>, relu_config7>'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.17 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.19 seconds; current allocated memory: 785.930 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 785.930 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [HLS 200-1015] Estimated delay Estimated delay (6.950ns)  of 'mul' operation 16 bit ('mul_ln17_6', scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:17) exceeds the target cycle time (target cycle time: 5.000ns, clock uncertainty: 1.350ns, effective cycle time: 3.650ns).
+
+Resolution: For help on HLS 200-1015 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1015.html
+INFO: [SCHED 204-61] Pipelining function 'dense_latency<ap_fixed<10, 8, 5, 3, 0>, ap_fixed<15, 10, 5, 3, 0>, config9>'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 10, function 'dense_latency<ap_fixed<10, 8, 5, 3, 0>, ap_fixed<15, 10, 5, 3, 0>, config9>'
+WARNING: [HLS 200-871] Estimated clock period (6.950 ns) exceeds the target (target clock period: 5.000 ns, clock uncertainty: 1.350 ns, effective delay budget: 3.650 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s' consists of the following:
+	wire read operation ('data_28_val_read', scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:26) on port 'data_28_val' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:26) [30]  (0.000 ns)
+	'mul' operation 15 bit ('mul_ln17_7', scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:17) [505]  (6.950 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.32 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.34 seconds; current allocated memory: 795.039 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Starting global binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.16 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.16 seconds; current allocated memory: 795.039 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'relu<ap_fixed<15, 10, 5, 3, 0>, ap_fixed<12, 7, 5, 3, 0>, relu_config10>'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, function 'relu<ap_fixed<15, 10, 5, 3, 0>, ap_fixed<12, 7, 5, 3, 0>, relu_config10>'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.13 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.15 seconds; current allocated memory: 795.039 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 795.039 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [HLS 200-1015] Estimated delay Estimated delay (6.950ns)  of 'mul' operation 16 bit ('mul_ln73_5', scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_mult.h:73->scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:42) exceeds the target cycle time (target cycle time: 5.000ns, clock uncertainty: 1.350ns, effective cycle time: 3.650ns).
+
+Resolution: For help on HLS 200-1015 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1015.html
+INFO: [SCHED 204-61] Pipelining function 'dense_latency<ap_fixed<11, 7, 5, 3, 0>, ap_fixed<20, 10, 5, 3, 0>, config12>'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 10, function 'dense_latency<ap_fixed<11, 7, 5, 3, 0>, ap_fixed<20, 10, 5, 3, 0>, config12>'
+WARNING: [HLS 200-871] Estimated clock period (6.950 ns) exceeds the target (target clock period: 5.000 ns, clock uncertainty: 1.350 ns, effective delay budget: 3.650 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s' consists of the following:
+	wire read operation ('data_24_val_read', scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:26) on port 'data_24_val' (scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:26) [40]  (0.000 ns)
+	'mul' operation 16 bit ('mul_ln73_5', scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_mult.h:73->scripts/pitaya_hls_hgq_jet_model/firmware/nnet_utils/nnet_dense_latency.h:42) [399]  (6.950 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.19 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.2 seconds; current allocated memory: 799.695 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Starting global binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 799.695 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'myproject' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [HLS 200-1015] Estimated delay Estimated delay (6.950ns)  of 'call' operation 378 bit ('call_ret3', scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:50) to 'dense_latency<ap_fixed<10, 9, 5, 3, 0>, ap_fixed<14, 11, 5, 3, 0>, config6>' exceeds the target cycle time (target cycle time: 5.000ns, clock uncertainty: 1.350ns, effective cycle time: 3.650ns).
+
+Resolution: For help on HLS 200-1015 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1015.html
+INFO: [SCHED 204-61] Pipelining function 'myproject'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 47, function 'myproject'
+WARNING: [HLS 200-871] Estimated clock period (6.950 ns) exceeds the target (target clock period: 5.000 ns, clock uncertainty: 1.350 ns, effective delay budget: 3.650 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'myproject' consists of the following:
+	'call' operation 378 bit ('call_ret3', scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp:50) to 'dense_latency<ap_fixed<10, 9, 5, 3, 0>, ap_fixed<14, 11, 5, 3, 0>, config6>' [416]  (6.950 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.26 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.27 seconds; current allocated memory: 805.039 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 805.484 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_11s_6s_17_2_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_12s_7ns_19_2_0': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.67 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.73 seconds; current allocated memory: 820.695 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.54 seconds. CPU system time: 0.05 seconds. Elapsed time: 0.61 seconds; current allocated memory: 840.746 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-104] Estimated max fanout for 'dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s' is 9397 from HDL expression: ((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_ce_reg))
+INFO: [RTGEN 206-100] Generating core module 'mul_10s_8ns_18_5_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_10s_8s_17_5_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8s_8s_14_5_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_9s_8ns_16_5_0': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_9s_8s_16_5_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_9s_9ns_17_5_0': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.87 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.92 seconds; current allocated memory: 857.328 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'relu_ap_fixed_14_11_5_3_0_ap_fixed_11_8_5_3_0_relu_config7_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'relu_ap_fixed_14_11_5_3_0_ap_fixed_11_8_5_3_0_relu_config7_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.74 seconds. CPU system time: 0.1 seconds. Elapsed time: 0.84 seconds; current allocated memory: 894.297 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-104] Estimated max fanout for 'dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s' is 7213 from HDL expression: ((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_ce_reg))
+INFO: [RTGEN 206-100] Generating core module 'mul_10s_5ns_15_5_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_10s_6s_15_5_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_10s_7ns_16_5_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_9s_7ns_15_5_0': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.55 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.59 seconds; current allocated memory: 895.062 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.61 seconds. CPU system time: 0.09 seconds. Elapsed time: 0.7 seconds; current allocated memory: 927.152 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_10s_5ns_15_5_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_10s_6ns_16_5_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_11s_10s_21_2_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_11s_6ns_17_2_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_11s_7ns_18_2_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_9s_7ns_16_5_0': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.35 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.38 seconds; current allocated memory: 928.324 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'myproject' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-500] Setting interface mode on port 'myproject/input_layer' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'myproject/layer12_out_0' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'myproject/layer12_out_1' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'myproject/layer12_out_2' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'myproject/layer12_out_3' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'myproject/layer12_out_4' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'myproject' to 'ap_ctrl_hs'.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'myproject' pipeline 'myproject' pipeline type 'function pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'myproject' is 10870 from HDL expression: ((1'b0 == ap_block_pp0_stage0_subdone_grp0_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_ignoreCallOp449_grp0))
+INFO: [RTGEN 206-100] Finished creating RTL model for 'myproject'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.99 seconds. CPU system time: 0.07 seconds. Elapsed time: 1.07 seconds; current allocated memory: 964.305 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 1.15 seconds. CPU system time: 0.08 seconds. Elapsed time: 1.26 seconds; current allocated memory: 980.961 MB.
+INFO: [HLS 200-2225] Wrote inferred directives to file /home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/syn/inferred_directives.ini
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 1.05 seconds. CPU system time: 0.1 seconds. Elapsed time: 1.17 seconds; current allocated memory: 1002.777 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for myproject.
+INFO: [VLOG 209-307] Generating Verilog RTL for myproject.
+INFO: [HLS 200-789] **** Estimated Fmax: 143.88 MHz
+INFO: [HLS 200-112] Total CPU user time: 148.85 seconds. Total CPU system time: 5.96 seconds. Total elapsed time: 160.01 seconds; peak allocated memory: 1002.777 MB.
+INFO: [v++ 60-791] Total elapsed time: 0h 2m 44s

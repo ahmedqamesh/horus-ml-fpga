@@ -1,0 +1,89 @@
+Backend: Vivado
+ClockPeriod: 5
+ClockUncertainty: 12.5%
+HLSConfig:
+  LayerName:
+    input_layer:
+      Precision:
+        result: auto
+      Trace: false
+    q_dense:
+      Precision:
+        bias: auto
+        result: auto
+        weight: auto
+      Trace: false
+    q_dense_1:
+      Precision:
+        bias: auto
+        result: auto
+        weight: auto
+      Trace: false
+    q_dense_1_iq:
+      Precision:
+        result: auto
+      Trace: false
+    q_dense_1_relu:
+      Precision:
+        result: auto
+      Trace: false
+    q_dense_2:
+      Precision:
+        bias: auto
+        result: auto
+        weight: auto
+      Trace: false
+    q_dense_2_iq:
+      Precision:
+        result: auto
+      Trace: false
+    q_dense_2_relu:
+      Precision:
+        result: auto
+      Trace: false
+    q_dense_3:
+      Precision:
+        bias: auto
+        result: auto
+        weight: auto
+      Trace: false
+    q_dense_3_iq:
+      Precision:
+        result: auto
+      Trace: false
+    q_dense_iq:
+      Precision:
+        result: auto
+      Trace: false
+    q_dense_relu:
+      Precision:
+        result: auto
+      Trace: false
+  Model:
+    BitExact: null
+    BramFactor: 1000000000
+    Precision:
+      default: fixed<16,6>
+    ReuseFactor: 1
+    Strategy: Latency
+    TraceOutput: false
+IOType: io_parallel
+InputData: null
+InputShapes:
+  input_layer:
+  - 16
+KerasModel: !keras_model 'pitaya_hls_hgq_jet_model/keras_model.keras'
+OutputDir: pitaya_hls_hgq_jet_model
+OutputPredictions: null
+OutputShapes:
+  layer12_out:
+  - 5
+Part: xc7z010clg400-1
+ProjectName: myproject
+Stamp: 111f8789
+Version: 1.0.0
+WriterConfig:
+  Namespace: null
+  TBOutputStream: both
+  WriteTar: false
+  WriteWeightsTxt: true

@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<POWERDATA author="Vivado Power Analysis" dataVersion="2025.2" design="bd_0_wrapper" designState="routed" date="Sun Aug  2 14:35:09 2026" pwrOpt="BRAMPwropt" activityLevel="vectorless">
+	<ENVIRONMENT>
+		<DEVICE part="xc7z010" grade="commercial" package="clg400" speed="-1" process="typical" vid="No">
+		</DEVICE>
+		<VOLTAGESOURCES>
+			<SOURCE name="Vccbram" voltage="1.000000" icc="0.000000" iccq="0.000249" power="0.000249">
+			</SOURCE>
+			<SOURCE name="Vccint" voltage="1.000000" icc="0.342522" iccq="0.004209" power="0.346732">
+			</SOURCE>
+			<SOURCE name="Vccaux" voltage="1.800000" icc="0.000000" iccq="0.005850" power="0.010531">
+			</SOURCE>
+			<SOURCE name="Vccpint" voltage="1.000000" icc="0.000000" iccq="0.018553" power="0.018553">
+			</SOURCE>
+			<SOURCE name="Vccpaux" voltage="1.800000" icc="0.000000" iccq="0.010330" power="0.018594">
+			</SOURCE>
+			<SOURCE name="Vccpll" voltage="1.800000" icc="0.000000" iccq="0.003000" power="0.005400">
+			</SOURCE>
+			<SOURCE name="Vccadc" voltage="1.800000" icc="0.000000" iccq="0.020000" power="0.036000">
+			</SOURCE>
+		</VOLTAGESOURCES>
+		<THERMAL>
+			<AMBIENT value="25.000000">
+			</AMBIENT>
+			<AIRFLOW value="250.000000">
+			</AIRFLOW>
+			<HEATSINK value="none">
+			</HEATSINK>
+			<BOARDSELECTION value="medium (10&quot;x10&quot;)">
+			</BOARDSELECTION>
+			<BOARDLAYERS value="8to11 (8 to 11 Layers)">
+			</BOARDLAYERS>
+			<TSA value="0.000000">
+			</TSA>
+			<TJB value="9.300000">
+			</TJB>
+			<BOARDTEMP value="25.0 (C)">
+			</BOARDTEMP>
+			<JUNCTION value="30.0 (C)">
+			</JUNCTION>
+		</THERMAL>
+	</ENVIRONMENT>
+	<BLOCKDETAILS>
+		<BYTYPE>
+			<BLOCKTYPE name="Clocks">
+				<CLOCK name="ap_clk" freq="200.000000" belFanout="10134" sliceFanout="3067" FoPerSite="3.304206" sliceEnableRate="0.719770" leafs="0.000000" hrows="0.000000" power="0.091964">
+				</CLOCK>
+			</BLOCKTYPE>
+			<BLOCKTYPE name="LOGIC">
+				<LOGIC clock="Unclocked_or_HFN_instance" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="75.227446" toggleRate2="35.946622" totalRate="558281.031582" name="ap_clk" hierName="bd_0_wrapper/bd_0_i" writeRate="0.000000" enableRate="0.000000" fanout="1.556999" ru="1.739306" fanout2="1.557282" totalFanout="3237.000000" fanoutRate="115249.191374" numNets="13950" extNets="2079" carry4s="1750" luts="5766" logicCap="2492402757" signalCap="304551.000000" power="0.091955" sp="0.010850">
+				</LOGIC>
+				<LOGIC clock="ap_clk" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="10.634388" toggleRate2="24.390913" totalRate="8927.074028" name="ap_clk" hierName="bd_0_wrapper/bd_0_i" writeRate="0.000000" enableRate="0.750488" fanout="0.000000" ru="0.000000" fanout2="0.000000" totalFanout="0.000000" fanoutRate="0.000000" numNets="401" extNets="0" SRL="315" logicCap="232776008" signalCap="0.000000" power="0.002130" sp="0.000000">
+				</LOGIC>
+				<LOGIC clock="ap_clk" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="29.521390" toggleRate2="29.999394" totalRate="285324.237933" name="ap_clk" hierName="bd_0_wrapper/bd_0_i" writeRate="0.000000" enableRate="0.749731" fanout="2.187274" ru="9.241188" fanout2="2.183892" totalFanout="21140.000000" fanoutRate="581265.228210" numNets="9665" extNets="9665" ffs="9665" logicCap="427995001" signalCap="3414023.000000" power="0.012840" sp="0.095334">
+				</LOGIC>
+				<LOGIC clock="Unclocked_or_HFN_instance" clockFreq="200.000000" clockFreq2="23.701234" toggleRate="11.618252" toggleRate2="11.953649" totalRate="597.682432" name="High_Fanout_Nets" hierName="bd_0_wrapper/bd_0_i" writeRate="0.000000" enableRate="0.960078" fanout="218.450980" ru="24.476377" fanout2="222.240000" totalFanout="11141.000000" fanoutRate="130246.396767" numNets="51" extNets="51" ffs="50" luts="1" logicCap="2623200" signalCap="442683.000000" power="0.000029" sp="0.005167">
+				</LOGIC>
+			</BLOCKTYPE>
+			<BLOCKTYPE name="DSP">
+				<MODULE name="ap_clk" count="18">
+					<GROUPSUMMARY>
+						<DSP48E1 name="ap_clk" hierName="bd_0_wrapper/bd_0_i" clock="ap_clk" toggleRate="39.199677" clockFreq="200.000000" multUsed="Yes" mregUsed="Yes" preAdderUsed="No" power="0.029465">
+						</DSP48E1>
+					</GROUPSUMMARY>
+				</MODULE>
+			</BLOCKTYPE>
+			<BLOCKTYPE name="IOBANK">
+				<IOBANK numInternalVref="0" numDelayControl="0" numLVDSBanks="0">
+				</IOBANK>
+			</BLOCKTYPE>
+		</BYTYPE>
+	</BLOCKDETAILS>
+</POWERDATA>
+

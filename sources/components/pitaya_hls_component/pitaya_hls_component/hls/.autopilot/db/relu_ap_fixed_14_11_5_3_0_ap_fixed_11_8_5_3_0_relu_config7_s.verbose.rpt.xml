@@ -1,0 +1,210 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'relu_ap_fixed_14_11_5_3_0_ap_fixed_11_8_5_3_0_relu_config7_s'" level="0">
+<item name = "Date">Sun Aug  2 14:30:45 2026
+</item>
+<item name = "Version">2025.2 (Build 6295257 on Nov 14 2025)</item>
+<item name = "Project">pitaya_hls_component</item>
+<item name = "Solution">hls (Vivado IP Flow Target)</item>
+<item name = "Product family">zynq</item>
+<item name = "Target device">xc7z010-clg400-1</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">5.00 ns, 2.504 ns, 1.35 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">0, 0, 0 ns, 0 ns, 1, 1, yes</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Utilization Estimates" level="0">
+<item name = "Summary"><table name="" hasTotal="1">
+<keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="DSP">-, -, -, -, -</column>
+<column name="Expression">-, -, 0, 756, -</column>
+<column name="FIFO">-, -, -, -, -</column>
+<column name="Instance">-, -, -, -, -</column>
+<column name="Memory">-, -, -, -, -</column>
+<column name="Multiplexer">-, -, -, -, -</column>
+<column name="Register">-, -, -, -, -</column>
+<specialColumn name="Available">120, 80, 35200, 17600, 0</specialColumn>
+<specialColumn name="Utilization (%)">0, 0, 0, 4, 0</specialColumn>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="1">
+<keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
+</table>
+</item>
+<item name = "DSP"><table name="" hasTotal="0">
+<keys size="3">Instance, Module, Expression</keys>
+</table>
+</item>
+<item name = "Memory"><table name="" hasTotal="1">
+<keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
+</table>
+</item>
+<item name = "FIFO"><table name="" hasTotal="1">
+<keys size="8">Name, BRAM_18K, FF, LUT, URAM, Depth, Bits, Size:D*B</keys>
+</table>
+</item>
+<item name = "Expression"><table name="" hasTotal="1">
+<keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
+<column name="icmp_ln45_100_fu_538_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_101_fu_556_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_102_fu_574_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_103_fu_592_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_104_fu_610_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_105_fu_628_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_106_fu_646_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_107_fu_664_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_108_fu_682_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_109_fu_700_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_84_fu_250_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_85_fu_268_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_86_fu_286_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_87_fu_304_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_88_fu_322_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_89_fu_340_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_90_fu_358_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_91_fu_376_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_92_fu_394_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_93_fu_412_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_94_fu_430_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_95_fu_448_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_96_fu_466_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_97_fu_484_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_98_fu_502_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_99_fu_520_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="icmp_ln45_fu_232_p2">icmp, 0, 0, 17, 14, 1</column>
+<column name="select_ln45_100_fu_548_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_101_fu_566_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_102_fu_584_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_103_fu_602_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_104_fu_620_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_105_fu_638_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_106_fu_656_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_107_fu_674_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_108_fu_692_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_109_fu_710_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_84_fu_260_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_85_fu_278_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_86_fu_296_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_87_fu_314_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_88_fu_332_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_89_fu_350_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_90_fu_368_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_91_fu_386_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_92_fu_404_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_93_fu_422_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_94_fu_440_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_95_fu_458_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_96_fu_476_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_97_fu_494_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_98_fu_512_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_99_fu_530_p3">select, 0, 0, 11, 1, 11</column>
+<column name="select_ln45_fu_242_p3">select, 0, 0, 11, 1, 11</column>
+</table>
+</item>
+<item name = "Multiplexer"><table name="" hasTotal="1">
+<keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
+</table>
+</item>
+<item name = "Register"><table name="" hasTotal="1">
+<keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
+</table>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Interface" level="0">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="6">RTL Ports, Dir, Bits, Protocol, Source Object, C Type</keys>
+<column name="ap_ready">out, 1, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_0">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_1">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_2">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_3">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_4">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_5">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_6">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_7">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_8">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_9">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_10">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_11">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_12">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_13">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_14">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_15">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_16">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_17">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_18">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_19">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_20">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_21">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_22">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_23">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_24">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_25">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_return_26">out, 11, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="ap_rst">in, 1, ap_ctrl_hs, relu&lt;ap_fixed&lt;14, 11, 5, 3, 0&gt;, ap_fixed&lt;11, 8, 5, 3, 0&gt;, relu_config7&gt;, return value</column>
+<column name="layer6_out_0_val">in, 14, ap_none, layer6_out_0_val, scalar</column>
+<column name="layer6_out_1_val">in, 14, ap_none, layer6_out_1_val, scalar</column>
+<column name="layer6_out_2_val">in, 14, ap_none, layer6_out_2_val, scalar</column>
+<column name="layer6_out_3_val">in, 14, ap_none, layer6_out_3_val, scalar</column>
+<column name="layer6_out_4_val">in, 14, ap_none, layer6_out_4_val, scalar</column>
+<column name="layer6_out_5_val">in, 14, ap_none, layer6_out_5_val, scalar</column>
+<column name="layer6_out_7_val">in, 14, ap_none, layer6_out_7_val, scalar</column>
+<column name="layer6_out_8_val">in, 14, ap_none, layer6_out_8_val, scalar</column>
+<column name="layer6_out_9_val">in, 14, ap_none, layer6_out_9_val, scalar</column>
+<column name="layer6_out_11_val">in, 14, ap_none, layer6_out_11_val, scalar</column>
+<column name="layer6_out_12_val">in, 14, ap_none, layer6_out_12_val, scalar</column>
+<column name="layer6_out_13_val">in, 14, ap_none, layer6_out_13_val, scalar</column>
+<column name="layer6_out_14_val">in, 14, ap_none, layer6_out_14_val, scalar</column>
+<column name="layer6_out_15_val">in, 14, ap_none, layer6_out_15_val, scalar</column>
+<column name="layer6_out_16_val">in, 14, ap_none, layer6_out_16_val, scalar</column>
+<column name="layer6_out_17_val">in, 14, ap_none, layer6_out_17_val, scalar</column>
+<column name="layer6_out_18_val">in, 14, ap_none, layer6_out_18_val, scalar</column>
+<column name="layer6_out_19_val">in, 14, ap_none, layer6_out_19_val, scalar</column>
+<column name="layer6_out_20_val">in, 14, ap_none, layer6_out_20_val, scalar</column>
+<column name="layer6_out_21_val">in, 14, ap_none, layer6_out_21_val, scalar</column>
+<column name="layer6_out_22_val">in, 14, ap_none, layer6_out_22_val, scalar</column>
+<column name="layer6_out_23_val">in, 14, ap_none, layer6_out_23_val, scalar</column>
+<column name="layer6_out_25_val">in, 14, ap_none, layer6_out_25_val, scalar</column>
+<column name="layer6_out_27_val">in, 14, ap_none, layer6_out_27_val, scalar</column>
+<column name="layer6_out_28_val">in, 14, ap_none, layer6_out_28_val, scalar</column>
+<column name="layer6_out_29_val">in, 14, ap_none, layer6_out_29_val, scalar</column>
+<column name="layer6_out_30_val">in, 14, ap_none, layer6_out_30_val, scalar</column>
+</table>
+</item>
+</section>
+</profile>

@@ -2,20 +2,54 @@
 The repo includes several packages, specially made for educational purposes.
 ### Instructions:
 
-1. Please add he following in your hooks: `$HOME/.git/hooks/prepare-commit-msg.sample`, then delete .sample in the file
+## Pre-requisites
+
+Make sure you have **Python 3.12**, **Jupyter Notebook**, and a virtual environment set up.  
+
+```bash
+# Build the enviroment
+python -m venv installations/python_envs/ml_fpga_env
+
+# Activate the environment
+source ../../installations/python_envs/ml_fpga_env/bin/activate
+
+## Pre-requisits
+pip install -r requirements.txt
 ```
-#!/bin/bash
-HOOK_FILE=$1
-COMMIT_MSG=$(head -n1 "$HOOK_FILE")
-# Define regex — notice: NO escaping, and NO quotes around PATTERN when testing
-PATTERN="^SCRUM-[0-9]+"
-if [[ ! $COMMIT_MSG =~ $PATTERN ]]; then
-    echo ""
-    echo "   ERROR! Bad commit message."
-    echo "   '$COMMIT_MSG' is missing a JIRA ticket number."
-    echo "   Example: 'SCRUM-1234: Implement feature X'"
-    echo ""
-    exit 1
-fi
+.
+├── doc
+│   └── toolchain-example-project.pdf
+├── README.md
+├── requirements.txt
+├── scripts
+│   ├── 1_fetch_data.py
+│   ├── 2_train_model.py
+│   ├── 3_convert_model.py
+│   ├── compile_commands.json
+│   ├── dataset
+│   ├── hgq_jet_model.keras
+│   └── pitaya_hls_hgq_jet_model
+├── sources
+│   ├── bd
+│   ├── components
+│   ├── ip_repo
+│   ├── rtl
+│   └── sim
+├── steps.txt
+└── vivado
+    ├── horus-ml-pitaya
+    └── horus-ml-pitaya.tcl 
+
 ```
 
+## Running The Scripts
+
+```
+# Go to the vivado directory
+cd vivado
+# open vivado
+source 2025.2/Vivado/settings64.sh
+vivado
+# Build the project
+source horus-ml-pitaya.tcl 
+```

@@ -1,0 +1,778 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Aug  2 16:38:29 2026
+# Process ID         : 3582578
+# Current directory  : /home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1
+# Command line       : vivado -log bd_0_hls_inst_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source bd_0_hls_inst_0.tcl
+# Log file           : /home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1/bd_0_hls_inst_0.vds
+# Journal file       : /home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1/vivado.jou
+# Running On         : aq-21me000tge
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.4 LTS
+# Processor Detail   : AMD Ryzen 7 PRO 8840HS w/ Radeon 780M Graphics
+# CPU Frequency      : 4995.452 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 62817 MB
+# Swap memory        : 10486 MB
+# Total Virtual      : 73304 MB
+# Available Virtual  : 51251 MB
+#-----------------------------------------------------------
+source bd_0_hls_inst_0.tcl -notrace
+INFO: Dispatch client connection id - 32997
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/aq/installations/xilinx_2025/2025.2/data/ip'.
+Command: synth_design -top bd_0_hls_inst_0 -part xc7z010clg400-1 -directive sdx_optimization_effort_high -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Device 21-403] Loading part xc7z010clg400-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 3582735
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 2330.676 ; gain = 482.727 ; free physical = 23573 ; free virtual = 47734
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'bd_0_hls_inst_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ip/bd_0_hls_inst_0/synth/bd_0_hls_inst_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'myproject' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:9]
+INFO: [Synth 8-6157] synthesizing module 'myproject_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_11s_6s_17_2_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_11s_6s_17_2_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_11s_6s_17_2_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_11s_6s_17_2_0.v:5]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_12s_7ns_19_2_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_12s_7ns_19_2_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_12s_7ns_19_2_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_12s_7ns_19_2_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'myproject_relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_9s_8ns_16_5_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_9s_8ns_16_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_9s_8ns_16_5_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_9s_8ns_16_5_0.v:5]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_9s_9ns_17_5_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_9s_9ns_17_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_9s_9ns_17_5_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_9s_9ns_17_5_0.v:5]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_9s_8s_16_5_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_9s_8s_16_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_9s_8s_16_5_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_9s_8s_16_5_0.v:5]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_10s_8s_17_5_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_10s_8s_17_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_10s_8s_17_5_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_10s_8s_17_5_0.v:5]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_10s_8ns_18_5_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_10s_8ns_18_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_10s_8ns_18_5_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_10s_8ns_18_5_0.v:5]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_8s_8s_14_5_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_8s_8s_14_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_8s_8s_14_5_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_8s_8s_14_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'myproject_relu_ap_fixed_14_11_5_3_0_ap_fixed_11_8_5_3_0_relu_config7_s' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_relu_ap_fixed_14_11_5_3_0_ap_fixed_11_8_5_3_0_relu_config7_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_relu_ap_fixed_14_11_5_3_0_ap_fixed_11_8_5_3_0_relu_config7_s' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_relu_ap_fixed_14_11_5_3_0_ap_fixed_11_8_5_3_0_relu_config7_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_9s_7ns_15_5_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_9s_7ns_15_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_9s_7ns_15_5_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_9s_7ns_15_5_0.v:5]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_10s_6s_15_5_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_10s_6s_15_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_10s_6s_15_5_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_10s_6s_15_5_0.v:5]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_10s_7ns_16_5_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_10s_7ns_16_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_10s_7ns_16_5_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_10s_7ns_16_5_0.v:5]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_10s_5ns_15_5_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_10s_5ns_15_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_10s_5ns_15_5_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_10s_5ns_15_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'myproject_relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_11s_6ns_17_2_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_11s_6ns_17_2_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_11s_6ns_17_2_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_11s_6ns_17_2_0.v:5]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_11s_7ns_18_2_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_11s_7ns_18_2_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_11s_7ns_18_2_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_11s_7ns_18_2_0.v:5]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_10s_6ns_16_5_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_10s_6ns_16_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_10s_6ns_16_5_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_10s_6ns_16_5_0.v:5]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_9s_7ns_16_5_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_9s_7ns_16_5_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_9s_7ns_16_5_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_9s_7ns_16_5_0.v:5]
+INFO: [Synth 8-6157] synthesizing module 'myproject_mul_11s_10s_21_2_0' [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_11s_10s_21_2_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_mul_11s_10s_21_2_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_mul_11s_10s_21_2_0.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'myproject' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'bd_0_hls_inst_0' (0#1) [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ip/bd_0_hls_inst_0/synth/bd_0_hls_inst_0.v:53]
+INFO: [Synth 8-3936] Found unconnected internal register 'input_layer_in_sig_reg' and it is trimmed from '208' to '207' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2802]
+INFO: [Synth 8-7129] Port reset in module myproject_mul_11s_10s_21_2_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_9s_7ns_16_5_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_10s_5ns_15_5_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_10s_6ns_16_5_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_11s_7ns_18_2_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_11s_6ns_17_2_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port ap_rst in module myproject_relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_10s_7ns_16_5_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_10s_6s_15_5_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_9s_7ns_15_5_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port ap_rst in module myproject_relu_ap_fixed_14_11_5_3_0_ap_fixed_11_8_5_3_0_relu_config7_s is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_8s_8s_14_5_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_9s_8ns_16_5_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_10s_8ns_18_5_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_10s_8s_17_5_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_9s_8s_16_5_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_9s_9ns_17_5_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port ap_rst in module myproject_relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_12s_7ns_19_2_0 is either unconnected or has no load
+INFO: [Synth 8-7129] Port reset in module myproject_mul_11s_6s_17_2_0 is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2559.645 ; gain = 711.695 ; free physical = 23467 ; free virtual = 47630
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2559.645 ; gain = 711.695 ; free physical = 23468 ; free virtual = 47631
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2559.645 ; gain = 711.695 ; free physical = 23468 ; free virtual = 47631
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.16 ; elapsed = 00:00:00.15 . Memory (MB): peak = 2559.645 ; gain = 0.000 ; free physical = 23480 ; free virtual = 47642
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ip/bd_0_hls_inst_0/constraints/myproject_ooc.xdc] for cell 'inst'
+Finished Parsing XDC File [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ip/bd_0_hls_inst_0/constraints/myproject_ooc.xdc] for cell 'inst'
+Parsing XDC File [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2648.109 ; gain = 0.000 ; free physical = 23488 ; free virtual = 47651
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.35 ; elapsed = 00:00:00.16 . Memory (MB): peak = 2648.145 ; gain = 0.000 ; free physical = 23490 ; free virtual = 47653
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2648.145 ; gain = 800.195 ; free physical = 23702 ; free virtual = 47865
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z010clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2656.113 ; gain = 808.164 ; free physical = 23702 ; free virtual = 47865
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2656.113 ; gain = 808.164 ; free physical = 23703 ; free virtual = 47866
+---------------------------------------------------------------------------------
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_reg_5671_reg' and it is trimmed from '11' to '7' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2458]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_1_reg_5677_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2440]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_2_reg_5683_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2447]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_5_reg_5689_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2455]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer10_out_2_reg_6754_reg' and it is trimmed from '12' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2345]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer10_out_7_reg_6760_reg' and it is trimmed from '12' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2346]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer10_out_10_reg_6766_reg' and it is trimmed from '12' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2337]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer10_out_12_reg_6772_reg' and it is trimmed from '12' to '7' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2338]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer10_out_13_reg_6778_reg' and it is trimmed from '12' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2339]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer10_out_15_reg_6784_reg' and it is trimmed from '12' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2340]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer10_out_16_reg_6790_reg' and it is trimmed from '12' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2341]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer10_out_18_reg_6796_reg' and it is trimmed from '12' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2342]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer10_out_22_reg_6802_reg' and it is trimmed from '12' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2343]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer10_out_25_reg_6808_reg' and it is trimmed from '12' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2344]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer7_out_1_reg_6311_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2560]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer7_out_3_reg_6317_reg' and it is trimmed from '11' to '7' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2562]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer7_out_8_reg_6323_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2563]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer7_out_9_reg_6329_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2564]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer7_out_15_reg_6335_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2557]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer7_out_17_reg_6341_reg' and it is trimmed from '11' to '6' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2558]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer7_out_18_reg_6347_reg' and it is trimmed from '11' to '7' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2559]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer7_out_25_reg_6353_reg' and it is trimmed from '11' to '7' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2561]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_7_reg_5695_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2456]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_8_reg_5701_reg' and it is trimmed from '11' to '7' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2457]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_12_reg_5707_reg' and it is trimmed from '11' to '7' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2439]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_20_reg_5713_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2441]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_25_reg_5719_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2442]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_26_reg_5725_reg' and it is trimmed from '11' to '7' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2443]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_27_reg_5731_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2444]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_28_reg_5737_reg' and it is trimmed from '11' to '6' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2445]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_29_reg_5743_reg' and it is trimmed from '11' to '6' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2446]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_37_reg_5749_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2448]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_40_reg_5755_reg' and it is trimmed from '11' to '7' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2449]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_41_reg_5761_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2450]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_43_reg_5767_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2451]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_48_reg_5773_reg' and it is trimmed from '11' to '7' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2452]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_49_reg_5779_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2453]
+INFO: [Synth 8-3936] Found unconnected internal register 'layer4_out_51_reg_5785_reg' and it is trimmed from '11' to '9' bits. [/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/17f6/hdl/verilog/myproject.v:2454]
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 2656.113 ; gain = 808.164 ; free physical = 23816 ; free virtual = 47983
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   21 Bit       Adders := 1     
+	   3 Input   21 Bit       Adders := 1     
+	   2 Input   20 Bit       Adders := 25    
+	   3 Input   20 Bit       Adders := 1     
+	   2 Input   19 Bit       Adders := 31    
+	   3 Input   19 Bit       Adders := 2     
+	   2 Input   18 Bit       Adders := 72    
+	   3 Input   18 Bit       Adders := 12    
+	   2 Input   17 Bit       Adders := 143   
+	   3 Input   17 Bit       Adders := 19    
+	   2 Input   16 Bit       Adders := 154   
+	   3 Input   16 Bit       Adders := 49    
+	   2 Input   15 Bit       Adders := 132   
+	   3 Input   15 Bit       Adders := 71    
+	   3 Input   14 Bit       Adders := 49    
+	   2 Input   14 Bit       Adders := 59    
+	   4 Input   14 Bit       Adders := 14    
+	   2 Input   13 Bit       Adders := 45    
+	   5 Input   13 Bit       Adders := 1     
+	   3 Input   13 Bit       Adders := 43    
+	   4 Input   13 Bit       Adders := 7     
+	   2 Input   12 Bit       Adders := 31    
+	   3 Input   12 Bit       Adders := 30    
+	   3 Input   11 Bit       Adders := 21    
+	   4 Input   11 Bit       Adders := 3     
+	   2 Input   11 Bit       Adders := 16    
+	   4 Input   10 Bit       Adders := 3     
+	   2 Input   10 Bit       Adders := 31    
+	   3 Input   10 Bit       Adders := 12    
+	   3 Input    9 Bit       Adders := 10    
+	   2 Input    9 Bit       Adders := 24    
+	   2 Input    8 Bit       Adders := 26    
+	   3 Input    8 Bit       Adders := 1     
+	   3 Input    7 Bit       Adders := 6     
+	   2 Input    7 Bit       Adders := 29    
+	   4 Input    7 Bit       Adders := 1     
+	   2 Input    6 Bit       Adders := 4     
+	   2 Input    5 Bit       Adders := 3     
+	   3 Input    4 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 2     
+	   2 Input    3 Bit       Adders := 4     
+	   2 Input    2 Bit       Adders := 5     
++---XORs : 
+	   2 Input      1 Bit         XORs := 98    
++---Registers : 
+	              208 Bit    Registers := 1     
+	               20 Bit    Registers := 18    
+	               19 Bit    Registers := 24    
+	               18 Bit    Registers := 30    
+	               17 Bit    Registers := 53    
+	               16 Bit    Registers := 66    
+	               15 Bit    Registers := 107   
+	               14 Bit    Registers := 231   
+	               13 Bit    Registers := 117   
+	               12 Bit    Registers := 144   
+	               11 Bit    Registers := 193   
+	               10 Bit    Registers := 230   
+	                9 Bit    Registers := 304   
+	                8 Bit    Registers := 269   
+	                7 Bit    Registers := 154   
+	                6 Bit    Registers := 141   
+	                5 Bit    Registers := 55    
+	                4 Bit    Registers := 81    
+	                3 Bit    Registers := 147   
+	                2 Bit    Registers := 87    
+	                1 Bit    Registers := 226   
++---Muxes : 
+	   2 Input  207 Bit        Muxes := 1     
+	   2 Input   20 Bit        Muxes := 5     
+	   2 Input   15 Bit        Muxes := 32    
+	   2 Input   14 Bit        Muxes := 77    
+	   2 Input   12 Bit        Muxes := 32    
+	   2 Input   11 Bit        Muxes := 80    
+	   2 Input    1 Bit        Muxes := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 80 (col length:40)
+BRAMs: 120 (col length: RAMB18 40 RAMB36 20)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP mul_9s_9ns_17_5_0_U75/buff2_reg, operation Mode is: ((A:0xb0)''*B'')'.
+DSP Report: register mul_9s_9ns_17_5_0_U75/din0_reg_reg is absorbed into DSP mul_9s_9ns_17_5_0_U75/buff2_reg.
+DSP Report: register mul_9s_9ns_17_5_0_U75/buff0_reg is absorbed into DSP mul_9s_9ns_17_5_0_U75/buff2_reg.
+DSP Report: register mul_9s_9ns_17_5_0_U75/buff2_reg is absorbed into DSP mul_9s_9ns_17_5_0_U75/buff2_reg.
+DSP Report: register mul_9s_9ns_17_5_0_U75/buff0_reg is absorbed into DSP mul_9s_9ns_17_5_0_U75/buff2_reg.
+DSP Report: register mul_9s_9ns_17_5_0_U75/buff2_reg is absorbed into DSP mul_9s_9ns_17_5_0_U75/buff2_reg.
+DSP Report: register mul_9s_9ns_17_5_0_U75/buff1_reg is absorbed into DSP mul_9s_9ns_17_5_0_U75/buff2_reg.
+DSP Report: operator mul_9s_9ns_17_5_0_U75/tmp_product is absorbed into DSP mul_9s_9ns_17_5_0_U75/buff2_reg.
+DSP Report: Generating DSP mul_9s_8s_16_5_0_U76/buff2_reg, operation Mode is: (A''*(B:0xb4)'')'.
+DSP Report: register mul_9s_8s_16_5_0_U76/din1_reg_reg is absorbed into DSP mul_9s_8s_16_5_0_U76/buff2_reg.
+DSP Report: register mul_9s_8s_16_5_0_U76/buff0_reg is absorbed into DSP mul_9s_8s_16_5_0_U76/buff2_reg.
+DSP Report: register mul_9s_8ns_16_5_0_U79/din0_reg_reg is absorbed into DSP mul_9s_8s_16_5_0_U76/buff2_reg.
+DSP Report: register mul_9s_8ns_16_5_0_U79/buff0_reg is absorbed into DSP mul_9s_8s_16_5_0_U76/buff2_reg.
+DSP Report: register mul_9s_8s_16_5_0_U76/buff2_reg is absorbed into DSP mul_9s_8s_16_5_0_U76/buff2_reg.
+DSP Report: register mul_9s_8s_16_5_0_U76/buff1_reg is absorbed into DSP mul_9s_8s_16_5_0_U76/buff2_reg.
+DSP Report: operator mul_9s_8s_16_5_0_U76/tmp_product is absorbed into DSP mul_9s_8s_16_5_0_U76/buff2_reg.
+DSP Report: Generating DSP mul_9s_8ns_16_5_0_U74/buff2_reg, operation Mode is: (A''*(B:0x5c)'')'.
+DSP Report: register mul_9s_8ns_16_5_0_U74/buff2_reg is absorbed into DSP mul_9s_8ns_16_5_0_U74/buff2_reg.
+DSP Report: register mul_9s_8ns_16_5_0_U74/buff0_reg is absorbed into DSP mul_9s_8ns_16_5_0_U74/buff2_reg.
+DSP Report: register mul_9s_8ns_16_5_0_U79/din0_reg_reg is absorbed into DSP mul_9s_8ns_16_5_0_U74/buff2_reg.
+DSP Report: register mul_9s_8ns_16_5_0_U79/buff0_reg is absorbed into DSP mul_9s_8ns_16_5_0_U74/buff2_reg.
+DSP Report: register mul_9s_8ns_16_5_0_U74/buff2_reg is absorbed into DSP mul_9s_8ns_16_5_0_U74/buff2_reg.
+DSP Report: register mul_9s_8ns_16_5_0_U74/buff1_reg is absorbed into DSP mul_9s_8ns_16_5_0_U74/buff2_reg.
+DSP Report: operator mul_9s_8ns_16_5_0_U74/tmp_product is absorbed into DSP mul_9s_8ns_16_5_0_U74/buff2_reg.
+DSP Report: Generating DSP mul_10s_8ns_18_5_0_U78/buff2_reg, operation Mode is: (A''*(B:0x75)'')'.
+DSP Report: register mul_10s_8ns_18_5_0_U78/buff2_reg is absorbed into DSP mul_10s_8ns_18_5_0_U78/buff2_reg.
+DSP Report: register mul_10s_8ns_18_5_0_U78/buff0_reg is absorbed into DSP mul_10s_8ns_18_5_0_U78/buff2_reg.
+DSP Report: register mul_10s_8ns_18_5_0_U78/din0_reg_reg is absorbed into DSP mul_10s_8ns_18_5_0_U78/buff2_reg.
+DSP Report: register mul_10s_8ns_18_5_0_U78/buff0_reg is absorbed into DSP mul_10s_8ns_18_5_0_U78/buff2_reg.
+DSP Report: register mul_10s_8ns_18_5_0_U78/buff2_reg is absorbed into DSP mul_10s_8ns_18_5_0_U78/buff2_reg.
+DSP Report: register mul_10s_8ns_18_5_0_U78/buff1_reg is absorbed into DSP mul_10s_8ns_18_5_0_U78/buff2_reg.
+DSP Report: operator mul_10s_8ns_18_5_0_U78/tmp_product is absorbed into DSP mul_10s_8ns_18_5_0_U78/buff2_reg.
+DSP Report: Generating DSP mul_9s_8ns_16_5_0_U79/buff2_reg, operation Mode is: (A''*(B:0x54)'')'.
+DSP Report: register mul_9s_8ns_16_5_0_U79/buff2_reg is absorbed into DSP mul_9s_8ns_16_5_0_U79/buff2_reg.
+DSP Report: register mul_9s_8ns_16_5_0_U79/buff0_reg is absorbed into DSP mul_9s_8ns_16_5_0_U79/buff2_reg.
+DSP Report: register mul_9s_8ns_16_5_0_U79/din0_reg_reg is absorbed into DSP mul_9s_8ns_16_5_0_U79/buff2_reg.
+DSP Report: register mul_9s_8ns_16_5_0_U79/buff0_reg is absorbed into DSP mul_9s_8ns_16_5_0_U79/buff2_reg.
+DSP Report: register mul_9s_8ns_16_5_0_U79/buff2_reg is absorbed into DSP mul_9s_8ns_16_5_0_U79/buff2_reg.
+DSP Report: register mul_9s_8ns_16_5_0_U79/buff1_reg is absorbed into DSP mul_9s_8ns_16_5_0_U79/buff2_reg.
+DSP Report: operator mul_9s_8ns_16_5_0_U79/tmp_product is absorbed into DSP mul_9s_8ns_16_5_0_U79/buff2_reg.
+DSP Report: Generating DSP mul_10s_8s_17_5_0_U77/buff2_reg, operation Mode is: (A''*(B:0xa4)'')'.
+DSP Report: register mul_10s_8s_17_5_0_U77/din1_reg_reg is absorbed into DSP mul_10s_8s_17_5_0_U77/buff2_reg.
+DSP Report: register mul_10s_8s_17_5_0_U77/buff0_reg is absorbed into DSP mul_10s_8s_17_5_0_U77/buff2_reg.
+DSP Report: register mul_10s_8ns_18_5_0_U78/din0_reg_reg is absorbed into DSP mul_10s_8s_17_5_0_U77/buff2_reg.
+DSP Report: register mul_10s_8ns_18_5_0_U78/buff0_reg is absorbed into DSP mul_10s_8s_17_5_0_U77/buff2_reg.
+DSP Report: register mul_10s_8s_17_5_0_U77/buff2_reg is absorbed into DSP mul_10s_8s_17_5_0_U77/buff2_reg.
+DSP Report: register mul_10s_8s_17_5_0_U77/buff1_reg is absorbed into DSP mul_10s_8s_17_5_0_U77/buff2_reg.
+DSP Report: operator mul_10s_8s_17_5_0_U77/tmp_product is absorbed into DSP mul_10s_8s_17_5_0_U77/buff2_reg.
+DSP Report: Generating DSP mul_10s_5ns_15_5_0_U170/buff2_reg, operation Mode is: (A''*(B:0xd)'')'.
+DSP Report: register mul_10s_5ns_15_5_0_U170/buff2_reg is absorbed into DSP mul_10s_5ns_15_5_0_U170/buff2_reg.
+DSP Report: register mul_10s_5ns_15_5_0_U170/buff0_reg is absorbed into DSP mul_10s_5ns_15_5_0_U170/buff2_reg.
+DSP Report: register mul_10s_6s_15_5_0_U168/din0_reg_reg is absorbed into DSP mul_10s_5ns_15_5_0_U170/buff2_reg.
+DSP Report: register mul_10s_6s_15_5_0_U168/buff0_reg is absorbed into DSP mul_10s_5ns_15_5_0_U170/buff2_reg.
+DSP Report: register mul_10s_5ns_15_5_0_U170/buff2_reg is absorbed into DSP mul_10s_5ns_15_5_0_U170/buff2_reg.
+DSP Report: register mul_10s_5ns_15_5_0_U170/buff1_reg is absorbed into DSP mul_10s_5ns_15_5_0_U170/buff2_reg.
+DSP Report: operator mul_10s_5ns_15_5_0_U170/tmp_product is absorbed into DSP mul_10s_5ns_15_5_0_U170/buff2_reg.
+DSP Report: Generating DSP mul_10s_6s_15_5_0_U168/buff2_reg, operation Mode is: (A''*(B:0x2b)'')'.
+DSP Report: register mul_10s_6s_15_5_0_U168/din1_reg_reg is absorbed into DSP mul_10s_6s_15_5_0_U168/buff2_reg.
+DSP Report: register mul_10s_6s_15_5_0_U168/buff0_reg is absorbed into DSP mul_10s_6s_15_5_0_U168/buff2_reg.
+DSP Report: register mul_10s_6s_15_5_0_U168/din0_reg_reg is absorbed into DSP mul_10s_6s_15_5_0_U168/buff2_reg.
+DSP Report: register mul_10s_6s_15_5_0_U168/buff0_reg is absorbed into DSP mul_10s_6s_15_5_0_U168/buff2_reg.
+DSP Report: register mul_10s_6s_15_5_0_U168/buff2_reg is absorbed into DSP mul_10s_6s_15_5_0_U168/buff2_reg.
+DSP Report: register mul_10s_6s_15_5_0_U168/buff1_reg is absorbed into DSP mul_10s_6s_15_5_0_U168/buff2_reg.
+DSP Report: operator mul_10s_6s_15_5_0_U168/tmp_product is absorbed into DSP mul_10s_6s_15_5_0_U168/buff2_reg.
+DSP Report: Generating DSP mul_10s_7ns_16_5_0_U169/buff2_reg, operation Mode is: (A''*(B:0x2b)'')'.
+DSP Report: register mul_10s_7ns_16_5_0_U169/buff2_reg is absorbed into DSP mul_10s_7ns_16_5_0_U169/buff2_reg.
+DSP Report: register mul_10s_7ns_16_5_0_U169/buff0_reg is absorbed into DSP mul_10s_7ns_16_5_0_U169/buff2_reg.
+DSP Report: register mul_10s_7ns_16_5_0_U169/din0_reg_reg is absorbed into DSP mul_10s_7ns_16_5_0_U169/buff2_reg.
+DSP Report: register mul_10s_7ns_16_5_0_U169/buff0_reg is absorbed into DSP mul_10s_7ns_16_5_0_U169/buff2_reg.
+DSP Report: register mul_10s_7ns_16_5_0_U169/buff2_reg is absorbed into DSP mul_10s_7ns_16_5_0_U169/buff2_reg.
+DSP Report: register mul_10s_7ns_16_5_0_U169/buff1_reg is absorbed into DSP mul_10s_7ns_16_5_0_U169/buff2_reg.
+DSP Report: operator mul_10s_7ns_16_5_0_U169/tmp_product is absorbed into DSP mul_10s_7ns_16_5_0_U169/buff2_reg.
+DSP Report: Generating DSP mul_9s_7ns_15_5_0_U167/buff2_reg, operation Mode is: (A''*(B:0x2c)'')'.
+DSP Report: register mul_9s_7ns_15_5_0_U167/buff2_reg is absorbed into DSP mul_9s_7ns_15_5_0_U167/buff2_reg.
+DSP Report: register mul_9s_7ns_15_5_0_U167/buff0_reg is absorbed into DSP mul_9s_7ns_15_5_0_U167/buff2_reg.
+DSP Report: register mul_9s_7ns_15_5_0_U167/din0_reg_reg is absorbed into DSP mul_9s_7ns_15_5_0_U167/buff2_reg.
+DSP Report: register mul_9s_7ns_15_5_0_U167/buff0_reg is absorbed into DSP mul_9s_7ns_15_5_0_U167/buff2_reg.
+DSP Report: register mul_9s_7ns_15_5_0_U167/buff2_reg is absorbed into DSP mul_9s_7ns_15_5_0_U167/buff2_reg.
+DSP Report: register mul_9s_7ns_15_5_0_U167/buff1_reg is absorbed into DSP mul_9s_7ns_15_5_0_U167/buff2_reg.
+DSP Report: operator mul_9s_7ns_15_5_0_U167/tmp_product is absorbed into DSP mul_9s_7ns_15_5_0_U167/buff2_reg.
+DSP Report: Generating DSP mul_10s_6ns_16_5_0_U236/buff2_reg, operation Mode is: (A''*(B:0x16)'')'.
+DSP Report: register mul_10s_6ns_16_5_0_U236/buff2_reg is absorbed into DSP mul_10s_6ns_16_5_0_U236/buff2_reg.
+DSP Report: register mul_10s_6ns_16_5_0_U236/buff0_reg is absorbed into DSP mul_10s_6ns_16_5_0_U236/buff2_reg.
+DSP Report: register mul_10s_6ns_16_5_0_U236/din0_reg_reg is absorbed into DSP mul_10s_6ns_16_5_0_U236/buff2_reg.
+DSP Report: register mul_10s_6ns_16_5_0_U236/buff0_reg is absorbed into DSP mul_10s_6ns_16_5_0_U236/buff2_reg.
+DSP Report: register mul_10s_6ns_16_5_0_U236/buff2_reg is absorbed into DSP mul_10s_6ns_16_5_0_U236/buff2_reg.
+DSP Report: register mul_10s_6ns_16_5_0_U236/buff1_reg is absorbed into DSP mul_10s_6ns_16_5_0_U236/buff2_reg.
+DSP Report: operator mul_10s_6ns_16_5_0_U236/tmp_product is absorbed into DSP mul_10s_6ns_16_5_0_U236/buff2_reg.
+DSP Report: Generating DSP mul_11s_6ns_17_2_0_U234/buff0_reg, operation Mode is: (A''*(B:0x19))'.
+DSP Report: register data_3_val_int_reg_reg is absorbed into DSP mul_11s_6ns_17_2_0_U234/buff0_reg.
+DSP Report: register data_3_val_read_reg_7413_reg is absorbed into DSP mul_11s_6ns_17_2_0_U234/buff0_reg.
+DSP Report: register mul_11s_6ns_17_2_0_U234/buff0_reg is absorbed into DSP mul_11s_6ns_17_2_0_U234/buff0_reg.
+DSP Report: operator mul_11s_6ns_17_2_0_U234/tmp_product is absorbed into DSP mul_11s_6ns_17_2_0_U234/buff0_reg.
+DSP Report: Generating DSP mul_9s_7ns_16_5_0_U238/buff2_reg, operation Mode is: (A''*(B:0x2c)'')'.
+DSP Report: register mul_9s_7ns_16_5_0_U238/buff2_reg is absorbed into DSP mul_9s_7ns_16_5_0_U238/buff2_reg.
+DSP Report: register mul_9s_7ns_16_5_0_U238/buff0_reg is absorbed into DSP mul_9s_7ns_16_5_0_U238/buff2_reg.
+DSP Report: register mul_9s_7ns_16_5_0_U238/din0_reg_reg is absorbed into DSP mul_9s_7ns_16_5_0_U238/buff2_reg.
+DSP Report: register mul_9s_7ns_16_5_0_U238/buff0_reg is absorbed into DSP mul_9s_7ns_16_5_0_U238/buff2_reg.
+DSP Report: register mul_9s_7ns_16_5_0_U238/buff2_reg is absorbed into DSP mul_9s_7ns_16_5_0_U238/buff2_reg.
+DSP Report: register mul_9s_7ns_16_5_0_U238/buff1_reg is absorbed into DSP mul_9s_7ns_16_5_0_U238/buff2_reg.
+DSP Report: operator mul_9s_7ns_16_5_0_U238/tmp_product is absorbed into DSP mul_9s_7ns_16_5_0_U238/buff2_reg.
+DSP Report: Generating DSP mul_10s_5ns_15_5_0_U237/buff2_reg, operation Mode is: (ACIN2*(B:0xb)'')'.
+DSP Report: register mul_10s_5ns_15_5_0_U237/buff2_reg is absorbed into DSP mul_10s_5ns_15_5_0_U237/buff2_reg.
+DSP Report: register mul_10s_5ns_15_5_0_U237/buff0_reg is absorbed into DSP mul_10s_5ns_15_5_0_U237/buff2_reg.
+DSP Report: register mul_10s_6ns_16_5_0_U236/buff0_reg is absorbed into DSP mul_10s_5ns_15_5_0_U237/buff2_reg.
+DSP Report: register mul_10s_5ns_15_5_0_U237/buff2_reg is absorbed into DSP mul_10s_5ns_15_5_0_U237/buff2_reg.
+DSP Report: register mul_10s_5ns_15_5_0_U237/buff1_reg is absorbed into DSP mul_10s_5ns_15_5_0_U237/buff2_reg.
+DSP Report: operator mul_10s_5ns_15_5_0_U237/tmp_product is absorbed into DSP mul_10s_5ns_15_5_0_U237/buff2_reg.
+DSP Report: Generating DSP mul_11s_10s_21_2_0_U239/buff0_reg, operation Mode is: (A2*(B:0x3fe60))'.
+DSP Report: register data_3_val_int_reg_reg is absorbed into DSP mul_11s_10s_21_2_0_U239/buff0_reg.
+DSP Report: register mul_11s_10s_21_2_0_U239/buff0_reg is absorbed into DSP mul_11s_10s_21_2_0_U239/buff0_reg.
+DSP Report: operator mul_11s_10s_21_2_0_U239/tmp_product is absorbed into DSP mul_11s_10s_21_2_0_U239/buff0_reg.
+DSP Report: Generating DSP mul_11s_7ns_18_2_0_U235/buff0_reg, operation Mode is: (A2*(B:0x2c))'.
+DSP Report: register data_19_val_int_reg_reg is absorbed into DSP mul_11s_7ns_18_2_0_U235/buff0_reg.
+DSP Report: register mul_11s_7ns_18_2_0_U235/buff0_reg is absorbed into DSP mul_11s_7ns_18_2_0_U235/buff0_reg.
+DSP Report: operator mul_11s_7ns_18_2_0_U235/tmp_product is absorbed into DSP mul_11s_7ns_18_2_0_U235/buff0_reg.
+DSP Report: Generating DSP mul_12s_7ns_19_2_0_U2/buff0_reg, operation Mode is: (A''*(B:0x35))'.
+DSP Report: register conv8_i_i_i48_i_int_reg_reg is absorbed into DSP mul_12s_7ns_19_2_0_U2/buff0_reg.
+DSP Report: register conv8_i_i_i48_i_read_reg_6319_reg is absorbed into DSP mul_12s_7ns_19_2_0_U2/buff0_reg.
+DSP Report: register mul_12s_7ns_19_2_0_U2/buff0_reg is absorbed into DSP mul_12s_7ns_19_2_0_U2/buff0_reg.
+DSP Report: operator mul_12s_7ns_19_2_0_U2/tmp_product is absorbed into DSP mul_12s_7ns_19_2_0_U2/buff0_reg.
+DSP Report: Generating DSP mul_11s_6s_17_2_0_U1/buff0_reg, operation Mode is: (A2*(B:0x3ffed))'.
+DSP Report: register conv8_i_i_i_i_int_reg_reg is absorbed into DSP mul_11s_6s_17_2_0_U1/buff0_reg.
+DSP Report: register mul_11s_6s_17_2_0_U1/buff0_reg is absorbed into DSP mul_11s_6s_17_2_0_U1/buff0_reg.
+DSP Report: operator mul_11s_6s_17_2_0_U1/tmp_product is absorbed into DSP mul_11s_6s_17_2_0_U1/buff0_reg.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:37 ; elapsed = 00:00:39 . Memory (MB): peak = 2656.113 ; gain = 808.164 ; free physical = 23913 ; free virtual = 48091
+---------------------------------------------------------------------------------
+ Sort Area is myproject__GCB0 mul_10s_6ns_16_5_0_U236/buff2_reg_10 : 0 0 : 488 905 : Used 1 time 0
+ Sort Area is myproject__GCB0 mul_10s_6ns_16_5_0_U236/buff2_reg_10 : 0 1 : 417 905 : Used 1 time 0
+ Sort Area is myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s__GB2 mul_10s_8ns_18_5_0_U78/buff2_reg_4 : 0 0 : 710 710 : Used 1 time 0
+ Sort Area is myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s__GB1 mul_9s_9ns_17_5_0_U75/buff2_reg_0 : 0 0 : 708 708 : Used 1 time 0
+ Sort Area is myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s__GB2 mul_9s_8ns_16_5_0_U74/buff2_reg_6 : 0 0 : 648 648 : Used 1 time 0
+ Sort Area is myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s__GB2 mul_9s_8ns_16_5_0_U79/buff2_reg_a : 0 0 : 648 648 : Used 1 time 0
+ Sort Area is myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s__GB0 mul_10s_7ns_16_5_0_U169/buff2_reg_e : 0 0 : 617 617 : Used 1 time 0
+ Sort Area is myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s__GB2 mul_10s_8s_17_5_0_U77/buff2_reg_8 : 0 0 : 617 617 : Used 1 time 0
+ Sort Area is myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s__GB0 mul_9s_7ns_15_5_0_U167/buff2_reg_f : 0 0 : 568 568 : Used 1 time 0
+ Sort Area is myproject__GCB0 mul_9s_7ns_16_5_0_U238/buff2_reg_13 : 0 0 : 568 568 : Used 1 time 0
+ Sort Area is myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s__GB2 mul_9s_8s_16_5_0_U76/buff2_reg_2 : 0 0 : 568 568 : Used 1 time 0
+ Sort Area is myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s__GB0 mul_10s_5ns_15_5_0_U170/buff2_reg_b : 0 0 : 427 427 : Used 1 time 0
+ Sort Area is myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s__GB0 mul_10s_6s_15_5_0_U168/buff2_reg_d : 0 0 : 427 427 : Used 1 time 0
+ Sort Area is myproject__GCB1 mul_12s_7ns_19_2_0_U2/buff0_reg_1c : 0 0 : 243 243 : Used 1 time 0
+ Sort Area is myproject__GCB0 mul_11s_10s_21_2_0_U239/buff0_reg_18 : 0 0 : 220 220 : Used 1 time 0
+ Sort Area is myproject__GCB1 mul_11s_6s_17_2_0_U1/buff0_reg_1a : 0 0 : 213 213 : Used 1 time 0
+ Sort Area is myproject__GCB0 mul_11s_6ns_17_2_0_U234/buff0_reg_14 : 0 0 : 180 180 : Used 1 time 0
+ Sort Area is myproject__GCB0 mul_11s_7ns_18_2_0_U235/buff0_reg_16 : 0 0 : 151 151 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++----------------------------------------------------------------------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name                                                                 | DSP Mapping        | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++----------------------------------------------------------------------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|myproject_mul_9s_9ns_17_5_0                                                 | ((A:0xb0)''*B'')'  | 9      | 10     | -      | -      | 19     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_9s_8s_16_5_0                                                  | (A''*(B:0xb4)'')'  | 9      | 8      | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_9s_8ns_16_5_0                                                 | (A''*(B:0x5c)'')'  | 9      | 9      | -      | -      | 18     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_10s_8ns_18_5_0                                                | (A''*(B:0x75)'')'  | 10     | 9      | -      | -      | 19     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_9s_8ns_16_5_0                                                 | (A''*(B:0x54)'')'  | 9      | 9      | -      | -      | 18     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_10s_8s_17_5_0                                                 | (A''*(B:0xa4)'')'  | 10     | 8      | -      | -      | 18     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_10s_5ns_15_5_0                                                | (A''*(B:0xd)'')'   | 10     | 6      | -      | -      | 16     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_10s_6s_15_5_0                                                 | (A''*(B:0x2b)'')'  | 10     | 6      | -      | -      | 16     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_10s_7ns_16_5_0                                                | (A''*(B:0x2b)'')'  | 10     | 8      | -      | -      | 18     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_9s_7ns_15_5_0                                                 | (A''*(B:0x2c)'')'  | 9      | 8      | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_10s_6ns_16_5_0                                                | (A''*(B:0x16)'')'  | 10     | 7      | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s | (A''*(B:0x19))'    | 11     | 6      | -      | -      | 17     | 2    | 0    | -    | -    | -     | 1    | 0    | 
+|myproject_mul_9s_7ns_16_5_0                                                 | (A''*(B:0x2c)'')'  | 9      | 8      | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_10s_5ns_15_5_0                                                | (ACIN2*(B:0xb)'')' | 10     | 6      | -      | -      | 16     | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s | (A2*(B:0x3fe60))'  | 11     | 10     | -      | -      | 21     | 1    | 0    | -    | -    | -     | 1    | 0    | 
+|myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s | (A2*(B:0x2c))'     | 11     | 7      | -      | -      | 18     | 1    | 0    | -    | -    | -     | 1    | 0    | 
+|myproject_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s | (A''*(B:0x35))'    | 12     | 7      | -      | -      | 19     | 2    | 0    | -    | -    | -     | 1    | 0    | 
+|myproject_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s | (A2*(B:0x3ffed))'  | 11     | 6      | -      | -      | 17     | 1    | 0    | -    | -    | -     | 1    | 0    | 
++----------------------------------------------------------------------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 2780.113 ; gain = 932.164 ; free physical = 23748 ; free virtual = 47927
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:53 ; elapsed = 00:00:55 . Memory (MB): peak = 2911.215 ; gain = 1063.266 ; free physical = 23553 ; free virtual = 47733
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:56 ; elapsed = 00:00:59 . Memory (MB): peak = 2911.215 ; gain = 1063.266 ; free physical = 23547 ; free virtual = 47746
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:59 ; elapsed = 00:01:02 . Memory (MB): peak = 2998.027 ; gain = 1150.078 ; free physical = 23354 ; free virtual = 47567
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:59 ; elapsed = 00:01:02 . Memory (MB): peak = 2998.027 ; gain = 1150.078 ; free physical = 23346 ; free virtual = 47559
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:00 ; elapsed = 00:01:02 . Memory (MB): peak = 2998.027 ; gain = 1150.078 ; free physical = 23239 ; free virtual = 47502
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:00 ; elapsed = 00:01:03 . Memory (MB): peak = 2998.027 ; gain = 1150.078 ; free physical = 23235 ; free virtual = 47498
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:00 ; elapsed = 00:01:03 . Memory (MB): peak = 2998.027 ; gain = 1150.078 ; free physical = 23241 ; free virtual = 47504
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:00 ; elapsed = 00:01:03 . Memory (MB): peak = 2998.027 ; gain = 1150.078 ; free physical = 23235 ; free virtual = 47498
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Static Shift Register Report:
++------------+------------------------------------------------------------------------------------------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|Module Name | RTL Name                                                                                                                           | Length | Width | Reset Signal | Pull out first Reg | Pull out last Reg | SRL16E | SRLC32E | 
++------------+------------------------------------------------------------------------------------------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|myproject   | grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301/conv8_i_i_i425_i_read_reg_6404_pp0_iter2_reg_reg[2]   | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301/conv_i_i_i576_i_read_reg_6432_pp0_iter2_reg_reg[5]    | 3      | 6     | NO           | NO                 | YES               | 6      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301/conv8_i_i_i542_i_read_reg_6423_pp0_iter2_reg_reg[2]   | 3      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301/conv_i_i_i347_i_read_reg_6388_pp0_iter2_reg_reg[4]    | 3      | 5     | NO           | NO                 | YES               | 5      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301/add_ln58_70_reg_7276_reg[4]                           | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301/conv8_i_i_i317_i_read_reg_6381_pp0_iter2_reg_reg[6]   | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301/conv8_i_i_i122_i_read_reg_6341_pp0_iter2_reg_reg[2]   | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_166_reg_7909_pp0_iter3_reg_reg[10]           | 3      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_167_reg_8164_pp0_iter5_reg_reg[7]            | 4      | 3     | NO           | YES                | YES               | 3      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_167_reg_8164_pp0_iter5_reg_reg[4]            | 5      | 1     | NO           | YES                | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_168_reg_7914_pp0_iter3_reg_reg[10]           | 3      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_171_reg_8169_reg[8]                          | 4      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_187_reg_7944_pp0_iter3_reg_reg[9]            | 4      | 1     | NO           | YES                | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_188_reg_8179_pp0_iter8_reg_reg[16]           | 5      | 9     | NO           | YES                | YES               | 9      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_188_reg_8179_pp0_iter8_reg_reg[7]            | 8      | 3     | NO           | YES                | YES               | 3      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_188_reg_8179_pp0_iter8_reg_reg[4]            | 9      | 2     | NO           | YES                | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_188_reg_8179_pp0_iter8_reg_reg[2]            | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_193_reg_8184_pp0_iter7_reg_reg[16]           | 4      | 7     | NO           | YES                | YES               | 7      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_193_reg_8184_pp0_iter7_reg_reg[9]            | 7      | 4     | NO           | YES                | YES               | 4      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_193_reg_8184_pp0_iter7_reg_reg[5]            | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/tmp59_reg_7729_pp0_iter4_reg_reg[9]                   | 4      | 2     | NO           | YES                | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_197_reg_7954_pp0_iter6_reg_reg[17]           | 5      | 14    | NO           | YES                | YES               | 14     | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_212_reg_8239_pp0_iter8_reg_reg[16]           | 4      | 8     | NO           | YES                | YES               | 8      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_212_reg_8239_pp0_iter8_reg_reg[8]            | 5      | 5     | NO           | YES                | YES               | 5      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_212_reg_8239_pp0_iter8_reg_reg[3]            | 6      | 4     | NO           | NO                 | YES               | 4      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_214_reg_8094_pp0_iter6_reg_reg[13]           | 4      | 4     | NO           | YES                | YES               | 4      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/tmp_308_reg_7638_pp0_iter4_reg_reg[11]                | 4      | 3     | NO           | NO                 | YES               | 3      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/tmp_308_reg_7638_pp0_iter4_reg_reg[8]                 | 3      | 3     | NO           | NO                 | YES               | 3      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_217_reg_8294_reg[3]                          | 4      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_223_reg_8194_pp0_iter7_reg_reg[18]           | 4      | 16    | NO           | YES                | YES               | 16     | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_224_reg_8309_reg[1]                          | 5      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_236_reg_8199_pp0_iter8_reg_reg[19]           | 5      | 12    | NO           | YES                | YES               | 12     | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_236_reg_8199_pp0_iter8_reg_reg[7]            | 6      | 2     | NO           | YES                | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_236_reg_8199_pp0_iter8_reg_reg[5]            | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_238_reg_8114_pp0_iter6_reg_reg[13]           | 4      | 5     | NO           | YES                | YES               | 5      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_241_reg_8299_reg[8]                          | 4      | 5     | NO           | NO                 | YES               | 5      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_246_reg_8204_pp0_iter7_reg_reg[19]           | 4      | 11    | NO           | YES                | YES               | 11     | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_246_reg_8204_pp0_iter7_reg_reg[8]            | 5      | 2     | NO           | YES                | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_246_reg_8204_pp0_iter7_reg_reg[6]            | 6      | 2     | NO           | YES                | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_246_reg_8204_pp0_iter7_reg_reg[4]            | 6      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_247_reg_8314_reg[3]                          | 5      | 4     | NO           | NO                 | YES               | 4      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_258_reg_8024_pp0_iter4_reg_reg[8]            | 4      | 1     | NO           | YES                | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_259_reg_8254_reg[5]                          | 4      | 6     | NO           | NO                 | YES               | 6      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_264_reg_8214_reg[8]                          | 3      | 6     | NO           | NO                 | YES               | 6      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_270_reg_8259_reg[2]                          | 4      | 3     | NO           | NO                 | YES               | 3      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/tmp_308_reg_7638_pp0_iter3_reg_reg[5]                 | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/data_23_val_read_reg_7299_pp0_iter2_reg_reg[8]        | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/lshr_ln42_22_reg_7849_reg[13]                         | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_197_reg_7954_pp0_iter6_reg_reg[3]            | 4      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/add_ln58_188_reg_8179_pp0_iter5_reg_reg[2]            | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i215_i_read_reg_23282_pp0_iter3_reg_reg[7]   | 4      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_560_reg_25816_reg[8]                          | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_561_reg_26101_reg[7]                          | 4      | 4     | NO           | NO                 | YES               | 4      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv_i_i_i640_i_read_reg_23371_pp0_iter2_reg_reg[8]    | 3      | 3     | NO           | NO                 | YES               | 3      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1746_i_read_reg_23574_pp0_iter2_reg_reg[1]  | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1629_i_read_reg_23552_pp0_iter4_reg_reg[1]  | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1239_i_read_reg_23486_pp0_iter3_reg_reg[8]  | 4      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1512_i_read_reg_23530_pp0_iter2_reg_reg[6]  | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i889_i_read_reg_23417_pp0_iter2_reg_reg[6]   | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i2063_i_read_reg_23633_pp0_iter4_reg_reg[1]  | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1707_i_read_reg_23569_pp0_iter4_reg_reg[1]  | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_389_reg_26186_reg[14]                         | 4      | 8     | NO           | YES                | YES               | 8      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1826_i_read_reg_23589_pp0_iter4_reg_reg[5]  | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i719_i_read_reg_23387_pp0_iter4_reg_reg[1]   | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1188_i_read_reg_23475_pp0_iter2_reg_reg[3]  | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i290_i_read_reg_23295_pp0_iter2_reg_reg[7]   | 3      | 3     | NO           | NO                 | YES               | 3      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i928_i_read_reg_23426_pp0_iter3_reg_reg[4]   | 4      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_331_reg_24680_pp0_iter6_reg_reg[9]            | 3      | 10    | NO           | NO                 | YES               | 10     | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_333_reg_25335_reg[7]                          | 3      | 8     | NO           | NO                 | YES               | 8      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i569_i_read_reg_23355_pp0_iter2_reg_reg[6]   | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i530_i_read_reg_23346_pp0_iter3_reg_reg[8]   | 4      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/mult_100_reg_23851_reg[7]                              | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1668_i_read_reg_23560_pp0_iter2_reg_reg[5]  | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1904_i_read_reg_23607_pp0_iter2_reg_reg[7]  | 3      | 3     | NO           | NO                 | YES               | 3      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_370_reg_25405_reg[11]                         | 3      | 4     | NO           | NO                 | YES               | 4      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_371_reg_25911_reg[7]                          | 4      | 8     | NO           | NO                 | YES               | 8      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_377_reg_25916_reg[1]                          | 4      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1785_i_read_reg_23580_pp0_iter2_reg_reg[7]  | 3      | 3     | NO           | NO                 | YES               | 3      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/trunc_ln111_28_reg_26136_pp0_iter8_reg_reg[0]          | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i452_i_read_reg_23326_pp0_iter4_reg_reg[7]   | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1096_i_read_reg_23458_pp0_iter2_reg_reg[7]  | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/tmp79_reg_23727_reg[5]                                 | 3      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1512_i_read_reg_23530_pp0_iter5_reg_reg[6]  | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/tmp_22_reg_26111_pp0_iter8_reg_reg[8]                  | 4      | 2     | NO           | YES                | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_425_reg_25956_reg[7]                          | 4      | 2     | NO           | YES                | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_425_reg_25956_reg[5]                          | 3      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i343_i_read_reg_23301_pp0_iter4_reg_reg[8]   | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i177_i_read_reg_23275_pp0_iter4_reg_reg[5]   | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1434_i_read_reg_23522_pp0_iter5_reg_reg[6]  | 6      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1904_i_read_reg_23607_pp0_iter3_reg_reg[4]  | 4      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1904_i_read_reg_23607_pp0_iter4_reg_reg[3]  | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/sub_ln58_26_reg_24740_reg[12]                          | 6      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1590_i_read_reg_23543_pp0_iter4_reg_reg[6]  | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1149_i_read_reg_23468_pp0_iter4_reg_reg[8]  | 5      | 7     | NO           | NO                 | YES               | 7      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/lshr_ln111_s_reg_26121_pp0_iter8_reg_reg[6]            | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_349_reg_25891_reg[9]                          | 3      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv4_i_i_i_i433_i_read_reg_23317_pp0_iter2_reg_reg[9] | 3      | 10    | NO           | NO                 | YES               | 10     | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i253_i_read_reg_23290_pp0_iter4_reg_reg[1]   | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_383_reg_25921_pp0_iter8_reg_reg[8]            | 4      | 1     | NO           | YES                | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv_i_i_i104_i_read_reg_23261_pp0_iter3_reg_reg[3]    | 4      | 4     | NO           | NO                 | YES               | 4      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_365_reg_25906_reg[5]                          | 4      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_366_reg_26176_reg[4]                          | 5      | 5     | NO           | NO                 | YES               | 5      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i2102_i_read_reg_23641_pp0_iter3_reg_reg[7]  | 4      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_300_reg_25841_reg[8]                          | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv8_i_i_i1865_i_read_reg_23600_pp0_iter4_reg_reg[7]  | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv_i_i_i640_i_read_reg_23371_pp0_iter4_reg_reg[0]    | 5      | 5     | NO           | NO                 | YES               | 5      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/conv_i_i_i640_i_read_reg_23371_pp0_iter3_reg_reg[5]    | 4      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_1_val_read_reg_12578_pp0_iter4_reg_reg[7]         | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_16_val_read_reg_12462_pp0_iter3_reg_reg[8]        | 4      | 7     | NO           | NO                 | YES               | 7      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_27_val_read_reg_12381_pp0_iter4_reg_reg[6]        | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_25_val_read_reg_12391_pp0_iter4_reg_reg[8]        | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/add_ln58_791_reg_14348_pp0_iter8_reg_reg[7]            | 4      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/add_ln58_791_reg_14348_pp0_iter8_reg_reg[6]            | 5      | 5     | NO           | NO                 | YES               | 5      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_11_val_read_reg_12503_pp0_iter4_reg_reg[7]        | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_7_val_read_reg_12535_pp0_iter4_reg_reg[3]         | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/add_ln58_626_reg_14418_reg[2]                          | 4      | 2     | NO           | YES                | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/add_ln58_631_reg_14118_reg[3]                          | 4      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/add_ln58_632_reg_14423_reg[1]                          | 5      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/add_ln58_583_reg_14383_reg[10]                         | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_17_val_read_reg_12453_pp0_iter3_reg_reg[7]        | 4      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/add_ln58_597_reg_14063_reg[4]                          | 4      | 1     | NO           | YES                | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/add_ln58_605_reg_14398_reg[5]                          | 4      | 2     | NO           | YES                | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/add_ln58_611_reg_14403_reg[7]                          | 4      | 3     | NO           | YES                | YES               | 3      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_4_val_read_reg_12555_pp0_iter5_reg_reg[2]         | 6      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/add_ln58_757_reg_14483_reg[6]                          | 4      | 4     | NO           | NO                 | YES               | 4      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/trunc_ln111_36_reg_14013_pp0_iter8_reg_reg[8]          | 3      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/add_ln58_672_reg_14438_reg[9]                          | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/trunc_ln111_40_reg_14018_pp0_iter8_reg_reg[7]          | 3      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/add_ln58_715_reg_14463_reg[5]                          | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_30_val_read_reg_12352_pp0_iter4_reg_reg[8]        | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_9_val_read_reg_12513_pp0_iter4_reg_reg[7]         | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_14_val_read_reg_12477_pp0_iter4_reg_reg[8]        | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_13_val_read_reg_12486_pp0_iter4_reg_reg[8]        | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_0_val_read_reg_12589_pp0_iter4_reg_reg[9]         | 5      | 10    | NO           | NO                 | YES               | 10     | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_2_val_read_reg_12571_pp0_iter4_reg_reg[8]         | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_3_val_read_reg_12560_pp0_iter4_reg_reg[5]         | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_5_val_read_reg_12546_pp0_iter3_reg_reg[8]         | 4      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_15_val_read_reg_12472_pp0_iter4_reg_reg[2]        | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_21_val_read_reg_12419_pp0_iter5_reg_reg[3]        | 6      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_23_val_read_reg_12401_pp0_iter3_reg_reg[6]        | 4      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_29_val_read_reg_12360_pp0_iter4_reg_reg[5]        | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_19_val_read_reg_12436_pp0_iter4_reg_reg[4]        | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_20_val_read_reg_12426_pp0_iter4_reg_reg[5]        | 5      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_22_val_read_reg_12411_pp0_iter4_reg_reg[8]        | 5      | 5     | NO           | NO                 | YES               | 5      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_18_val_read_reg_12444_pp0_iter3_reg_reg[7]        | 4      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_12_val_read_reg_12493_pp0_iter3_reg_reg[8]        | 4      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/data_8_val_read_reg_12522_pp0_iter3_reg_reg[9]         | 4      | 6     | NO           | NO                 | YES               | 6      | 0       | 
+|myproject   | grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/add_ln58_589_reg_14388_reg[3]                          | 4      | 3     | NO           | YES                | YES               | 3      | 0       | 
++------------+------------------------------------------------------------------------------------------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++----------------------------------------------------------------------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name                                                                 | DSP Mapping   | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++----------------------------------------------------------------------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|myproject_mul_10s_5ns_15_5_0                                                | ((A''*B'')')' | 30     | 4      | -      | -      | 15     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_10s_6s_15_5_0                                                 | ((A''*B'')')' | 30     | 18     | -      | -      | 15     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_10s_7ns_16_5_0                                                | ((A''*B'')')' | 30     | 6      | -      | -      | 16     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_9s_7ns_15_5_0                                                 | ((A''*B'')')' | 30     | 6      | -      | -      | 15     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_10s_8ns_18_5_0                                                | ((A''*B'')')' | 30     | 7      | -      | -      | 18     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_10s_8s_17_5_0                                                 | ((A''*B'')')' | 30     | 18     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_9s_8ns_16_5_0                                                 | ((A''*B'')')' | 30     | 7      | -      | -      | 16     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_9s_8ns_16_5_0                                                 | ((A''*B'')')' | 30     | 7      | -      | -      | 16     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_9s_8s_16_5_0                                                  | ((A''*B'')')' | 30     | 18     | -      | -      | 16     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_9s_9ns_17_5_0                                                 | ((A''*B'')')' | 30     | 8      | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_10s_5ns_15_5_0                                                | ((A'*B'')')'  | 0      | 4      | -      | -      | 15     | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_10s_6ns_16_5_0                                                | ((A''*B'')')' | 30     | 5      | -      | -      | 16     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s | ((A''*B)')'   | 30     | 18     | -      | -      | 21     | 2    | 0    | -    | -    | -     | 1    | 1    | 
+|myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s | ((A''*B)')'   | 30     | 5      | -      | -      | 17     | 2    | 0    | -    | -    | -     | 1    | 1    | 
+|myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s | ((A''*B)')'   | 30     | 6      | -      | -      | 18     | 2    | 0    | -    | -    | -     | 1    | 1    | 
+|myproject_mul_9s_7ns_16_5_0                                                 | ((A''*B'')')' | 30     | 6      | -      | -      | 16     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|myproject_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s | ((A''*B)')'   | 30     | 18     | -      | -      | 17     | 2    | 0    | -    | -    | -     | 1    | 1    | 
+|myproject_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s | ((A''*B)')'   | 30     | 6      | -      | -      | 19     | 2    | 0    | -    | -    | -     | 1    | 1    | 
++----------------------------------------------------------------------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |CARRY4  |  1752|
+|2     |DSP48E1 |    18|
+|6     |LUT1    |  1038|
+|7     |LUT2    |  4662|
+|8     |LUT3    |  1281|
+|9     |LUT4    |   504|
+|10    |LUT5    |   137|
+|11    |LUT6    |   102|
+|12    |SRL16E  |   401|
+|13    |FDRE    |  9697|
++------+--------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:00 ; elapsed = 00:01:03 . Memory (MB): peak = 2998.027 ; gain = 1150.078 ; free physical = 23235 ; free virtual = 47498
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:57 ; elapsed = 00:01:00 . Memory (MB): peak = 2998.027 ; gain = 1061.578 ; free physical = 23244 ; free virtual = 47491
+Synthesis Optimization Complete : Time (s): cpu = 00:01:00 ; elapsed = 00:01:03 . Memory (MB): peak = 2998.035 ; gain = 1150.078 ; free physical = 23244 ; free virtual = 47491
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.1 . Memory (MB): peak = 2998.035 ; gain = 0.000 ; free physical = 23303 ; free virtual = 47550
+INFO: [Netlist 29-17] Analyzing 1770 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3054.055 ; gain = 0.000 ; free physical = 23310 ; free virtual = 47576
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: cbf1cb50
+INFO: [Common 17-83] Releasing license: Synthesis
+129 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:06 ; elapsed = 00:01:07 . Memory (MB): peak = 3054.090 ; gain = 1375.695 ; free physical = 23256 ; free virtual = 47539
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2204.228; main = 2054.400; forked = 253.336
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3907.082; main = 3054.059; forked = 995.863
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.04 . Memory (MB): peak = 3078.066 ; gain = 0.000 ; free physical = 23245 ; free virtual = 47532
+INFO: [Common 17-1381] The checkpoint '/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1/bd_0_hls_inst_0.dcp' has been generated.
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP bd_0_hls_inst_0, cache-ID = 909defa548aef748
+INFO: [Coretcl 2-1174] Renamed 24 cell refs.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3078.066 ; gain = 0.000 ; free physical = 23264 ; free virtual = 47564
+INFO: [Common 17-1381] The checkpoint '/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1/bd_0_hls_inst_0.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file bd_0_hls_inst_0_utilization_synth.rpt -pb bd_0_hls_inst_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sun Aug  2 16:39:42 2026...

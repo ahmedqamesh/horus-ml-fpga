@@ -1,0 +1,3 @@
+relativeroot=/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component
+original_argv=--mode hls --impl --config /home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/hls_config.cfg --work_dir pitaya_hls_component 
+

@@ -1,0 +1,5 @@
+cp -r scripts/pitaya_hls_hgq_jet_model/firmware/weights sources/components/pitaya_hls_component/pitaya_hls_component/hls/csim/build/
+
+3. run simulation
+Success
+4. define top function

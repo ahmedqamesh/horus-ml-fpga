@@ -1,0 +1,156 @@
+<ENTRY>
+{
+ "thisFile": "/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/pitaya_hls_component.hlsrun_csim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Sun Aug  2 14:42:00 2026",
+ "timestampMillis": "1785674520482",
+ "buildStep": {
+  "cmdId": "7b994ac5-8305-42c7-8d67-edb618e9b7e6",
+  "name": "vitis-run",
+  "logFile": "/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/logs/pitaya_hls_component.steps.log",
+  "commandLine": "/home/aq/installations/xilinx_2025/2025.2/Vitis/bin/unwrapped/lnx64.o/vitis-run  --mode hls --csim --config /home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/hls_config.cfg --work_dir pitaya_hls_component ",
+  "args": [
+   "--mode",
+   "hls",
+   "--csim",
+   "--config",
+   "/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/hls_config.cfg",
+   "--work_dir",
+   "pitaya_hls_component"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Aug  2 14:42:00 2026",
+ "timestampMillis": "1785674520482",
+ "status": {
+  "cmdId": "7b994ac5-8305-42c7-8d67-edb618e9b7e6",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Sun Aug  2 14:42:03 2026",
+ "timestampMillis": "1785674523512",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_C_SIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "myproject",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/aq/git/horus-ml-fpga/scripts/pitaya_hls_hgq_jet_model/firmware/myproject.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2025.2"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Sun Aug  2 14:42:03 2026",
+ "timestampMillis": "1785674523512",
+ "buildStep": {
+  "cmdId": "3376f2fe-fad2-41ff-b37d-960a9eaf8603",
+  "name": "",
+  "logFile": "/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Aug  2 14:42:03 2026",
+ "timestampMillis": "1785674523513",
+ "status": {
+  "cmdId": "3376f2fe-fad2-41ff-b37d-960a9eaf8603",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Aug  2 14:42:03 2026",
+ "timestampMillis": "1785674523963",
+ "status": {
+  "cmdId": "3376f2fe-fad2-41ff-b37d-960a9eaf8603",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sun Aug  2 14:42:04 2026",
+ "timestampMillis": "1785674524175",
+ "status": {
+  "cmdId": "7b994ac5-8305-42c7-8d67-edb618e9b7e6",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sun Aug  2 14:42:04 2026",
+ "timestampMillis": "1785674524175",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sun Aug  2 14:42:04 2026",
+ "timestampMillis": "1785674524176",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

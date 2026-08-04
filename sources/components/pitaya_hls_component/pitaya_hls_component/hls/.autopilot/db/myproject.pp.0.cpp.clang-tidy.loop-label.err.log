@@ -1,0 +1,5 @@
+20 warnings and 3 errors generated.
+Error while processing /home/aq/git/horus-ml-fpga/sources/components/pitaya_hls_component/pitaya_hls_component/hls/.autopilot/db/myproject.pp.0.cpp.
+clang-tidy applied 82 of 82 suggested fixes.
+Suppressed 411 warnings (391 in non-user code, 20 with check filters).
+Use -header-filter=.* to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

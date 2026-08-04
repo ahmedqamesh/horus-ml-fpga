@@ -1,0 +1,24 @@
+
+
+Implementation tool: Xilinx Vivado v.2025.2
+Project:             pitaya_hls_component
+Solution:            hls
+Device target:       xc7z010-clg400-1
+Report date:         Sun Aug 02 16:41:15 CEST 2026
+
+#=== Post-Implementation Resource usage ===
+SLICE:         2886
+LUT:           6081
+FF:            9715
+DSP:             18
+BRAM:             0
+URAM:             0
+LATCH:            0
+SRL:            315
+CLB:              0
+
+#=== Final timing ===
+CP required:                     5.000
+CP achieved post-synthesis:      4.874
+CP achieved post-implementation: 4.943
+Timing met

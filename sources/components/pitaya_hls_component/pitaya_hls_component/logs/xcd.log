@@ -1,0 +1,692 @@
+Wed Jul 29 22:57:55 2026: Running xcd server. This server was built by gradle.
+Wed Jul 29 22:57:55 2026: Server was asked to start on port: '41097'
+Wed Jul 29 22:57:55 2026: Server is using token UUID: '61c7c647-bd26-42c1-a199-501a90834c37'
+Wed Jul 29 22:57:55 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Wed Jul 29 22:57:55 2026: Attempting to start server on port '41097'
+Wed Jul 29 22:57:55 2026: XCD main fifo: created main fifo '/tmp/xcdmain61c7c647-bd26-42c1-a199-501a90834c37', fd read = 13
+Wed Jul 29 22:57:55 2026: Running Dispatch Server
+Wed Jul 29 22:57:55 2026: Version 2.2.0
+Wed Jul 29 22:57:57 2026: Dispatch Server: Accepted socket connection from client
+Wed Jul 29 22:57:57 2026: Starting Socket connection
+Wed Jul 29 22:57:57 2026: EXCHANGE_TOKEN received, server token: 61c7c647-bd26-42c1-a199-501a90834c37, passed token: 61c7c647-bd26-42c1-a199-501a90834c37
+Wed Jul 29 22:57:57 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Wed Jul 29 22:57:57 2026: SESSION_MGR: creating session with session uuid: '353ae650-49b6-4287-bde0-194385f477ed' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:57:57 2026: KERNEL_SVC: creating session with uuid: '353ae650-49b6-4287-bde0-194385f477ed' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:57:57 2026: GUIDANCE_SMGR: creating guidance session with uuid: '353ae650-49b6-4287-bde0-194385f477ed' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:57:57 2026: SYSTEM_DIAGRAM: creating session with uuid: '353ae650-49b6-4287-bde0-194385f477ed' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:58:00 2026: Dispatch Server: Accepted socket connection from client
+Wed Jul 29 22:58:00 2026: Starting Socket connection
+Wed Jul 29 22:58:06 2026: SESSION_MGR: closing session for UUID '353ae650-49b6-4287-bde0-194385f477ed' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:58:06 2026: KERNEL_SVC: closing session for UUID '353ae650-49b6-4287-bde0-194385f477ed' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:58:06 2026: GUIDANCE_SMGR: closing session for UUID '353ae650-49b6-4287-bde0-194385f477ed' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:58:06 2026: SYSTEM_DIAGRAM: closing session for UUID '353ae650-49b6-4287-bde0-194385f477ed' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:58:06 2026: STOP_SERVER received, server token: 61c7c647-bd26-42c1-a199-501a90834c37, passed token: 61c7c647-bd26-42c1-a199-501a90834c37
+Wed Jul 29 22:58:06 2026: Socket received request to stop server.
+Wed Jul 29 22:58:06 2026: Dispatch Server: do_await_stop
+Wed Jul 29 22:58:06 2026: Dispatch Server: stopping mainFifo_
+Wed Jul 29 22:58:06 2026: XCD main fifo: Stopping
+Wed Jul 29 22:58:06 2026: XCD main fifo: do_read error code: Operation canceled
+Wed Jul 29 22:58:06 2026: XCD main fifo: bytes_transferred: 0
+Wed Jul 29 22:58:06 2026: SERVER: destructor for server bound to port 41097
+Wed Jul 29 22:58:06 2026: XCD main fifo: Good unlink of /tmp/xcdmain61c7c647-bd26-42c1-a199-501a90834c37
+Wed Jul 29 22:58:06 2026: Server exiting with status 0.
+Wed Jul 29 22:58:06 2026: Closing log file.
+Wed Jul 29 22:58:39 2026: Running xcd server. This server was built by gradle.
+Wed Jul 29 22:58:39 2026: Server was asked to start on port: '42113'
+Wed Jul 29 22:58:39 2026: Server is using token UUID: 'aaa59399-4045-4f12-8275-e941e718ffbb'
+Wed Jul 29 22:58:39 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Wed Jul 29 22:58:39 2026: Attempting to start server on port '42113'
+Wed Jul 29 22:58:39 2026: XCD main fifo: created main fifo '/tmp/xcdmainaaa59399-4045-4f12-8275-e941e718ffbb', fd read = 13
+Wed Jul 29 22:58:39 2026: Running Dispatch Server
+Wed Jul 29 22:58:39 2026: Version 2.2.0
+Wed Jul 29 22:58:40 2026: Dispatch Server: Accepted socket connection from client
+Wed Jul 29 22:58:40 2026: Starting Socket connection
+Wed Jul 29 22:58:40 2026: EXCHANGE_TOKEN received, server token: aaa59399-4045-4f12-8275-e941e718ffbb, passed token: aaa59399-4045-4f12-8275-e941e718ffbb
+Wed Jul 29 22:58:41 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Wed Jul 29 22:58:41 2026: SESSION_MGR: creating session with session uuid: 'b16534dd-31a4-4817-95d5-6b12a3c973fc' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:58:41 2026: KERNEL_SVC: creating session with uuid: 'b16534dd-31a4-4817-95d5-6b12a3c973fc' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:58:41 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'b16534dd-31a4-4817-95d5-6b12a3c973fc' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:58:41 2026: SYSTEM_DIAGRAM: creating session with uuid: 'b16534dd-31a4-4817-95d5-6b12a3c973fc' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:58:44 2026: Dispatch Server: Accepted socket connection from client
+Wed Jul 29 22:58:44 2026: Starting Socket connection
+Wed Jul 29 22:58:44 2026: SESSION_MGR: closing session for UUID 'b16534dd-31a4-4817-95d5-6b12a3c973fc' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:58:44 2026: KERNEL_SVC: closing session for UUID 'b16534dd-31a4-4817-95d5-6b12a3c973fc' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:58:44 2026: GUIDANCE_SMGR: closing session for UUID 'b16534dd-31a4-4817-95d5-6b12a3c973fc' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:58:44 2026: SYSTEM_DIAGRAM: closing session for UUID 'b16534dd-31a4-4817-95d5-6b12a3c973fc' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 22:58:44 2026: STOP_SERVER received, server token: aaa59399-4045-4f12-8275-e941e718ffbb, passed token: aaa59399-4045-4f12-8275-e941e718ffbb
+Wed Jul 29 22:58:44 2026: Socket received request to stop server.
+Wed Jul 29 22:58:44 2026: Dispatch Server: do_await_stop
+Wed Jul 29 22:58:44 2026: Dispatch Server: stopping mainFifo_
+Wed Jul 29 22:58:44 2026: XCD main fifo: Stopping
+Wed Jul 29 22:58:44 2026: XCD main fifo: do_read error code: Operation canceled
+Wed Jul 29 22:58:44 2026: XCD main fifo: bytes_transferred: 0
+Wed Jul 29 22:58:44 2026: SERVER: destructor for server bound to port 42113
+Wed Jul 29 22:58:44 2026: XCD main fifo: Good unlink of /tmp/xcdmainaaa59399-4045-4f12-8275-e941e718ffbb
+Wed Jul 29 22:58:44 2026: Server exiting with status 0.
+Wed Jul 29 22:58:44 2026: Closing log file.
+Wed Jul 29 23:11:03 2026: Running xcd server. This server was built by gradle.
+Wed Jul 29 23:11:03 2026: Server was asked to start on port: '45443'
+Wed Jul 29 23:11:03 2026: Server is using token UUID: '23f9a92f-6235-4428-9b97-0034031c39db'
+Wed Jul 29 23:11:03 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Wed Jul 29 23:11:03 2026: Attempting to start server on port '45443'
+Wed Jul 29 23:11:03 2026: XCD main fifo: created main fifo '/tmp/xcdmain23f9a92f-6235-4428-9b97-0034031c39db', fd read = 13
+Wed Jul 29 23:11:03 2026: Running Dispatch Server
+Wed Jul 29 23:11:03 2026: Version 2.2.0
+Wed Jul 29 23:11:05 2026: Dispatch Server: Accepted socket connection from client
+Wed Jul 29 23:11:05 2026: Starting Socket connection
+Wed Jul 29 23:11:05 2026: EXCHANGE_TOKEN received, server token: 23f9a92f-6235-4428-9b97-0034031c39db, passed token: 23f9a92f-6235-4428-9b97-0034031c39db
+Wed Jul 29 23:11:05 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Wed Jul 29 23:11:05 2026: SESSION_MGR: creating session with session uuid: 'e04af384-53e2-4769-ba97-b4a105dadd53' and name 'v++_compile_pitaya_hls_component'
+Wed Jul 29 23:11:05 2026: KERNEL_SVC: creating session with uuid: 'e04af384-53e2-4769-ba97-b4a105dadd53' and name 'v++_compile_pitaya_hls_component'
+Wed Jul 29 23:11:05 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'e04af384-53e2-4769-ba97-b4a105dadd53' and name 'v++_compile_pitaya_hls_component'
+Wed Jul 29 23:11:05 2026: SYSTEM_DIAGRAM: creating session with uuid: 'e04af384-53e2-4769-ba97-b4a105dadd53' and name 'v++_compile_pitaya_hls_component'
+Wed Jul 29 23:11:08 2026: Dispatch Server: Accepted socket connection from client
+Wed Jul 29 23:11:08 2026: Starting Socket connection
+Wed Jul 29 23:12:18 2026: SESSION_MGR: closing session for UUID 'e04af384-53e2-4769-ba97-b4a105dadd53' with name 'v++_compile_pitaya_hls_component'
+Wed Jul 29 23:12:18 2026: KERNEL_SVC: closing session for UUID 'e04af384-53e2-4769-ba97-b4a105dadd53' with name 'v++_compile_pitaya_hls_component'
+Wed Jul 29 23:12:18 2026: GUIDANCE_SMGR: closing session for UUID 'e04af384-53e2-4769-ba97-b4a105dadd53' with name 'v++_compile_pitaya_hls_component'
+Wed Jul 29 23:12:18 2026: SYSTEM_DIAGRAM: closing session for UUID 'e04af384-53e2-4769-ba97-b4a105dadd53' with name 'v++_compile_pitaya_hls_component'
+Wed Jul 29 23:12:18 2026: STOP_SERVER received, server token: 23f9a92f-6235-4428-9b97-0034031c39db, passed token: 23f9a92f-6235-4428-9b97-0034031c39db
+Wed Jul 29 23:12:18 2026: Socket received request to stop server.
+Wed Jul 29 23:12:18 2026: Dispatch Server: do_await_stop
+Wed Jul 29 23:12:18 2026: Dispatch Server: stopping mainFifo_
+Wed Jul 29 23:12:18 2026: XCD main fifo: Stopping
+Wed Jul 29 23:12:18 2026: XCD main fifo: do_read error code: Operation canceled
+Wed Jul 29 23:12:18 2026: XCD main fifo: bytes_transferred: 0
+Wed Jul 29 23:12:18 2026: SERVER: destructor for server bound to port 45443
+Wed Jul 29 23:12:18 2026: XCD main fifo: Good unlink of /tmp/xcdmain23f9a92f-6235-4428-9b97-0034031c39db
+Wed Jul 29 23:12:18 2026: Server exiting with status 0.
+Wed Jul 29 23:12:18 2026: Closing log file.
+Wed Jul 29 23:15:03 2026: Running xcd server. This server was built by gradle.
+Wed Jul 29 23:15:03 2026: Server was asked to start on port: '42103'
+Wed Jul 29 23:15:03 2026: Server is using token UUID: '939fa1be-3242-4385-abc8-1f868d714cb6'
+Wed Jul 29 23:15:03 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Wed Jul 29 23:15:03 2026: Attempting to start server on port '42103'
+Wed Jul 29 23:15:03 2026: XCD main fifo: created main fifo '/tmp/xcdmain939fa1be-3242-4385-abc8-1f868d714cb6', fd read = 13
+Wed Jul 29 23:15:03 2026: Running Dispatch Server
+Wed Jul 29 23:15:03 2026: Version 2.2.0
+Wed Jul 29 23:15:10 2026: Running xcd server. This server was built by gradle.
+Wed Jul 29 23:15:10 2026: Server was asked to start on port: '35521'
+Wed Jul 29 23:15:10 2026: Server is using token UUID: '44d8eac2-2c6a-4f47-b593-90e466594373'
+Wed Jul 29 23:15:10 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Wed Jul 29 23:15:10 2026: Attempting to start server on port '35521'
+Wed Jul 29 23:15:10 2026: XCD main fifo: created main fifo '/tmp/xcdmain44d8eac2-2c6a-4f47-b593-90e466594373', fd read = 13
+Wed Jul 29 23:15:10 2026: Running Dispatch Server
+Wed Jul 29 23:15:10 2026: Version 2.2.0
+Wed Jul 29 23:15:11 2026: Dispatch Server: Accepted socket connection from client
+Wed Jul 29 23:15:11 2026: Starting Socket connection
+Wed Jul 29 23:15:11 2026: EXCHANGE_TOKEN received, server token: 44d8eac2-2c6a-4f47-b593-90e466594373, passed token: 44d8eac2-2c6a-4f47-b593-90e466594373
+Wed Jul 29 23:15:12 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Wed Jul 29 23:15:12 2026: SESSION_MGR: creating session with session uuid: 'd838e835-8a0a-477b-883c-2baec866ce3f' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:15:12 2026: KERNEL_SVC: creating session with uuid: 'd838e835-8a0a-477b-883c-2baec866ce3f' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:15:12 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'd838e835-8a0a-477b-883c-2baec866ce3f' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:15:12 2026: SYSTEM_DIAGRAM: creating session with uuid: 'd838e835-8a0a-477b-883c-2baec866ce3f' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:15:15 2026: Dispatch Server: Accepted socket connection from client
+Wed Jul 29 23:15:15 2026: Starting Socket connection
+Wed Jul 29 23:15:20 2026: SESSION_MGR: closing session for UUID 'd838e835-8a0a-477b-883c-2baec866ce3f' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:15:20 2026: KERNEL_SVC: closing session for UUID 'd838e835-8a0a-477b-883c-2baec866ce3f' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:15:20 2026: GUIDANCE_SMGR: closing session for UUID 'd838e835-8a0a-477b-883c-2baec866ce3f' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:15:20 2026: SYSTEM_DIAGRAM: closing session for UUID 'd838e835-8a0a-477b-883c-2baec866ce3f' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:15:20 2026: STOP_SERVER received, server token: 44d8eac2-2c6a-4f47-b593-90e466594373, passed token: 44d8eac2-2c6a-4f47-b593-90e466594373
+Wed Jul 29 23:15:20 2026: Socket received request to stop server.
+Wed Jul 29 23:15:20 2026: Dispatch Server: do_await_stop
+Wed Jul 29 23:15:20 2026: Dispatch Server: stopping mainFifo_
+Wed Jul 29 23:15:20 2026: XCD main fifo: Stopping
+Wed Jul 29 23:15:20 2026: XCD main fifo: do_read error code: Operation canceled
+Wed Jul 29 23:15:20 2026: XCD main fifo: bytes_transferred: 0
+Wed Jul 29 23:15:20 2026: SERVER: destructor for server bound to port 35521
+Wed Jul 29 23:15:20 2026: XCD main fifo: Good unlink of /tmp/xcdmain44d8eac2-2c6a-4f47-b593-90e466594373
+Wed Jul 29 23:15:20 2026: Server exiting with status 0.
+Wed Jul 29 23:15:20 2026: Closing log file.
+Wed Jul 29 23:16:27 2026: Running xcd server. This server was built by gradle.
+Wed Jul 29 23:16:27 2026: Server was asked to start on port: '37717'
+Wed Jul 29 23:16:27 2026: Server is using token UUID: '1de33407-6502-4cc0-9e1c-3b442cf9c75d'
+Wed Jul 29 23:16:27 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Wed Jul 29 23:16:27 2026: Attempting to start server on port '37717'
+Wed Jul 29 23:16:27 2026: XCD main fifo: created main fifo '/tmp/xcdmain1de33407-6502-4cc0-9e1c-3b442cf9c75d', fd read = 13
+Wed Jul 29 23:16:27 2026: Running Dispatch Server
+Wed Jul 29 23:16:27 2026: Version 2.2.0
+Wed Jul 29 23:16:28 2026: Dispatch Server: Accepted socket connection from client
+Wed Jul 29 23:16:28 2026: Starting Socket connection
+Wed Jul 29 23:16:28 2026: EXCHANGE_TOKEN received, server token: 1de33407-6502-4cc0-9e1c-3b442cf9c75d, passed token: 1de33407-6502-4cc0-9e1c-3b442cf9c75d
+Wed Jul 29 23:16:29 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Wed Jul 29 23:16:29 2026: SESSION_MGR: creating session with session uuid: '10859dfe-eda4-4a50-9f5f-e3c383210afe' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:16:29 2026: KERNEL_SVC: creating session with uuid: '10859dfe-eda4-4a50-9f5f-e3c383210afe' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:16:29 2026: GUIDANCE_SMGR: creating guidance session with uuid: '10859dfe-eda4-4a50-9f5f-e3c383210afe' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:16:29 2026: SYSTEM_DIAGRAM: creating session with uuid: '10859dfe-eda4-4a50-9f5f-e3c383210afe' and name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:16:31 2026: Dispatch Server: Accepted socket connection from client
+Wed Jul 29 23:16:31 2026: Starting Socket connection
+Wed Jul 29 23:16:48 2026: Dispatch Server: Accepted socket connection from client
+Wed Jul 29 23:16:48 2026: Starting Socket connection
+Wed Jul 29 23:18:08 2026: Dispatch Server: Accepted socket connection from client
+Wed Jul 29 23:18:08 2026: Starting Socket connection
+Wed Jul 29 23:18:45 2026: Dispatch Server: Accepted socket connection from client
+Wed Jul 29 23:18:45 2026: Starting Socket connection
+Wed Jul 29 23:19:42 2026: SESSION_MGR: closing session for UUID '10859dfe-eda4-4a50-9f5f-e3c383210afe' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:19:42 2026: KERNEL_SVC: closing session for UUID '10859dfe-eda4-4a50-9f5f-e3c383210afe' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:19:42 2026: GUIDANCE_SMGR: closing session for UUID '10859dfe-eda4-4a50-9f5f-e3c383210afe' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:19:42 2026: SYSTEM_DIAGRAM: closing session for UUID '10859dfe-eda4-4a50-9f5f-e3c383210afe' with name 'vitis-run_compile_pitaya_hls_component'
+Wed Jul 29 23:19:42 2026: STOP_SERVER received, server token: 1de33407-6502-4cc0-9e1c-3b442cf9c75d, passed token: 1de33407-6502-4cc0-9e1c-3b442cf9c75d
+Wed Jul 29 23:19:42 2026: Socket received request to stop server.
+Wed Jul 29 23:19:42 2026: Dispatch Server: do_await_stop
+Wed Jul 29 23:19:42 2026: Dispatch Server: stopping mainFifo_
+Wed Jul 29 23:19:42 2026: XCD main fifo: Stopping
+Wed Jul 29 23:19:42 2026: XCD main fifo: do_read error code: Operation canceled
+Wed Jul 29 23:19:42 2026: XCD main fifo: bytes_transferred: 0
+Wed Jul 29 23:19:42 2026: SERVER: destructor for server bound to port 37717
+Wed Jul 29 23:19:42 2026: XCD main fifo: Good unlink of /tmp/xcdmain1de33407-6502-4cc0-9e1c-3b442cf9c75d
+Wed Jul 29 23:19:42 2026: Server exiting with status 0.
+Wed Jul 29 23:19:42 2026: Closing log file.
+Thu Jul 30 21:56:05 2026: Running xcd server. This server was built by gradle.
+Thu Jul 30 21:56:05 2026: Server was asked to start on port: '34783'
+Thu Jul 30 21:56:05 2026: Server is using token UUID: '0f27fb76-b268-4c6e-ae51-b4b54310f44f'
+Thu Jul 30 21:56:05 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Jul 30 21:56:05 2026: Attempting to start server on port '34783'
+Thu Jul 30 21:56:05 2026: XCD main fifo: created main fifo '/tmp/xcdmain0f27fb76-b268-4c6e-ae51-b4b54310f44f', fd read = 13
+Thu Jul 30 21:56:05 2026: Running Dispatch Server
+Thu Jul 30 21:56:05 2026: Version 2.2.0
+Thu Jul 30 21:56:07 2026: Dispatch Server: Accepted socket connection from client
+Thu Jul 30 21:56:07 2026: Starting Socket connection
+Thu Jul 30 21:56:07 2026: EXCHANGE_TOKEN received, server token: 0f27fb76-b268-4c6e-ae51-b4b54310f44f, passed token: 0f27fb76-b268-4c6e-ae51-b4b54310f44f
+Thu Jul 30 21:56:07 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Thu Jul 30 21:56:07 2026: SESSION_MGR: creating session with session uuid: '6e048f2d-89ca-4478-aa98-13c2e55a50e0' and name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:56:07 2026: KERNEL_SVC: creating session with uuid: '6e048f2d-89ca-4478-aa98-13c2e55a50e0' and name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:56:07 2026: GUIDANCE_SMGR: creating guidance session with uuid: '6e048f2d-89ca-4478-aa98-13c2e55a50e0' and name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:56:07 2026: SYSTEM_DIAGRAM: creating session with uuid: '6e048f2d-89ca-4478-aa98-13c2e55a50e0' and name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:56:12 2026: Dispatch Server: Accepted socket connection from client
+Thu Jul 30 21:56:12 2026: Starting Socket connection
+Thu Jul 30 21:56:24 2026: SESSION_MGR: closing session for UUID '6e048f2d-89ca-4478-aa98-13c2e55a50e0' with name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:56:24 2026: KERNEL_SVC: closing session for UUID '6e048f2d-89ca-4478-aa98-13c2e55a50e0' with name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:56:24 2026: GUIDANCE_SMGR: closing session for UUID '6e048f2d-89ca-4478-aa98-13c2e55a50e0' with name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:56:24 2026: SYSTEM_DIAGRAM: closing session for UUID '6e048f2d-89ca-4478-aa98-13c2e55a50e0' with name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:56:24 2026: STOP_SERVER received, server token: 0f27fb76-b268-4c6e-ae51-b4b54310f44f, passed token: 0f27fb76-b268-4c6e-ae51-b4b54310f44f
+Thu Jul 30 21:56:24 2026: Socket received request to stop server.
+Thu Jul 30 21:56:24 2026: Dispatch Server: do_await_stop
+Thu Jul 30 21:56:24 2026: Dispatch Server: stopping mainFifo_
+Thu Jul 30 21:56:24 2026: XCD main fifo: Stopping
+Thu Jul 30 21:56:24 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Jul 30 21:56:24 2026: XCD main fifo: bytes_transferred: 0
+Thu Jul 30 21:56:24 2026: SERVER: destructor for server bound to port 34783
+Thu Jul 30 21:56:24 2026: XCD main fifo: Good unlink of /tmp/xcdmain0f27fb76-b268-4c6e-ae51-b4b54310f44f
+Thu Jul 30 21:56:24 2026: Server exiting with status 0.
+Thu Jul 30 21:56:24 2026: Closing log file.
+Thu Jul 30 21:56:31 2026: Running xcd server. This server was built by gradle.
+Thu Jul 30 21:56:31 2026: Server was asked to start on port: '45749'
+Thu Jul 30 21:56:31 2026: Server is using token UUID: 'cf6c6273-abd6-41b3-b52a-32409b77412c'
+Thu Jul 30 21:56:31 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Jul 30 21:56:31 2026: Attempting to start server on port '45749'
+Thu Jul 30 21:56:31 2026: XCD main fifo: created main fifo '/tmp/xcdmaincf6c6273-abd6-41b3-b52a-32409b77412c', fd read = 13
+Thu Jul 30 21:56:31 2026: Running Dispatch Server
+Thu Jul 30 21:56:31 2026: Version 2.2.0
+Thu Jul 30 21:56:33 2026: Dispatch Server: Accepted socket connection from client
+Thu Jul 30 21:56:33 2026: Starting Socket connection
+Thu Jul 30 21:56:33 2026: EXCHANGE_TOKEN received, server token: cf6c6273-abd6-41b3-b52a-32409b77412c, passed token: cf6c6273-abd6-41b3-b52a-32409b77412c
+Thu Jul 30 21:56:33 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Thu Jul 30 21:56:33 2026: SESSION_MGR: creating session with session uuid: '758c9dd7-9263-4c8b-be14-163d0dda657b' and name 'v++_compile_pitaya_hls_component'
+Thu Jul 30 21:56:33 2026: KERNEL_SVC: creating session with uuid: '758c9dd7-9263-4c8b-be14-163d0dda657b' and name 'v++_compile_pitaya_hls_component'
+Thu Jul 30 21:56:33 2026: GUIDANCE_SMGR: creating guidance session with uuid: '758c9dd7-9263-4c8b-be14-163d0dda657b' and name 'v++_compile_pitaya_hls_component'
+Thu Jul 30 21:56:33 2026: SYSTEM_DIAGRAM: creating session with uuid: '758c9dd7-9263-4c8b-be14-163d0dda657b' and name 'v++_compile_pitaya_hls_component'
+Thu Jul 30 21:56:38 2026: Dispatch Server: Accepted socket connection from client
+Thu Jul 30 21:56:38 2026: Starting Socket connection
+Thu Jul 30 21:59:14 2026: SESSION_MGR: closing session for UUID '758c9dd7-9263-4c8b-be14-163d0dda657b' with name 'v++_compile_pitaya_hls_component'
+Thu Jul 30 21:59:14 2026: KERNEL_SVC: closing session for UUID '758c9dd7-9263-4c8b-be14-163d0dda657b' with name 'v++_compile_pitaya_hls_component'
+Thu Jul 30 21:59:14 2026: GUIDANCE_SMGR: closing session for UUID '758c9dd7-9263-4c8b-be14-163d0dda657b' with name 'v++_compile_pitaya_hls_component'
+Thu Jul 30 21:59:15 2026: SYSTEM_DIAGRAM: closing session for UUID '758c9dd7-9263-4c8b-be14-163d0dda657b' with name 'v++_compile_pitaya_hls_component'
+Thu Jul 30 21:59:15 2026: STOP_SERVER received, server token: cf6c6273-abd6-41b3-b52a-32409b77412c, passed token: cf6c6273-abd6-41b3-b52a-32409b77412c
+Thu Jul 30 21:59:15 2026: Socket received request to stop server.
+Thu Jul 30 21:59:15 2026: Dispatch Server: do_await_stop
+Thu Jul 30 21:59:15 2026: Dispatch Server: stopping mainFifo_
+Thu Jul 30 21:59:15 2026: XCD main fifo: Stopping
+Thu Jul 30 21:59:15 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Jul 30 21:59:15 2026: XCD main fifo: bytes_transferred: 0
+Thu Jul 30 21:59:15 2026: SERVER: destructor for server bound to port 45749
+Thu Jul 30 21:59:15 2026: XCD main fifo: Good unlink of /tmp/xcdmaincf6c6273-abd6-41b3-b52a-32409b77412c
+Thu Jul 30 21:59:15 2026: Server exiting with status 0.
+Thu Jul 30 21:59:15 2026: Closing log file.
+Thu Jul 30 21:59:22 2026: Running xcd server. This server was built by gradle.
+Thu Jul 30 21:59:22 2026: Server was asked to start on port: '34217'
+Thu Jul 30 21:59:22 2026: Server is using token UUID: '850c5cf7-e4a0-4d72-b622-a3d7f7c96eb4'
+Thu Jul 30 21:59:22 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Jul 30 21:59:22 2026: Attempting to start server on port '34217'
+Thu Jul 30 21:59:22 2026: XCD main fifo: created main fifo '/tmp/xcdmain850c5cf7-e4a0-4d72-b622-a3d7f7c96eb4', fd read = 13
+Thu Jul 30 21:59:22 2026: Running Dispatch Server
+Thu Jul 30 21:59:22 2026: Version 2.2.0
+Thu Jul 30 21:59:23 2026: Dispatch Server: Accepted socket connection from client
+Thu Jul 30 21:59:23 2026: Starting Socket connection
+Thu Jul 30 21:59:23 2026: EXCHANGE_TOKEN received, server token: 850c5cf7-e4a0-4d72-b622-a3d7f7c96eb4, passed token: 850c5cf7-e4a0-4d72-b622-a3d7f7c96eb4
+Thu Jul 30 21:59:24 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Thu Jul 30 21:59:24 2026: SESSION_MGR: creating session with session uuid: 'ce632327-48b7-466a-a5f5-f52012ae34f7' and name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:59:24 2026: KERNEL_SVC: creating session with uuid: 'ce632327-48b7-466a-a5f5-f52012ae34f7' and name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:59:24 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'ce632327-48b7-466a-a5f5-f52012ae34f7' and name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:59:24 2026: SYSTEM_DIAGRAM: creating session with uuid: 'ce632327-48b7-466a-a5f5-f52012ae34f7' and name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:59:29 2026: Dispatch Server: Accepted socket connection from client
+Thu Jul 30 21:59:29 2026: Starting Socket connection
+Thu Jul 30 21:59:38 2026: SESSION_MGR: closing session for UUID 'ce632327-48b7-466a-a5f5-f52012ae34f7' with name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:59:38 2026: KERNEL_SVC: closing session for UUID 'ce632327-48b7-466a-a5f5-f52012ae34f7' with name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:59:38 2026: GUIDANCE_SMGR: closing session for UUID 'ce632327-48b7-466a-a5f5-f52012ae34f7' with name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:59:38 2026: SYSTEM_DIAGRAM: closing session for UUID 'ce632327-48b7-466a-a5f5-f52012ae34f7' with name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:59:38 2026: STOP_SERVER received, server token: 850c5cf7-e4a0-4d72-b622-a3d7f7c96eb4, passed token: 850c5cf7-e4a0-4d72-b622-a3d7f7c96eb4
+Thu Jul 30 21:59:38 2026: Socket received request to stop server.
+Thu Jul 30 21:59:38 2026: Dispatch Server: do_await_stop
+Thu Jul 30 21:59:38 2026: Dispatch Server: stopping mainFifo_
+Thu Jul 30 21:59:38 2026: XCD main fifo: Stopping
+Thu Jul 30 21:59:38 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Jul 30 21:59:38 2026: XCD main fifo: bytes_transferred: 0
+Thu Jul 30 21:59:38 2026: SERVER: destructor for server bound to port 34217
+Thu Jul 30 21:59:38 2026: XCD main fifo: Good unlink of /tmp/xcdmain850c5cf7-e4a0-4d72-b622-a3d7f7c96eb4
+Thu Jul 30 21:59:38 2026: Server exiting with status 0.
+Thu Jul 30 21:59:38 2026: Closing log file.
+Thu Jul 30 21:59:47 2026: Running xcd server. This server was built by gradle.
+Thu Jul 30 21:59:47 2026: Server was asked to start on port: '39581'
+Thu Jul 30 21:59:47 2026: Server is using token UUID: '56143ba7-1782-4e87-94c0-f7d4ca7d301f'
+Thu Jul 30 21:59:47 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Jul 30 21:59:47 2026: Attempting to start server on port '39581'
+Thu Jul 30 21:59:47 2026: XCD main fifo: created main fifo '/tmp/xcdmain56143ba7-1782-4e87-94c0-f7d4ca7d301f', fd read = 13
+Thu Jul 30 21:59:47 2026: Running Dispatch Server
+Thu Jul 30 21:59:47 2026: Version 2.2.0
+Thu Jul 30 21:59:48 2026: Dispatch Server: Accepted socket connection from client
+Thu Jul 30 21:59:48 2026: Starting Socket connection
+Thu Jul 30 21:59:48 2026: EXCHANGE_TOKEN received, server token: 56143ba7-1782-4e87-94c0-f7d4ca7d301f, passed token: 56143ba7-1782-4e87-94c0-f7d4ca7d301f
+Thu Jul 30 21:59:49 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Thu Jul 30 21:59:49 2026: SESSION_MGR: creating session with session uuid: '0ef97d71-e565-47ff-b6cf-71cc77c34cc6' and name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:59:49 2026: KERNEL_SVC: creating session with uuid: '0ef97d71-e565-47ff-b6cf-71cc77c34cc6' and name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:59:49 2026: GUIDANCE_SMGR: creating guidance session with uuid: '0ef97d71-e565-47ff-b6cf-71cc77c34cc6' and name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:59:49 2026: SYSTEM_DIAGRAM: creating session with uuid: '0ef97d71-e565-47ff-b6cf-71cc77c34cc6' and name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 21:59:54 2026: Dispatch Server: Accepted socket connection from client
+Thu Jul 30 21:59:54 2026: Starting Socket connection
+Thu Jul 30 22:00:16 2026: Dispatch Server: Accepted socket connection from client
+Thu Jul 30 22:00:16 2026: Starting Socket connection
+Thu Jul 30 22:02:42 2026: Dispatch Server: Accepted socket connection from client
+Thu Jul 30 22:02:42 2026: Starting Socket connection
+Thu Jul 30 22:03:38 2026: Dispatch Server: Accepted socket connection from client
+Thu Jul 30 22:03:38 2026: Starting Socket connection
+Thu Jul 30 22:05:03 2026: SESSION_MGR: closing session for UUID '0ef97d71-e565-47ff-b6cf-71cc77c34cc6' with name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 22:05:03 2026: KERNEL_SVC: closing session for UUID '0ef97d71-e565-47ff-b6cf-71cc77c34cc6' with name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 22:05:03 2026: GUIDANCE_SMGR: closing session for UUID '0ef97d71-e565-47ff-b6cf-71cc77c34cc6' with name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 22:05:03 2026: SYSTEM_DIAGRAM: closing session for UUID '0ef97d71-e565-47ff-b6cf-71cc77c34cc6' with name 'vitis-run_compile_pitaya_hls_component'
+Thu Jul 30 22:05:03 2026: STOP_SERVER received, server token: 56143ba7-1782-4e87-94c0-f7d4ca7d301f, passed token: 56143ba7-1782-4e87-94c0-f7d4ca7d301f
+Thu Jul 30 22:05:03 2026: Socket received request to stop server.
+Thu Jul 30 22:05:03 2026: Dispatch Server: do_await_stop
+Thu Jul 30 22:05:03 2026: Dispatch Server: stopping mainFifo_
+Thu Jul 30 22:05:03 2026: XCD main fifo: Stopping
+Thu Jul 30 22:05:03 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Jul 30 22:05:03 2026: XCD main fifo: bytes_transferred: 0
+Thu Jul 30 22:05:03 2026: SERVER: destructor for server bound to port 39581
+Thu Jul 30 22:05:03 2026: XCD main fifo: Good unlink of /tmp/xcdmain56143ba7-1782-4e87-94c0-f7d4ca7d301f
+Thu Jul 30 22:05:03 2026: Server exiting with status 0.
+Thu Jul 30 22:05:03 2026: Closing log file.
+Sun Aug  2 14:16:04 2026: Running xcd server. This server was built by gradle.
+Sun Aug  2 14:16:04 2026: Server was asked to start on port: '37351'
+Sun Aug  2 14:16:04 2026: Server is using token UUID: '592566e0-2126-43b0-b2d2-f690f135fcd4'
+Sun Aug  2 14:16:04 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Sun Aug  2 14:16:04 2026: Attempting to start server on port '37351'
+Sun Aug  2 14:16:04 2026: XCD main fifo: created main fifo '/tmp/xcdmain592566e0-2126-43b0-b2d2-f690f135fcd4', fd read = 13
+Sun Aug  2 14:16:04 2026: Running Dispatch Server
+Sun Aug  2 14:16:04 2026: Version 2.2.0
+Sun Aug  2 14:16:06 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:16:06 2026: Starting Socket connection
+Sun Aug  2 14:16:06 2026: EXCHANGE_TOKEN received, server token: 592566e0-2126-43b0-b2d2-f690f135fcd4, passed token: 592566e0-2126-43b0-b2d2-f690f135fcd4
+Sun Aug  2 14:16:06 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Sun Aug  2 14:16:06 2026: SESSION_MGR: creating session with session uuid: 'aa655750-dfbd-40da-b4de-e1909e055cda' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:16:06 2026: KERNEL_SVC: creating session with uuid: 'aa655750-dfbd-40da-b4de-e1909e055cda' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:16:06 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'aa655750-dfbd-40da-b4de-e1909e055cda' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:16:06 2026: SYSTEM_DIAGRAM: creating session with uuid: 'aa655750-dfbd-40da-b4de-e1909e055cda' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:16:09 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:16:09 2026: Starting Socket connection
+Sun Aug  2 14:16:15 2026: SESSION_MGR: closing session for UUID 'aa655750-dfbd-40da-b4de-e1909e055cda' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:16:15 2026: KERNEL_SVC: closing session for UUID 'aa655750-dfbd-40da-b4de-e1909e055cda' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:16:15 2026: GUIDANCE_SMGR: closing session for UUID 'aa655750-dfbd-40da-b4de-e1909e055cda' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:16:15 2026: SYSTEM_DIAGRAM: closing session for UUID 'aa655750-dfbd-40da-b4de-e1909e055cda' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:16:15 2026: STOP_SERVER received, server token: 592566e0-2126-43b0-b2d2-f690f135fcd4, passed token: 592566e0-2126-43b0-b2d2-f690f135fcd4
+Sun Aug  2 14:16:15 2026: Socket received request to stop server.
+Sun Aug  2 14:16:15 2026: Dispatch Server: do_await_stop
+Sun Aug  2 14:16:15 2026: Dispatch Server: stopping mainFifo_
+Sun Aug  2 14:16:15 2026: XCD main fifo: Stopping
+Sun Aug  2 14:16:15 2026: XCD main fifo: do_read error code: Operation canceled
+Sun Aug  2 14:16:15 2026: XCD main fifo: bytes_transferred: 0
+Sun Aug  2 14:16:15 2026: SERVER: destructor for server bound to port 37351
+Sun Aug  2 14:16:15 2026: XCD main fifo: Good unlink of /tmp/xcdmain592566e0-2126-43b0-b2d2-f690f135fcd4
+Sun Aug  2 14:16:15 2026: Server exiting with status 0.
+Sun Aug  2 14:16:15 2026: Closing log file.
+Sun Aug  2 14:17:26 2026: Running xcd server. This server was built by gradle.
+Sun Aug  2 14:17:26 2026: Server was asked to start on port: '40123'
+Sun Aug  2 14:17:26 2026: Server is using token UUID: '5c2d8465-7dec-447f-9a7c-7b3f7eb15407'
+Sun Aug  2 14:17:26 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Sun Aug  2 14:17:26 2026: Attempting to start server on port '40123'
+Sun Aug  2 14:17:26 2026: XCD main fifo: created main fifo '/tmp/xcdmain5c2d8465-7dec-447f-9a7c-7b3f7eb15407', fd read = 13
+Sun Aug  2 14:17:26 2026: Running Dispatch Server
+Sun Aug  2 14:17:26 2026: Version 2.2.0
+Sun Aug  2 14:17:28 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:17:28 2026: Starting Socket connection
+Sun Aug  2 14:17:28 2026: EXCHANGE_TOKEN received, server token: 5c2d8465-7dec-447f-9a7c-7b3f7eb15407, passed token: 5c2d8465-7dec-447f-9a7c-7b3f7eb15407
+Sun Aug  2 14:17:28 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Sun Aug  2 14:17:28 2026: SESSION_MGR: creating session with session uuid: '8bb38a08-c562-4a3b-83e0-cd9a6bc20ae8' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:17:28 2026: KERNEL_SVC: creating session with uuid: '8bb38a08-c562-4a3b-83e0-cd9a6bc20ae8' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:17:28 2026: GUIDANCE_SMGR: creating guidance session with uuid: '8bb38a08-c562-4a3b-83e0-cd9a6bc20ae8' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:17:28 2026: SYSTEM_DIAGRAM: creating session with uuid: '8bb38a08-c562-4a3b-83e0-cd9a6bc20ae8' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:17:31 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:17:31 2026: Starting Socket connection
+Sun Aug  2 14:17:32 2026: SESSION_MGR: closing session for UUID '8bb38a08-c562-4a3b-83e0-cd9a6bc20ae8' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:17:32 2026: KERNEL_SVC: closing session for UUID '8bb38a08-c562-4a3b-83e0-cd9a6bc20ae8' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:17:32 2026: GUIDANCE_SMGR: closing session for UUID '8bb38a08-c562-4a3b-83e0-cd9a6bc20ae8' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:17:32 2026: SYSTEM_DIAGRAM: closing session for UUID '8bb38a08-c562-4a3b-83e0-cd9a6bc20ae8' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:17:32 2026: STOP_SERVER received, server token: 5c2d8465-7dec-447f-9a7c-7b3f7eb15407, passed token: 5c2d8465-7dec-447f-9a7c-7b3f7eb15407
+Sun Aug  2 14:17:32 2026: Socket received request to stop server.
+Sun Aug  2 14:17:32 2026: Dispatch Server: do_await_stop
+Sun Aug  2 14:17:32 2026: Dispatch Server: stopping mainFifo_
+Sun Aug  2 14:17:32 2026: XCD main fifo: Stopping
+Sun Aug  2 14:17:32 2026: XCD main fifo: do_read error code: Operation canceled
+Sun Aug  2 14:17:32 2026: XCD main fifo: bytes_transferred: 0
+Sun Aug  2 14:17:32 2026: SERVER: destructor for server bound to port 40123
+Sun Aug  2 14:17:32 2026: XCD main fifo: Good unlink of /tmp/xcdmain5c2d8465-7dec-447f-9a7c-7b3f7eb15407
+Sun Aug  2 14:17:32 2026: Server exiting with status 0.
+Sun Aug  2 14:17:32 2026: Closing log file.
+Sun Aug  2 14:17:39 2026: Running xcd server. This server was built by gradle.
+Sun Aug  2 14:17:39 2026: Server was asked to start on port: '46073'
+Sun Aug  2 14:17:39 2026: Server is using token UUID: 'e80a188a-0ddd-40dc-95fb-35f665c87b2b'
+Sun Aug  2 14:17:39 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Sun Aug  2 14:17:39 2026: Attempting to start server on port '46073'
+Sun Aug  2 14:17:39 2026: XCD main fifo: created main fifo '/tmp/xcdmaine80a188a-0ddd-40dc-95fb-35f665c87b2b', fd read = 13
+Sun Aug  2 14:17:39 2026: Running Dispatch Server
+Sun Aug  2 14:17:39 2026: Version 2.2.0
+Sun Aug  2 14:17:41 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:17:41 2026: Starting Socket connection
+Sun Aug  2 14:17:41 2026: EXCHANGE_TOKEN received, server token: e80a188a-0ddd-40dc-95fb-35f665c87b2b, passed token: e80a188a-0ddd-40dc-95fb-35f665c87b2b
+Sun Aug  2 14:17:41 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Sun Aug  2 14:17:41 2026: SESSION_MGR: creating session with session uuid: 'dbfc6626-6a7d-4723-b489-1a82881590ad' and name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:17:41 2026: KERNEL_SVC: creating session with uuid: 'dbfc6626-6a7d-4723-b489-1a82881590ad' and name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:17:41 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'dbfc6626-6a7d-4723-b489-1a82881590ad' and name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:17:41 2026: SYSTEM_DIAGRAM: creating session with uuid: 'dbfc6626-6a7d-4723-b489-1a82881590ad' and name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:17:44 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:17:44 2026: Starting Socket connection
+Sun Aug  2 14:18:49 2026: SESSION_MGR: closing session for UUID 'dbfc6626-6a7d-4723-b489-1a82881590ad' with name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:18:49 2026: KERNEL_SVC: closing session for UUID 'dbfc6626-6a7d-4723-b489-1a82881590ad' with name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:18:49 2026: GUIDANCE_SMGR: closing session for UUID 'dbfc6626-6a7d-4723-b489-1a82881590ad' with name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:18:49 2026: SYSTEM_DIAGRAM: closing session for UUID 'dbfc6626-6a7d-4723-b489-1a82881590ad' with name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:18:49 2026: STOP_SERVER received, server token: e80a188a-0ddd-40dc-95fb-35f665c87b2b, passed token: e80a188a-0ddd-40dc-95fb-35f665c87b2b
+Sun Aug  2 14:18:49 2026: Socket received request to stop server.
+Sun Aug  2 14:18:49 2026: Dispatch Server: do_await_stop
+Sun Aug  2 14:18:49 2026: Dispatch Server: stopping mainFifo_
+Sun Aug  2 14:18:49 2026: XCD main fifo: Stopping
+Sun Aug  2 14:18:49 2026: XCD main fifo: do_read error code: Operation canceled
+Sun Aug  2 14:18:49 2026: XCD main fifo: bytes_transferred: 0
+Sun Aug  2 14:18:49 2026: SERVER: destructor for server bound to port 46073
+Sun Aug  2 14:18:49 2026: XCD main fifo: Good unlink of /tmp/xcdmaine80a188a-0ddd-40dc-95fb-35f665c87b2b
+Sun Aug  2 14:18:49 2026: Server exiting with status 0.
+Sun Aug  2 14:18:49 2026: Closing log file.
+Sun Aug  2 14:20:23 2026: Running xcd server. This server was built by gradle.
+Sun Aug  2 14:20:23 2026: Server was asked to start on port: '44409'
+Sun Aug  2 14:20:23 2026: Server is using token UUID: '12794e75-d7fd-4734-900f-bcca519ff122'
+Sun Aug  2 14:20:23 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Sun Aug  2 14:20:23 2026: Attempting to start server on port '44409'
+Sun Aug  2 14:20:23 2026: XCD main fifo: created main fifo '/tmp/xcdmain12794e75-d7fd-4734-900f-bcca519ff122', fd read = 13
+Sun Aug  2 14:20:23 2026: Running Dispatch Server
+Sun Aug  2 14:20:23 2026: Version 2.2.0
+Sun Aug  2 14:20:25 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:20:25 2026: Starting Socket connection
+Sun Aug  2 14:20:25 2026: EXCHANGE_TOKEN received, server token: 12794e75-d7fd-4734-900f-bcca519ff122, passed token: 12794e75-d7fd-4734-900f-bcca519ff122
+Sun Aug  2 14:20:25 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Sun Aug  2 14:20:25 2026: SESSION_MGR: creating session with session uuid: '4e38b70b-f9bc-4e97-a943-9822347c57f5' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:20:25 2026: KERNEL_SVC: creating session with uuid: '4e38b70b-f9bc-4e97-a943-9822347c57f5' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:20:25 2026: GUIDANCE_SMGR: creating guidance session with uuid: '4e38b70b-f9bc-4e97-a943-9822347c57f5' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:20:25 2026: SYSTEM_DIAGRAM: creating session with uuid: '4e38b70b-f9bc-4e97-a943-9822347c57f5' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:20:28 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:20:28 2026: Starting Socket connection
+Sun Aug  2 14:20:33 2026: SESSION_MGR: closing session for UUID '4e38b70b-f9bc-4e97-a943-9822347c57f5' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:20:33 2026: KERNEL_SVC: closing session for UUID '4e38b70b-f9bc-4e97-a943-9822347c57f5' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:20:33 2026: GUIDANCE_SMGR: closing session for UUID '4e38b70b-f9bc-4e97-a943-9822347c57f5' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:20:33 2026: SYSTEM_DIAGRAM: closing session for UUID '4e38b70b-f9bc-4e97-a943-9822347c57f5' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:20:33 2026: STOP_SERVER received, server token: 12794e75-d7fd-4734-900f-bcca519ff122, passed token: 12794e75-d7fd-4734-900f-bcca519ff122
+Sun Aug  2 14:20:33 2026: Socket received request to stop server.
+Sun Aug  2 14:20:33 2026: Dispatch Server: do_await_stop
+Sun Aug  2 14:20:33 2026: Dispatch Server: stopping mainFifo_
+Sun Aug  2 14:20:33 2026: XCD main fifo: Stopping
+Sun Aug  2 14:20:33 2026: XCD main fifo: do_read error code: Operation canceled
+Sun Aug  2 14:20:33 2026: XCD main fifo: bytes_transferred: 0
+Sun Aug  2 14:20:33 2026: SERVER: destructor for server bound to port 44409
+Sun Aug  2 14:20:33 2026: XCD main fifo: Good unlink of /tmp/xcdmain12794e75-d7fd-4734-900f-bcca519ff122
+Sun Aug  2 14:20:33 2026: Server exiting with status 0.
+Sun Aug  2 14:20:33 2026: Closing log file.
+Sun Aug  2 14:29:17 2026: Running xcd server. This server was built by gradle.
+Sun Aug  2 14:29:17 2026: Server was asked to start on port: '42069'
+Sun Aug  2 14:29:17 2026: Server is using token UUID: '6751aafc-7d6a-4149-b50a-1a236dc97206'
+Sun Aug  2 14:29:17 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Sun Aug  2 14:29:17 2026: Attempting to start server on port '42069'
+Sun Aug  2 14:29:17 2026: XCD main fifo: created main fifo '/tmp/xcdmain6751aafc-7d6a-4149-b50a-1a236dc97206', fd read = 13
+Sun Aug  2 14:29:17 2026: Running Dispatch Server
+Sun Aug  2 14:29:17 2026: Version 2.2.0
+Sun Aug  2 14:29:19 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:29:19 2026: Starting Socket connection
+Sun Aug  2 14:29:19 2026: EXCHANGE_TOKEN received, server token: 6751aafc-7d6a-4149-b50a-1a236dc97206, passed token: 6751aafc-7d6a-4149-b50a-1a236dc97206
+Sun Aug  2 14:29:19 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Sun Aug  2 14:29:19 2026: SESSION_MGR: creating session with session uuid: 'a94b6c41-d13b-4ca7-b1ec-d0bda92f4132' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:29:19 2026: KERNEL_SVC: creating session with uuid: 'a94b6c41-d13b-4ca7-b1ec-d0bda92f4132' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:29:19 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'a94b6c41-d13b-4ca7-b1ec-d0bda92f4132' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:29:19 2026: SYSTEM_DIAGRAM: creating session with uuid: 'a94b6c41-d13b-4ca7-b1ec-d0bda92f4132' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:29:22 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:29:22 2026: Starting Socket connection
+Sun Aug  2 14:29:28 2026: SESSION_MGR: closing session for UUID 'a94b6c41-d13b-4ca7-b1ec-d0bda92f4132' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:29:28 2026: KERNEL_SVC: closing session for UUID 'a94b6c41-d13b-4ca7-b1ec-d0bda92f4132' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:29:28 2026: GUIDANCE_SMGR: closing session for UUID 'a94b6c41-d13b-4ca7-b1ec-d0bda92f4132' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:29:28 2026: SYSTEM_DIAGRAM: closing session for UUID 'a94b6c41-d13b-4ca7-b1ec-d0bda92f4132' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:29:28 2026: STOP_SERVER received, server token: 6751aafc-7d6a-4149-b50a-1a236dc97206, passed token: 6751aafc-7d6a-4149-b50a-1a236dc97206
+Sun Aug  2 14:29:28 2026: Socket received request to stop server.
+Sun Aug  2 14:29:28 2026: Dispatch Server: do_await_stop
+Sun Aug  2 14:29:28 2026: Dispatch Server: stopping mainFifo_
+Sun Aug  2 14:29:28 2026: XCD main fifo: Stopping
+Sun Aug  2 14:29:28 2026: XCD main fifo: do_read error code: Operation canceled
+Sun Aug  2 14:29:28 2026: XCD main fifo: bytes_transferred: 0
+Sun Aug  2 14:29:28 2026: SERVER: destructor for server bound to port 42069
+Sun Aug  2 14:29:28 2026: XCD main fifo: Good unlink of /tmp/xcdmain6751aafc-7d6a-4149-b50a-1a236dc97206
+Sun Aug  2 14:29:28 2026: Server exiting with status 0.
+Sun Aug  2 14:29:28 2026: Closing log file.
+Sun Aug  2 14:29:33 2026: Running xcd server. This server was built by gradle.
+Sun Aug  2 14:29:33 2026: Server was asked to start on port: '43903'
+Sun Aug  2 14:29:33 2026: Server is using token UUID: '65d91754-74a0-4f13-8412-00de0b8089d7'
+Sun Aug  2 14:29:33 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Sun Aug  2 14:29:33 2026: Attempting to start server on port '43903'
+Sun Aug  2 14:29:33 2026: XCD main fifo: created main fifo '/tmp/xcdmain65d91754-74a0-4f13-8412-00de0b8089d7', fd read = 13
+Sun Aug  2 14:29:33 2026: Running Dispatch Server
+Sun Aug  2 14:29:33 2026: Version 2.2.0
+Sun Aug  2 14:29:34 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:29:34 2026: Starting Socket connection
+Sun Aug  2 14:29:34 2026: EXCHANGE_TOKEN received, server token: 65d91754-74a0-4f13-8412-00de0b8089d7, passed token: 65d91754-74a0-4f13-8412-00de0b8089d7
+Sun Aug  2 14:29:35 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Sun Aug  2 14:29:35 2026: SESSION_MGR: creating session with session uuid: '1396d224-931f-4e11-9b89-c3293f909275' and name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:29:35 2026: KERNEL_SVC: creating session with uuid: '1396d224-931f-4e11-9b89-c3293f909275' and name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:29:35 2026: GUIDANCE_SMGR: creating guidance session with uuid: '1396d224-931f-4e11-9b89-c3293f909275' and name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:29:35 2026: SYSTEM_DIAGRAM: creating session with uuid: '1396d224-931f-4e11-9b89-c3293f909275' and name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:29:38 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:29:38 2026: Starting Socket connection
+Sun Aug  2 14:30:49 2026: SESSION_MGR: closing session for UUID '1396d224-931f-4e11-9b89-c3293f909275' with name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:30:49 2026: KERNEL_SVC: closing session for UUID '1396d224-931f-4e11-9b89-c3293f909275' with name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:30:49 2026: GUIDANCE_SMGR: closing session for UUID '1396d224-931f-4e11-9b89-c3293f909275' with name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:30:49 2026: SYSTEM_DIAGRAM: closing session for UUID '1396d224-931f-4e11-9b89-c3293f909275' with name 'v++_compile_pitaya_hls_component'
+Sun Aug  2 14:30:49 2026: STOP_SERVER received, server token: 65d91754-74a0-4f13-8412-00de0b8089d7, passed token: 65d91754-74a0-4f13-8412-00de0b8089d7
+Sun Aug  2 14:30:49 2026: Socket received request to stop server.
+Sun Aug  2 14:30:49 2026: Dispatch Server: do_await_stop
+Sun Aug  2 14:30:49 2026: Dispatch Server: stopping mainFifo_
+Sun Aug  2 14:30:49 2026: XCD main fifo: Stopping
+Sun Aug  2 14:30:49 2026: XCD main fifo: do_read error code: Operation canceled
+Sun Aug  2 14:30:49 2026: XCD main fifo: bytes_transferred: 0
+Sun Aug  2 14:30:49 2026: SERVER: destructor for server bound to port 43903
+Sun Aug  2 14:30:49 2026: XCD main fifo: Good unlink of /tmp/xcdmain65d91754-74a0-4f13-8412-00de0b8089d7
+Sun Aug  2 14:30:49 2026: Server exiting with status 0.
+Sun Aug  2 14:30:49 2026: Closing log file.
+Sun Aug  2 14:31:20 2026: Running xcd server. This server was built by gradle.
+Sun Aug  2 14:31:20 2026: Server was asked to start on port: '39233'
+Sun Aug  2 14:31:20 2026: Server is using token UUID: 'fcdfee7e-16e7-437d-826d-d6f970bb4fdd'
+Sun Aug  2 14:31:20 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Sun Aug  2 14:31:20 2026: Attempting to start server on port '39233'
+Sun Aug  2 14:31:20 2026: XCD main fifo: created main fifo '/tmp/xcdmainfcdfee7e-16e7-437d-826d-d6f970bb4fdd', fd read = 13
+Sun Aug  2 14:31:20 2026: Running Dispatch Server
+Sun Aug  2 14:31:20 2026: Version 2.2.0
+Sun Aug  2 14:31:21 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:31:21 2026: Starting Socket connection
+Sun Aug  2 14:31:21 2026: EXCHANGE_TOKEN received, server token: fcdfee7e-16e7-437d-826d-d6f970bb4fdd, passed token: fcdfee7e-16e7-437d-826d-d6f970bb4fdd
+Sun Aug  2 14:31:22 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Sun Aug  2 14:31:22 2026: SESSION_MGR: creating session with session uuid: 'cbcdbf58-099c-422c-a032-1df746e36f85' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:31:22 2026: KERNEL_SVC: creating session with uuid: 'cbcdbf58-099c-422c-a032-1df746e36f85' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:31:22 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'cbcdbf58-099c-422c-a032-1df746e36f85' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:31:22 2026: SYSTEM_DIAGRAM: creating session with uuid: 'cbcdbf58-099c-422c-a032-1df746e36f85' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:31:25 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:31:25 2026: Starting Socket connection
+Sun Aug  2 14:31:30 2026: SESSION_MGR: closing session for UUID 'cbcdbf58-099c-422c-a032-1df746e36f85' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:31:30 2026: KERNEL_SVC: closing session for UUID 'cbcdbf58-099c-422c-a032-1df746e36f85' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:31:30 2026: GUIDANCE_SMGR: closing session for UUID 'cbcdbf58-099c-422c-a032-1df746e36f85' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:31:30 2026: SYSTEM_DIAGRAM: closing session for UUID 'cbcdbf58-099c-422c-a032-1df746e36f85' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:31:30 2026: STOP_SERVER received, server token: fcdfee7e-16e7-437d-826d-d6f970bb4fdd, passed token: fcdfee7e-16e7-437d-826d-d6f970bb4fdd
+Sun Aug  2 14:31:30 2026: Socket received request to stop server.
+Sun Aug  2 14:31:30 2026: Dispatch Server: do_await_stop
+Sun Aug  2 14:31:30 2026: Dispatch Server: stopping mainFifo_
+Sun Aug  2 14:31:30 2026: XCD main fifo: Stopping
+Sun Aug  2 14:31:30 2026: XCD main fifo: do_read error code: Operation canceled
+Sun Aug  2 14:31:30 2026: XCD main fifo: bytes_transferred: 0
+Sun Aug  2 14:31:30 2026: SERVER: destructor for server bound to port 39233
+Sun Aug  2 14:31:30 2026: XCD main fifo: Good unlink of /tmp/xcdmainfcdfee7e-16e7-437d-826d-d6f970bb4fdd
+Sun Aug  2 14:31:30 2026: Server exiting with status 0.
+Sun Aug  2 14:31:30 2026: Closing log file.
+Sun Aug  2 14:31:40 2026: Running xcd server. This server was built by gradle.
+Sun Aug  2 14:31:40 2026: Server was asked to start on port: '37025'
+Sun Aug  2 14:31:40 2026: Server is using token UUID: '5ca180a5-7071-4568-8bf1-5b60ae186be4'
+Sun Aug  2 14:31:40 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Sun Aug  2 14:31:40 2026: Attempting to start server on port '37025'
+Sun Aug  2 14:31:40 2026: XCD main fifo: created main fifo '/tmp/xcdmain5ca180a5-7071-4568-8bf1-5b60ae186be4', fd read = 13
+Sun Aug  2 14:31:40 2026: Running Dispatch Server
+Sun Aug  2 14:31:40 2026: Version 2.2.0
+Sun Aug  2 14:31:42 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:31:42 2026: Starting Socket connection
+Sun Aug  2 14:31:42 2026: EXCHANGE_TOKEN received, server token: 5ca180a5-7071-4568-8bf1-5b60ae186be4, passed token: 5ca180a5-7071-4568-8bf1-5b60ae186be4
+Sun Aug  2 14:31:42 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Sun Aug  2 14:31:42 2026: SESSION_MGR: creating session with session uuid: 'bb8d70ee-7b9a-46af-a673-a1b590791e3f' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:31:42 2026: KERNEL_SVC: creating session with uuid: 'bb8d70ee-7b9a-46af-a673-a1b590791e3f' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:31:42 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'bb8d70ee-7b9a-46af-a673-a1b590791e3f' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:31:42 2026: SYSTEM_DIAGRAM: creating session with uuid: 'bb8d70ee-7b9a-46af-a673-a1b590791e3f' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:31:45 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:31:45 2026: Starting Socket connection
+Sun Aug  2 14:32:03 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:32:03 2026: Starting Socket connection
+Sun Aug  2 14:33:33 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:33:33 2026: Starting Socket connection
+Sun Aug  2 14:34:13 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:34:13 2026: Starting Socket connection
+Sun Aug  2 14:35:14 2026: SESSION_MGR: closing session for UUID 'bb8d70ee-7b9a-46af-a673-a1b590791e3f' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:35:14 2026: KERNEL_SVC: closing session for UUID 'bb8d70ee-7b9a-46af-a673-a1b590791e3f' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:35:14 2026: GUIDANCE_SMGR: closing session for UUID 'bb8d70ee-7b9a-46af-a673-a1b590791e3f' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:35:14 2026: SYSTEM_DIAGRAM: closing session for UUID 'bb8d70ee-7b9a-46af-a673-a1b590791e3f' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:35:14 2026: STOP_SERVER received, server token: 5ca180a5-7071-4568-8bf1-5b60ae186be4, passed token: 5ca180a5-7071-4568-8bf1-5b60ae186be4
+Sun Aug  2 14:35:14 2026: Socket received request to stop server.
+Sun Aug  2 14:35:14 2026: Dispatch Server: do_await_stop
+Sun Aug  2 14:35:14 2026: Dispatch Server: stopping mainFifo_
+Sun Aug  2 14:35:14 2026: XCD main fifo: Stopping
+Sun Aug  2 14:35:14 2026: XCD main fifo: do_read error code: Operation canceled
+Sun Aug  2 14:35:14 2026: XCD main fifo: bytes_transferred: 0
+Sun Aug  2 14:35:14 2026: SERVER: destructor for server bound to port 37025
+Sun Aug  2 14:35:14 2026: XCD main fifo: Good unlink of /tmp/xcdmain5ca180a5-7071-4568-8bf1-5b60ae186be4
+Sun Aug  2 14:35:14 2026: Server exiting with status 0.
+Sun Aug  2 14:35:14 2026: Closing log file.
+Sun Aug  2 14:41:58 2026: Running xcd server. This server was built by gradle.
+Sun Aug  2 14:41:58 2026: Server was asked to start on port: '34265'
+Sun Aug  2 14:41:58 2026: Server is using token UUID: '1d487663-6473-4880-8496-8a8b02de3d1d'
+Sun Aug  2 14:41:58 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Sun Aug  2 14:41:58 2026: Attempting to start server on port '34265'
+Sun Aug  2 14:41:58 2026: XCD main fifo: created main fifo '/tmp/xcdmain1d487663-6473-4880-8496-8a8b02de3d1d', fd read = 13
+Sun Aug  2 14:41:58 2026: Running Dispatch Server
+Sun Aug  2 14:41:58 2026: Version 2.2.0
+Sun Aug  2 14:42:00 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:42:00 2026: Starting Socket connection
+Sun Aug  2 14:42:00 2026: EXCHANGE_TOKEN received, server token: 1d487663-6473-4880-8496-8a8b02de3d1d, passed token: 1d487663-6473-4880-8496-8a8b02de3d1d
+Sun Aug  2 14:42:00 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Sun Aug  2 14:42:00 2026: SESSION_MGR: creating session with session uuid: '89c8dff4-a592-460a-8de2-45767c530e1e' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:00 2026: KERNEL_SVC: creating session with uuid: '89c8dff4-a592-460a-8de2-45767c530e1e' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:00 2026: GUIDANCE_SMGR: creating guidance session with uuid: '89c8dff4-a592-460a-8de2-45767c530e1e' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:00 2026: SYSTEM_DIAGRAM: creating session with uuid: '89c8dff4-a592-460a-8de2-45767c530e1e' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:03 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:42:03 2026: Starting Socket connection
+Sun Aug  2 14:42:04 2026: SESSION_MGR: closing session for UUID '89c8dff4-a592-460a-8de2-45767c530e1e' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:04 2026: KERNEL_SVC: closing session for UUID '89c8dff4-a592-460a-8de2-45767c530e1e' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:04 2026: GUIDANCE_SMGR: closing session for UUID '89c8dff4-a592-460a-8de2-45767c530e1e' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:04 2026: SYSTEM_DIAGRAM: closing session for UUID '89c8dff4-a592-460a-8de2-45767c530e1e' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:04 2026: STOP_SERVER received, server token: 1d487663-6473-4880-8496-8a8b02de3d1d, passed token: 1d487663-6473-4880-8496-8a8b02de3d1d
+Sun Aug  2 14:42:04 2026: Socket received request to stop server.
+Sun Aug  2 14:42:04 2026: Dispatch Server: do_await_stop
+Sun Aug  2 14:42:04 2026: Dispatch Server: stopping mainFifo_
+Sun Aug  2 14:42:04 2026: XCD main fifo: Stopping
+Sun Aug  2 14:42:04 2026: XCD main fifo: do_read error code: Operation canceled
+Sun Aug  2 14:42:04 2026: XCD main fifo: bytes_transferred: 0
+Sun Aug  2 14:42:04 2026: SERVER: destructor for server bound to port 34265
+Sun Aug  2 14:42:04 2026: XCD main fifo: Good unlink of /tmp/xcdmain1d487663-6473-4880-8496-8a8b02de3d1d
+Sun Aug  2 14:42:04 2026: Server exiting with status 0.
+Sun Aug  2 14:42:04 2026: Closing log file.
+Sun Aug  2 14:42:12 2026: Running xcd server. This server was built by gradle.
+Sun Aug  2 14:42:12 2026: Server was asked to start on port: '36271'
+Sun Aug  2 14:42:12 2026: Server is using token UUID: '08117b25-59e2-4976-ad63-7dd6ba0d91d6'
+Sun Aug  2 14:42:12 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Sun Aug  2 14:42:12 2026: Attempting to start server on port '36271'
+Sun Aug  2 14:42:12 2026: XCD main fifo: created main fifo '/tmp/xcdmain08117b25-59e2-4976-ad63-7dd6ba0d91d6', fd read = 13
+Sun Aug  2 14:42:12 2026: Running Dispatch Server
+Sun Aug  2 14:42:12 2026: Version 2.2.0
+Sun Aug  2 14:42:14 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:42:14 2026: Starting Socket connection
+Sun Aug  2 14:42:14 2026: EXCHANGE_TOKEN received, server token: 08117b25-59e2-4976-ad63-7dd6ba0d91d6, passed token: 08117b25-59e2-4976-ad63-7dd6ba0d91d6
+Sun Aug  2 14:42:14 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Sun Aug  2 14:42:14 2026: SESSION_MGR: creating session with session uuid: '01d38e6b-1f49-4a7c-8037-a0b0cb55345f' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:14 2026: KERNEL_SVC: creating session with uuid: '01d38e6b-1f49-4a7c-8037-a0b0cb55345f' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:14 2026: GUIDANCE_SMGR: creating guidance session with uuid: '01d38e6b-1f49-4a7c-8037-a0b0cb55345f' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:14 2026: SYSTEM_DIAGRAM: creating session with uuid: '01d38e6b-1f49-4a7c-8037-a0b0cb55345f' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:17 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 14:42:17 2026: Starting Socket connection
+Sun Aug  2 14:42:22 2026: SESSION_MGR: closing session for UUID '01d38e6b-1f49-4a7c-8037-a0b0cb55345f' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:22 2026: KERNEL_SVC: closing session for UUID '01d38e6b-1f49-4a7c-8037-a0b0cb55345f' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:22 2026: GUIDANCE_SMGR: closing session for UUID '01d38e6b-1f49-4a7c-8037-a0b0cb55345f' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:22 2026: SYSTEM_DIAGRAM: closing session for UUID '01d38e6b-1f49-4a7c-8037-a0b0cb55345f' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 14:42:22 2026: STOP_SERVER received, server token: 08117b25-59e2-4976-ad63-7dd6ba0d91d6, passed token: 08117b25-59e2-4976-ad63-7dd6ba0d91d6
+Sun Aug  2 14:42:22 2026: Socket received request to stop server.
+Sun Aug  2 14:42:22 2026: Dispatch Server: do_await_stop
+Sun Aug  2 14:42:22 2026: Dispatch Server: stopping mainFifo_
+Sun Aug  2 14:42:22 2026: XCD main fifo: Stopping
+Sun Aug  2 14:42:22 2026: XCD main fifo: do_read error code: Operation canceled
+Sun Aug  2 14:42:22 2026: XCD main fifo: bytes_transferred: 0
+Sun Aug  2 14:42:22 2026: SERVER: destructor for server bound to port 36271
+Sun Aug  2 14:42:22 2026: XCD main fifo: Good unlink of /tmp/xcdmain08117b25-59e2-4976-ad63-7dd6ba0d91d6
+Sun Aug  2 14:42:22 2026: Server exiting with status 0.
+Sun Aug  2 14:42:22 2026: Closing log file.
+Sun Aug  2 16:38:09 2026: Running xcd server. This server was built by gradle.
+Sun Aug  2 16:38:09 2026: Server was asked to start on port: '32997'
+Sun Aug  2 16:38:09 2026: Server is using token UUID: '29cb1ee8-fe84-431e-836b-bc18a03e089e'
+Sun Aug  2 16:38:09 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Sun Aug  2 16:38:09 2026: Attempting to start server on port '32997'
+Sun Aug  2 16:38:09 2026: XCD main fifo: created main fifo '/tmp/xcdmain29cb1ee8-fe84-431e-836b-bc18a03e089e', fd read = 13
+Sun Aug  2 16:38:09 2026: Running Dispatch Server
+Sun Aug  2 16:38:09 2026: Version 2.2.0
+Sun Aug  2 16:38:11 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 16:38:11 2026: Starting Socket connection
+Sun Aug  2 16:38:11 2026: EXCHANGE_TOKEN received, server token: 29cb1ee8-fe84-431e-836b-bc18a03e089e, passed token: 29cb1ee8-fe84-431e-836b-bc18a03e089e
+Sun Aug  2 16:38:11 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Sun Aug  2 16:38:11 2026: SESSION_MGR: creating session with session uuid: '1fa2a08e-ce3a-4aee-91bc-ea8b0e03de74' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 16:38:11 2026: KERNEL_SVC: creating session with uuid: '1fa2a08e-ce3a-4aee-91bc-ea8b0e03de74' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 16:38:11 2026: GUIDANCE_SMGR: creating guidance session with uuid: '1fa2a08e-ce3a-4aee-91bc-ea8b0e03de74' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 16:38:11 2026: SYSTEM_DIAGRAM: creating session with uuid: '1fa2a08e-ce3a-4aee-91bc-ea8b0e03de74' and name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 16:38:14 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 16:38:14 2026: Starting Socket connection
+Sun Aug  2 16:38:31 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 16:38:31 2026: Starting Socket connection
+Sun Aug  2 16:39:45 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 16:39:45 2026: Starting Socket connection
+Sun Aug  2 16:40:22 2026: Dispatch Server: Accepted socket connection from client
+Sun Aug  2 16:40:22 2026: Starting Socket connection
+Sun Aug  2 16:41:15 2026: SESSION_MGR: closing session for UUID '1fa2a08e-ce3a-4aee-91bc-ea8b0e03de74' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 16:41:15 2026: KERNEL_SVC: closing session for UUID '1fa2a08e-ce3a-4aee-91bc-ea8b0e03de74' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 16:41:15 2026: GUIDANCE_SMGR: closing session for UUID '1fa2a08e-ce3a-4aee-91bc-ea8b0e03de74' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 16:41:15 2026: SYSTEM_DIAGRAM: closing session for UUID '1fa2a08e-ce3a-4aee-91bc-ea8b0e03de74' with name 'vitis-run_compile_pitaya_hls_component'
+Sun Aug  2 16:41:15 2026: STOP_SERVER received, server token: 29cb1ee8-fe84-431e-836b-bc18a03e089e, passed token: 29cb1ee8-fe84-431e-836b-bc18a03e089e
+Sun Aug  2 16:41:15 2026: Socket received request to stop server.
+Sun Aug  2 16:41:15 2026: Dispatch Server: do_await_stop
+Sun Aug  2 16:41:15 2026: Dispatch Server: stopping mainFifo_
+Sun Aug  2 16:41:15 2026: XCD main fifo: Stopping
+Sun Aug  2 16:41:15 2026: XCD main fifo: do_read error code: Operation canceled
+Sun Aug  2 16:41:15 2026: XCD main fifo: bytes_transferred: 0
+Sun Aug  2 16:41:15 2026: SERVER: destructor for server bound to port 32997
+Sun Aug  2 16:41:15 2026: XCD main fifo: Good unlink of /tmp/xcdmain29cb1ee8-fe84-431e-836b-bc18a03e089e
+Sun Aug  2 16:41:15 2026: Server exiting with status 0.
+Sun Aug  2 16:41:15 2026: Closing log file.

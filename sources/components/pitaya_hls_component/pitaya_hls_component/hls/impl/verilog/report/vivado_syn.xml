@@ -1,0 +1,157 @@
+<profile>
+<RunData>
+  <RUN_TYPE>synth</RUN_TYPE>
+  <VIVADO_VERSION>v.2025.2</VIVADO_VERSION>
+  <ROOT_MODULE_CELL>bd_0_i/hls_inst</ROOT_MODULE_CELL>
+</RunData>
+<TimingReport>
+  <TargetClockPeriod>5.000</TargetClockPeriod>
+  <AchievedClockPeriod>4.874</AchievedClockPeriod>
+  <CLOCK_NAME>ap_clk</CLOCK_NAME>
+  <CP_FINAL>4.874</CP_FINAL>
+  <CP_ROUTE>NA</CP_ROUTE>
+  <CP_SYNTH>4.874</CP_SYNTH>
+  <CP_TARGET>5.000</CP_TARGET>
+  <SLACK_FINAL>0.126</SLACK_FINAL>
+  <SLACK_ROUTE></SLACK_ROUTE>
+  <SLACK_SYNTH>0.126</SLACK_SYNTH>
+  <TIMING_MET>TRUE</TIMING_MET>
+  <TNS_FINAL>0.000</TNS_FINAL>
+  <TNS_ROUTE>NA</TNS_ROUTE>
+  <TNS_SYNTH>0.000</TNS_SYNTH>
+  <WNS_FINAL>0.126</WNS_FINAL>
+  <WNS_ROUTE>NA</WNS_ROUTE>
+  <WNS_SYNTH>0.126</WNS_SYNTH>
+</TimingReport>
+<AreaReport>
+  <Resources>
+    <BRAM>0</BRAM>
+    <CLB>0</CLB>
+    <DSP>18</DSP>
+    <FF>9697</FF>
+    <LATCH>0</LATCH>
+    <LUT>6200</LUT>
+    <SRL>401</SRL>
+    <URAM>0</URAM>
+  </Resources>
+  <AvailableResources>
+    <BRAM>120</BRAM>
+    <CLB>0</CLB>
+    <DSP>80</DSP>
+    <FF>35200</FF>
+    <LUT>17600</LUT>
+    <URAM>0</URAM>
+  </AvailableResources>
+</AreaReport>
+<RtlModules>
+  <RtlModule CELL="inst" DEPTH="0" FILE_NAME="bd_0_hls_inst_0.v" ORIG_REF_NAME="myproject" TOP_CELL="bd_0_i/hls_inst/inst">
+    <SubModules count="5">call_ret2_relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s_fu_321 grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466 grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378 grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533 grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301</SubModules>
+    <Resources DSP="18" FF="9697" LUT="6200" LogicLUT="5799" SRL="401"/>
+    <LocalResources FF="1478" LUT="574" LogicLUT="574"/>
+  </RtlModule>
+  <RtlModule CELL="inst/call_ret2_relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s_fu_321" DEPTH="1" FILE_NAME="myproject.v" ORIG_REF_NAME="myproject_relu_ap_fixed_14_12_5_3_0_ap_fixed_11_9_5_3_0_relu_config4_s">
+    <Resources LUT="194" LogicLUT="194"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466" DEPTH="1" FILE_NAME="myproject.v" ORIG_REF_NAME="myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s">
+    <SubModules count="4">mul_10s_5ns_15_5_0_U170 mul_10s_6s_15_5_0_U168 mul_10s_7ns_16_5_0_U169 mul_9s_7ns_15_5_0_U167</SubModules>
+    <Resources DSP="4" FF="2581" LUT="1739" LogicLUT="1655" SRL="84"/>
+    <LocalResources FF="2581" LUT="1739" LogicLUT="1655" SRL="84"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/mul_10s_5ns_15_5_0_U170" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s.v" ORIG_REF_NAME="myproject_mul_10s_5ns_15_5_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/mul_10s_6s_15_5_0_U168" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s.v" ORIG_REF_NAME="myproject_mul_10s_6s_15_5_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/mul_10s_7ns_16_5_0_U169" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s.v" ORIG_REF_NAME="myproject_mul_10s_7ns_16_5_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s_fu_466/mul_9s_7ns_15_5_0_U167" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s.v" ORIG_REF_NAME="myproject_mul_9s_7ns_15_5_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378" DEPTH="1" FILE_NAME="myproject.v" ORIG_REF_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s">
+    <SubModules count="6">mul_10s_8ns_18_5_0_U78 mul_10s_8s_17_5_0_U77 mul_9s_8ns_16_5_0_U74 mul_9s_8ns_16_5_0_U79 mul_9s_8s_16_5_0_U76 mul_9s_9ns_17_5_0_U75</SubModules>
+    <Resources DSP="6" FF="2322" LUT="1398" LogicLUT="1264" SRL="134"/>
+    <LocalResources FF="2322" LUT="1398" LogicLUT="1264" SRL="134"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/mul_10s_8ns_18_5_0_U78" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" ORIG_REF_NAME="myproject_mul_10s_8ns_18_5_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/mul_10s_8s_17_5_0_U77" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" ORIG_REF_NAME="myproject_mul_10s_8s_17_5_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/mul_9s_8ns_16_5_0_U74" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" ORIG_REF_NAME="myproject_mul_9s_8ns_16_5_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/mul_9s_8ns_16_5_0_U79" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" ORIG_REF_NAME="myproject_mul_9s_8ns_16_5_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/mul_9s_8s_16_5_0_U76" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" ORIG_REF_NAME="myproject_mul_9s_8s_16_5_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/mul_9s_9ns_17_5_0_U75" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" ORIG_REF_NAME="myproject_mul_9s_9ns_17_5_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533" DEPTH="1" FILE_NAME="myproject.v" ORIG_REF_NAME="myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s">
+    <SubModules count="6">mul_10s_5ns_15_5_0_U237 mul_10s_6ns_16_5_0_U236 mul_11s_10s_21_2_0_U239 mul_11s_6ns_17_2_0_U234 mul_11s_7ns_18_2_0_U235 mul_9s_7ns_16_5_0_U238</SubModules>
+    <Resources DSP="6" FF="1777" LUT="1167" LogicLUT="1001" SRL="166"/>
+    <LocalResources FF="1777" LUT="1123" LogicLUT="957" SRL="166"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/mul_10s_5ns_15_5_0_U237" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s.v" ORIG_REF_NAME="myproject_mul_10s_5ns_15_5_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/mul_10s_6ns_16_5_0_U236" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s.v" ORIG_REF_NAME="myproject_mul_10s_6ns_16_5_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/mul_11s_10s_21_2_0_U239" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s.v" ORIG_REF_NAME="myproject_mul_11s_10s_21_2_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/mul_11s_6ns_17_2_0_U234" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s.v" ORIG_REF_NAME="myproject_mul_11s_6ns_17_2_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/mul_11s_7ns_18_2_0_U235" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s.v" ORIG_REF_NAME="myproject_mul_11s_7ns_18_2_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s_fu_533/mul_9s_7ns_16_5_0_U238" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_11_7_5_3_0_ap_fixed_20_10_5_3_0_config12_s.v" ORIG_REF_NAME="myproject_mul_9s_7ns_16_5_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301" DEPTH="1" FILE_NAME="myproject.v" ORIG_REF_NAME="myproject_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s">
+    <SubModules count="2">mul_11s_6s_17_2_0_U1 mul_12s_7ns_19_2_0_U2</SubModules>
+    <Resources DSP="2" FF="1539" LUT="1128" LogicLUT="1111" SRL="17"/>
+    <LocalResources FF="1539" LUT="1113" LogicLUT="1096" SRL="17"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301/mul_11s_6s_17_2_0_U1" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s.v" ORIG_REF_NAME="myproject_mul_11s_6s_17_2_0">
+  </RtlModule>
+  <RtlModule CELL="inst/grp_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s_fu_301/mul_12s_7ns_19_2_0_U2" DEPTH="2" FILE_NAME="myproject_dense_latency_ap_fixed_12_10_5_3_0_ap_fixed_14_12_5_3_0_config3_s.v" ORIG_REF_NAME="myproject_mul_12s_7ns_19_2_0">
+  </RtlModule>
+</RtlModules>
+<TimingPaths>
+  <TPATH DATAPATH_DELAY="4.899" DATAPATH_LOGIC_DELAY="2.764" DATAPATH_NET_DELAY="2.135" ENDPOINT_PIN="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_278_reg_25225_reg[14]/D" LOGIC_LEVELS="4" MAX_FANOUT="3" SLACK="0.126" STARTPOINT_PIN="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_277_reg_24579_reg[8]_inv/C">
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_277_reg_24579_reg[8]_inv" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" LINE_NUMBER="2662"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_278_reg_25225_reg[9]_i_2" PRIMITIVE_TYPE="CARRY.others.CARRY4" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" LINE_NUMBER="3916"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_278_reg_25225_reg[14]_i_2" PRIMITIVE_TYPE="CARRY.others.CARRY4" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" LINE_NUMBER="3916"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_278_reg_25225[14]_i_4" PRIMITIVE_TYPE="LUT.others.LUT2" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" LINE_NUMBER="3916"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_278_reg_25225_reg[14]_i_1" PRIMITIVE_TYPE="CARRY.others.CARRY4" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" LINE_NUMBER="3916"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_278_reg_25225_reg[14]" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" LINE_NUMBER="2663"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="4.834" DATAPATH_LOGIC_DELAY="2.699" DATAPATH_NET_DELAY="2.135" ENDPOINT_PIN="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_278_reg_25225_reg[12]/D" LOGIC_LEVELS="4" MAX_FANOUT="3" SLACK="0.191" STARTPOINT_PIN="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_277_reg_24579_reg[8]_inv/C">
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_277_reg_24579_reg[8]_inv" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" LINE_NUMBER="2662"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_278_reg_25225_reg[9]_i_2" PRIMITIVE_TYPE="CARRY.others.CARRY4" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" LINE_NUMBER="3916"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_278_reg_25225_reg[14]_i_2" PRIMITIVE_TYPE="CARRY.others.CARRY4" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" LINE_NUMBER="3916"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_278_reg_25225[14]_i_4" PRIMITIVE_TYPE="LUT.others.LUT2" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" LINE_NUMBER="3916"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_278_reg_25225_reg[14]_i_1" PRIMITIVE_TYPE="CARRY.others.CARRY4" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" LINE_NUMBER="3916"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s_fu_378/add_ln58_278_reg_25225_reg[12]" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" FILE_NAME="myproject_dense_latency_ap_fixed_10_9_5_3_0_ap_fixed_14_11_5_3_0_config6_s.v" LINE_NUMBER="2663"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="4.006" DATAPATH_LOGIC_DELAY="1.291" DATAPATH_NET_DELAY="2.715" ENDPOINT_PIN="bd_0_i/hls_inst/inst/trunc_ln160_reg_6819_reg[0]/R" LOGIC_LEVELS="2" MAX_FANOUT="8" SLACK="0.510" STARTPOINT_PIN="bd_0_i/hls_inst/inst/layer9_out_reg_6594_reg[14]_inv/C">
+    <CELL NAME="bd_0_i/hls_inst/inst/layer9_out_reg_6594_reg[14]_inv" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" FILE_NAME="myproject.v" LINE_NUMBER="1704"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/trunc_ln21_reg_6814_reg[6]_i_2" PRIMITIVE_TYPE="CARRY.others.CARRY4" FILE_NAME="myproject_relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s.v" LINE_NUMBER="308"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/trunc_ln21_reg_6814[6]_i_1" PRIMITIVE_TYPE="LUT.others.LUT2" FILE_NAME="myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s.v" LINE_NUMBER="9"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/trunc_ln160_reg_6819_reg[0]" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" FILE_NAME="myproject.v" LINE_NUMBER="2658"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="4.006" DATAPATH_LOGIC_DELAY="1.291" DATAPATH_NET_DELAY="2.715" ENDPOINT_PIN="bd_0_i/hls_inst/inst/trunc_ln21_reg_6814_reg[0]/R" LOGIC_LEVELS="2" MAX_FANOUT="8" SLACK="0.510" STARTPOINT_PIN="bd_0_i/hls_inst/inst/layer9_out_reg_6594_reg[14]_inv/C">
+    <CELL NAME="bd_0_i/hls_inst/inst/layer9_out_reg_6594_reg[14]_inv" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" FILE_NAME="myproject.v" LINE_NUMBER="1704"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/trunc_ln21_reg_6814_reg[6]_i_2" PRIMITIVE_TYPE="CARRY.others.CARRY4" FILE_NAME="myproject_relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s.v" LINE_NUMBER="308"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/trunc_ln21_reg_6814[6]_i_1" PRIMITIVE_TYPE="LUT.others.LUT2" FILE_NAME="myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s.v" LINE_NUMBER="9"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/trunc_ln21_reg_6814_reg[0]" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" FILE_NAME="myproject.v" LINE_NUMBER="2664"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="4.006" DATAPATH_LOGIC_DELAY="1.291" DATAPATH_NET_DELAY="2.715" ENDPOINT_PIN="bd_0_i/hls_inst/inst/trunc_ln21_reg_6814_reg[1]/R" LOGIC_LEVELS="2" MAX_FANOUT="8" SLACK="0.510" STARTPOINT_PIN="bd_0_i/hls_inst/inst/layer9_out_reg_6594_reg[14]_inv/C">
+    <CELL NAME="bd_0_i/hls_inst/inst/layer9_out_reg_6594_reg[14]_inv" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" FILE_NAME="myproject.v" LINE_NUMBER="1704"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/trunc_ln21_reg_6814_reg[6]_i_2" PRIMITIVE_TYPE="CARRY.others.CARRY4" FILE_NAME="myproject_relu_ap_fixed_15_10_5_3_0_ap_fixed_12_7_5_3_0_relu_config10_s.v" LINE_NUMBER="308"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/trunc_ln21_reg_6814[6]_i_1" PRIMITIVE_TYPE="LUT.others.LUT2" FILE_NAME="myproject_dense_latency_ap_fixed_10_8_5_3_0_ap_fixed_15_10_5_3_0_config9_s.v" LINE_NUMBER="9"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/trunc_ln21_reg_6814_reg[1]" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" FILE_NAME="myproject.v" LINE_NUMBER="2664"/>
+  </TPATH>
+</TimingPaths>
+<VivadoReportFiles>
+  <ReportFile TYPE="design_analysis" PATH="verilog/report/myproject_design_analysis_synth.rpt"/>
+  <ReportFile TYPE="failfast" PATH="verilog/report/myproject_failfast_synth.rpt"/>
+  <ReportFile TYPE="power" PATH="verilog/report/myproject_power_synth.rpt"/>
+  <ReportFile TYPE="timing" PATH="verilog/report/myproject_timing_synth.rpt"/>
+  <ReportFile TYPE="timing_paths" PATH="verilog/report/myproject_timing_paths_synth.rpt"/>
+  <ReportFile TYPE="utilization" PATH="verilog/report/myproject_utilization_synth.rpt"/>
+  <ReportFile TYPE="utilization_hierarchical" PATH="verilog/report/myproject_utilization_hierarchical_synth.rpt"/>
+</VivadoReportFiles>
+</profile>
