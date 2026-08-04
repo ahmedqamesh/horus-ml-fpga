@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-| Date         : Tue Aug  4 07:38:23 2026
+| Date         : Tue Aug  4 10:25:10 2026
 | Host         : aq-21me000tge running 64-bit Ubuntu 24.04.4 LTS
 | Command      : report_clock_utilization -file pitaya_ml_bd_wrapper_clock_utilization_routed.rpt
 | Design       : pitaya_ml_bd_wrapper
