@@ -3,7 +3,7 @@ The repo includes several packages, specially made for educational purposes.
 ### Instructions:
 # Machine Learning to FPGA Acceleration (hls4ml)
 
-![Project Architecture Pipeline](.assets/images/overview.png)
+![Project Architecture Pipeline](https://github.com/ahmedqamesh/horus-ml-fpga/blob/main/.assets/images/overview.jpg)
 
 > **What is this project about?**  
 > High-energy physics experiments produce vast amounts of data every second. This project demonstrates how to take a **Machine Learning model** (trained to identify subatomic particle "jets"), compress it (**Quantization-Aware Training**), convert it to hardware description code via **hls4ml**, and run ultra-fast inference on a **Red Pitaya FPGA**.
@@ -68,9 +68,9 @@ Output: Generates the pitaya_hls_hgq_jet_model/ project folder.
 4. Step 4: Generate Hardware Test Samples
 Extracts clean test samples from the dataset and packages them into standard NumPy arrays (X_jets.npy and y_jets.npy) to feed into the hardware.
 ```Bash
-python scripts/4.data_generator.py
+python scripts/4_data_generator.py
 ```
-## 🛠️ Vivado FPGA Synthesis & Bitstream Generation
+5. Step 5: Vivado FPGA Synthesis & Bitstream Generation
 Once the HLS code is exported, build the complete hardware platform using AMD Vivado:
 ```Bash
 #1. Source Vivado tools environment (adjust path as needed)
@@ -80,10 +80,14 @@ cd vivado
 # 3. Launch Vivado and build project from TCL script
 vivado -mode batch -source horus-ml-pitaya_build.tcl
 ```
-5. Step 5: Run Inference on Red Pitaya Board
+6. Step 6: Run Inference on Red Pitaya Board
 Copy the generated bitstream, X_jets.npy, and 5.Jet_scanner_pitaya.py to your Red Pitaya board over SSH/SCP, then run:
 ```Bash
-python3 5.Jet_scanner_pitaya.py --input X_jets.npy --index 42
+#To Access the Pitaya
+ssh -o PubkeyAuthentication=no root@rp-XXXXXX.local
+passwort: root             
+
+python3 5_Jet_scanner_pitaya.py --input X_jets.npy --index 42
 What happens:
 a. The script loads row #42 from the dataset thenconverts feature floats into 16-bit fixed-point format (ap_fixed<16,6>).
 b. Writes packed features directly into physical FPGA registers via /dev/mem.

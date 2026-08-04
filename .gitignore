@@ -3,7 +3,8 @@ __pycache__/
 *.py[cod]
 .venv/
 env/
-
+vivado/*
+!vivado/*.tcl
 # Node.js
 node_modules/
 
