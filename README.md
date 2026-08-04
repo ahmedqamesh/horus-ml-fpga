@@ -33,7 +33,7 @@ The repo includes several packages, specially made for educational purposes.
 ├── sources/                 # Hardware source files (RTL, block designs, IP cores)
 └── vivado/
     ├── horus-ml-pitaya/     # Vivado project folder
-    └── horus-ml-pitaya.tcl  # TCL build script to recreate Vivado block design
+    └── horus-ml-pitaya_build.tcl  # TCL build script to recreate Vivado block design
 ```
 # Quickstart Guide
 ## Environment Setup
@@ -78,7 +78,7 @@ source /Xilinx/Vivado/2025.2/settings64.sh
 # 2. Go to the vivado directory
 cd vivado
 # 3. Launch Vivado and build project from TCL script
-vivado -mode batch -source horus-ml-pitaya.tcl
+vivado -mode batch -source horus-ml-pitaya_build.tcl
 ```
 5. Step 5: Run Inference on Red Pitaya Board
 Copy the generated bitstream, X_jets.npy, and 5.Jet_scanner_pitaya.py to your Red Pitaya board over SSH/SCP, then run:
