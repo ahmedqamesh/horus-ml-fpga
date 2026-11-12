@@ -80,16 +80,17 @@ cd vivado
 # 3. Launch Vivado and build project from TCL script
 vivado -mode batch -source horus-ml-pitaya_build.tcl
 ```
+
+5. Configure your FPGA with the bitstream file
 6. Step 6: Run Inference on Red Pitaya Board
-Copy the generated bitstream, X_jets.npy, and 5.Jet_scanner_pitaya.py to your Red Pitaya board over SSH/SCP, then run:
+Copy the generated bitstream, X_jets.npy, and 5_Jet_scanner.py to your Red Pitaya board over SSH/SCP, then run:
 ```Bash
 #To Access the Pitaya
 ssh -o PubkeyAuthentication=no root@rp-XXXXXX.local
 passwort: root             
-
-python3 5_Jet_scanner_pitaya.py --input X_jets.npy --index 42
+python3 5_Jet_scanner.py --input dataset/X_jets.npy --index 42
 What happens:
-a. The script loads row #42 from the dataset thenconverts feature floats into 16-bit fixed-point format (ap_fixed<16,6>).
+a. The script loads row 42 from the dataset then converts feature floats into 16-bit fixed-point format (`ap_fixed<16,6>`).
 b. Writes packed features directly into physical FPGA registers via /dev/mem.
 c. Reads raw output logits from the hardware registers and prints the predicted particle classification in real time!
 ```

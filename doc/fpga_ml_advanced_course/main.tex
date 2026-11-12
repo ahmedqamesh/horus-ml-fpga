@@ -1,0 +1,54 @@
+\UseRawInputEncoding
+\documentclass[
+ %class options that do not change the layout can be added here
+ UKenglish%,french%,ngerman (already default) ... %--- activate one (or more) language options as needed
+ ]{report}
+
+\makeatletter
+\def\input@path{{templates/}} % is a LaTeX internal macro that extends the search path for \input
+\makeatother
+\input{kit_settings.tex}
+\usepackage[
+  a4paper,
+  left=2.5cm,
+  right=2.5cm,
+  top=2.5cm,
+  bottom=2.5cm
+]{geometry}
+
+\title{Advanced FPGA Course}
+\author{W. Alkakhi, A. Qamesh}
+\date{July 2026}
+\usepackage[style=numeric, backend=biber, backref=true, maxnames=3]{biblatex} 
+\addbibresource{bib/report_refs.bib}
+
+
+\usepackage{scrlayer-scrpage}
+\pagestyle{scrheadings}
+\lehead[]{Chapter \thechapter\hspace{0.1cm} \leftmark}
+\cehead[]{}
+%\rehead[]{\Headtitle}
+\lohead[]{}
+\cohead[]{}
+\rohead[]{\thesection\hspace{0.1cm} \rightmark}
+\begin{document}
+
+\maketitle
+\tableofcontents  % Generates the Table of Contents
+\newpage  % Starts a new page after the ToC
+\input{chapters/quantization}
+\appendix
+\input{chapters/appendix/appendix_hw}
+% Bibliography
+\addcontentsline{toc}{chapter}{Bibliography}
+% update header
+\lehead[]{Bibliography}
+\cehead[]{}
+%\rehead[]{\Headtitle}
+\lohead[]{}
+\cohead[]{}
+\rohead[]{Bibliography}
+\label{chap:bib}
+\printbibliography 
+
+\end{document}

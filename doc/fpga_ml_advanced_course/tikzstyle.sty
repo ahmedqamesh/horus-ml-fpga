@@ -1,0 +1,155 @@
+\usepackage{todonotes}
+\usepackage{tikz}
+\usepackage{animate}
+\usetikzlibrary{shapes, arrows.meta,positioning,decorations.pathreplacing}
+\usetikzlibrary{trees}
+\usetikzlibrary{intersections}
+\usepackage{chronosys}
+\usepackage{tkz-euclide}
+%\usetkzobj{all}
+\newcommand{\yshift}{0.3cm}
+\newcommand{\xshift}{0.3cm}
+\usepackage[dvipsnames]{xcolor}
+
+%============Define a timeline style in chronosys========================
+\def\chron@selectmonth#1{\ifcase#1\or Januar\or Februar\or März\or April\or Mai\or Juni\or Juli\or August\or September\or Oktober\or November\or Dezember\fi}
+
+% ==========   Define a timeline style ==================
+% Define an array of months using macro indexing
+\newcommand{\monthpos}[1]{%
+  \ifcase#1 0\or 3\or 6\or 9\or 12\or 15\or 18\or  21\or  24\or 27\else 0\fi%
+}
+
+
+
+\usetikzlibrary{calc, intersections, patterns, shapes.misc, fadings, through,decorations.pathreplacing}
+\definecolor{ColorOne}{named}{MidnightBlue}
+\definecolor{ColorTwo}{named}{Dandelion}
+\definecolor{ColorThree}{named}{Plum}
+
+\tikzstyle{descript} = [text = black,align=center, minimum height=1.8cm, align=center, outer sep=0pt,font = \footnotesize]
+\tikzstyle{activity} =[align=center,outer sep=1pt]
+
+
+% =================================================
+% Set up a few colours
+\colorlet{lcfree}{green!5}
+\colorlet{lcnorm}{blue!50!black}
+\colorlet{lccong}{red!30}
+%\definecolor{skyblue}{rgb}{135, 206, 235}
+%\definecolor{lightblue}{RGB}{173, 216, 230}
+
+
+% ------------------------------------------------- 
+% A few box styles 
+% <on chain> *and* <on grid> reduce the need for manual relative
+% positioning of nodes
+\tikzset{
+  base/.style={draw, on chain, on grid, align=center, minimum height=4ex},
+  proc/.style={base, rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=gray!60, fill=gray!10},
+  test/.style={base, diamond, aspect=2, text width=5em},
+  term/.style={proc, rounded corners},
+  % coord node style is used for placing corners of connecting lines
+    mycoord/.style={
+        circle,
+        draw,
+        fill=blue!20,
+        inner sep=2pt,
+        node distance=0.1cm
+    }
+  % nmark node style is used for coordinate debugging marks
+  nmark/.style={draw, cyan, circle, font={\sffamily\bfseries}},
+  % -------------------------------------------------
+  % Connector line styles for different parts of the diagram
+  norm/.style={->, draw, lcnorm},
+  free/.style={->, draw, lcfree},
+  cong/.style={->, draw, lccong},
+  it/.style={font={\small\itshape}},
+  level 1/.style={sibling distance=40mm},
+  level 2/.style={sibling distance=20mm},
+  level 3/.style={sibling distance=10mm},
+  level 4/.style={sibling distance=8mm},
+}
+
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=lcnorm, fill=green!5, text = black]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=lcnorm, fill=gray!10, text = black]
+\tikzstyle{decision} = [diamond, minimum width=3cm, aspect=3, minimum height=1cm, text centered, draw=lcnorm, fill=gray!10, text = black]
+
+\tikzstyle{report} = [rectangle, minimum width=2.5cm, minimum height=1cm, text centered, draw=lcnorm, fill=red!30, text = black]
+
+\tikzstyle{arrow} = [thick,->,>=stealth, lcnorm, text = black]
+\tikzstyle{common} = [process, align=center, minimum width=3cm, text = black]
+\tikzstyle{coord} =  [circle, on chain, on grid, node distance=1mm and 1mm, text = black]
+
+%part for UML
+\tikzset{singlestate/.style={draw,fill=gray!20, draw=lcnorm, minimum width=1.5cm, minimum height=1cm, rounded corners}}
+
+
+\tikzstyle{Initial} =  [circle,  fill=black, node distance=1mm and 1mm, text = black]
+\tikzstyle{end} =  [circle,  fill=black, node distance=5mm and 5mm, text = black]
+
+
+\tikzstyle{entity} = [draw, rectangle, rounded corners, minimum width=5cm, minimum height=3cm, fill=gray!20]
+
+\tikzstyle{io} = [trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=3cm, minimum height=1cm, text centered, draw=lcnorm, fill=blue!3]
+
+\tikzset{
+    predefined/.style={
+        draw, % Draw the main rectangle
+        minimum width=3.5cm,
+        minimum height=3cm, fill=gray!20, text = black]1.25cm,
+        outer sep=0,
+        % Add the small rectangles on either side
+        append after command={
+            (\tikzlastnode.north west) ++ (-0.1,0.15) rectangle ++ (-0.3,-0.3)
+            (\tikzlastnode.north east) ++ (0.1,0.15) rectangle ++ (0.3,-0.3)
+        },
+        % Fill color for the small rectangles
+        predefinecolor/.style={
+            fill=blue!20
+        }
+    }
+}
+
+
+
+\tikzstyle{port} =[
+    rectangle split,
+    rectangle split parts=2,
+    %draw,
+    %text width=2.5cm
+    %fill=gray!10,
+    %text centered,
+    rectangle split horizontal,
+    rectangle split draw splits=false]
+
+\tikzstyle{rwire}=[
+    isosceles triangle,
+    isosceles triangle apex angle=60,
+    shape border rotate=180,
+    fill=lcnorm,
+    minimum size=3mm]
+    
+\tikzstyle{lwire}=[
+    isosceles triangle,
+    isosceles triangle apex angle=60,
+    shape border rotate=0,
+    fill=lcnorm,
+    minimum size=3mm]
+    
+% -------------------------------------------------
+% Set up a new layer for the debugging marks, and make sure it is on
+% top
+\pgfdeclarelayer{marx}
+\pgfsetlayers{main,marx}
+% A macro for marking coordinates (specific to the coordinate naming
+% scheme used here). Swap the following 2 definitions to deactivate
+% marks.
+\providecommand{\cmark}[2][]{%
+  \begin{pgfonlayer}{marx}
+    \node [nmark] at (c#2#1) {#2};
+  \end{pgfonlayer}{marx}
+  } 
+\providecommand{\cmark}[2][]{\relax} 
+% -------------------------------------------------
+% Start the picture

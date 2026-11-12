@@ -1,0 +1,73 @@
+
+%==============================================================0
+\chapter{Hardware description}
+\label{ch:appendix_hw}
+\section{Red Pitaya Development Board}
+\label{sec:redpitya}
+\subsection{Overview}
+\label{sec:redpitaya}
+Red Pitaya is an \gls{sram}-based \gls{fpga} board  that combines high-speed analog-to-digital and digital-to-analog converters with a powerful programmable logic fabric.
+The Red Pitaya’s programmable logic fabric is implemented using an Artix-7 FPGA (\href{https://www.mouser.de/ProductDetail/AMD-Xilinx/XC7A35T-1CPG236C?qs=rrS6PyfT74dN8MpbG%2FkjTw%3D%3D}{XC7A35T-CPG236-1}) at the core of the Zynq 7010 \gls{soc}, providing sufficient logic cells, block \gls{ram}, and \gls{dsp} resources for custom hardware designs.
+
+Based on the \gls{fpga} architecture described in the \textit{Xilinx 7-Series Overview Datasheet}~\cite{xilinx_7series_overview}, Xilinx 7-Series devices (including the Zynq-7000 family) are organized around \glspl{clb}.  
+\begin{itemize}
+    \item Each \gls{clb} contains two slices (\texttt{SLICEL} and \texttt{SLICEM}).  
+    \item Each slice provides four 6-input, 2-output \glspl{lut} and eight \glspl{ff}.
+\end{itemize}
+Try \textbf{Run Implementation} in Vivado \includegraphics[height=1.5ex]{figures//fpga_course/vivado_logo.png} for any of the given exercises to confirm the structure described in the \textit{Xilinx 7-Series Overview Datasheet}~\cite{xilinx_7series_overview}. 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures//hw/xilinx_7_series_architecture.png}
+    \caption{\gls{fpga} Architecture in Xilinx 7-Series}
+    \label{fig:xilinx_7_series_architecture}
+\end{figure}
+
+
+\subsection{System Preparation}
+Before starting, ensure you have:
+\begin{itemize}
+    \item Xilinx Vivado (2022.2 or newer) installed
+    \item USB port available on your computer
+    \item Administrator/sudo privileges for driver installation
+\end{itemize}
+We will need to program the \gls{fpga} via \gls{jtag}, so please follow the instructions on \href{https://redpitaya.readthedocs.io/en/latest/developerGuide/fpga/advanced/jtag_programming.html#jtag-pinout}{Software 
+Installation for Red Pitaya}. \\ 
+
+Install the following packages from \href{https://digilent.com/reference/software/adept/start}{digilent} (Adept 2 Runtime and Adept 2 Utilities).  \\ After Installation, run 
+    \begin{lstlisting}[language=bash,
+                    label=lst:djtgcfg]
+      djtgcfg enum
+    \end{lstlisting}
+Expected output: 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures//hw/jtag_djtgcfg.png}
+\end{figure}
+
+\subsection{Red Pitaya Bitstream Loading}
+\label{sec:bitstream_laoding}
+On \textbf{Red Pitaya (STEMlab 125-14)}, which utilizes a Zynq-7000 \gls{soc}, the \gls{fpga} bitstream can be loaded using two distinct mechanisms. Unlike traditional FPGA boards that rely on flash-only configuration (e.g., MCS files stored in QSPI), the Red Pitaya primarily uses an SD-card–based boot architecture and also supports runtime reconfiguration under Linux.
+
+
+\subsection*{Method 1: SD Card Boot (Power-On Configuration)}
+
+The default configuration method uses a \textbf{multi-stage SD card boot flow}. In this approach, the FPGA bitstream is bundled together with the \gls{fsbl} and optional software components into a single \texttt{BOOT.BIN} file. This file resides on the \texttt{FAT32} partition of the microSD card and is loaded automatically at power-up.
+
+\subsection*{Method 2: Runtime FPGA Reconfiguration (Linux-Based)}
+
+In addition to boot-time configuration, the Red Pitaya supports \textbf{runtime FPGA reconfiguration} without rebooting the board. This method leverages the Linux operating system running on the Zynq Processing System and provides a flexible alternative to flash-based update mechanisms.
+
+\begin{enumerate}
+\item \textbf{Transfer the Bitstream:} Copy the \texttt{.bit} file to the Red Pitaya using SSH or SCP\footnote{XXXXXX: corresponds to the number indicated on the Ethernet socket (e.g. f064d7)}:
+\begin{lstlisting}[language=bash]
+scp top_led_reconfig.bit root@rp-xxxxxx.local:/tmp/
+\end{lstlisting}
+
+\item \textbf{Program the FPGA:} Load the new bitstream through the Linux device configuration interface:
+\begin{lstlisting}[language=bash]
+# Sign in to the board terminal
+ssh -o PubkeyAuthentication=no root@rp-f064d7.local ## Password: root 
+## Load the Firmware
+cat /tmp/top_led_reconfig.bit > /dev/xdevcfg
+\end{lstlisting}
+\end{enumerate}
