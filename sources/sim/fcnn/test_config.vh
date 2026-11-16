@@ -1,0 +1,11 @@
+`ifndef FCNN_TEST_CONFIG_VH
+`define FCNN_TEST_CONFIG_VH
+
+`define FCNN_SIM_SAMPLES 20
+`define FCNN_SIM_INPUT_WORDS 15680
+`define FCNN_SIM_OUTPUT_WORDS 200
+`define FCNN_L1_IN 784
+`define FCNN_L3_OUT 10
+`define FCNN_DW 16
+
+`endif

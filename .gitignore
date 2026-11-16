@@ -7,6 +7,8 @@ env/
 vivado/*
 !vivado/*.tcl
 /vivado/.Xil
+vivado.jou
+vivado.log
 
 # Node.js
 node_modules/
@@ -26,3 +28,39 @@ Thumbs.db
 
 scripts/dataset/X_jets.npy
 *.npy
+
+# Part 2: FCNN RTL flow
+scripts/dataset/mnist/
+sources/rtl/fcnn/fcnn_utilization.rpt
+sources/rtl/fcnn/fcnn_timing.rpt
+sources/rtl/fcnn/fcnn_impl_utilization.rpt
+sources/rtl/fcnn/fcnn_impl_timing.rpt
+sources/rtl/jet_fcnn/jet_utilization.rpt
+sources/rtl/jet_fcnn/jet_timing.rpt
+sources/rtl/jet_fcnn/jet_impl_utilization.rpt
+sources/rtl/jet_fcnn/jet_impl_timing.rpt
+*.vvp
+*.vcd
+
+# LaTeX build artifacts
+*.aux
+*.bcf
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.ist
+*.lof
+*.lot
+*.out
+*.run.xml
+*.toc
+*.acn
+*.acr
+*.alg
+*.xdy
+doc/fpga_ml_advanced_course/main.pdf
+doc/fpga_ml_advanced_course/main.log

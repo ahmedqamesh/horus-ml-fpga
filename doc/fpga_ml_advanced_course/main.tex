@@ -19,7 +19,6 @@
 \title{Advanced FPGA Course}
 \author{W. Alkakhi, A. Qamesh}
 \date{July 2026}
-\usepackage[style=numeric, backend=biber, backref=true, maxnames=3]{biblatex} 
 \addbibresource{bib/report_refs.bib}
 
 
@@ -37,8 +36,11 @@
 \tableofcontents  % Generates the Table of Contents
 \newpage  % Starts a new page after the ToC
 \input{chapters/quantization}
+\input{chapters/fcnn_fpga}
 \appendix
 \input{chapters/appendix/appendix_hw}
+% Glossary and acronyms
+\printglossaries
 % Bibliography
 \addcontentsline{toc}{chapter}{Bibliography}
 % update header

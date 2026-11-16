@@ -1,0 +1,1013 @@
+\chapter{\Large Fully Connected Neural Networks on FPGAs}
+\label{ch:fcnn_fpga}
+%===========================================================
+
+The first part of this course used \gls{hls} to translate a trained model into
+hardware. This chapter goes one level deeper: we design the network itself,
+neuron by neuron, using plain \gls{rtl}. The target workload is the
+\gls{mnist} handwritten-digit classification task\cite{lecun1998gradient}. The
+result is a small, readable accelerator that shows where the arithmetic,
+memories, and control logic of a neural network actually go, and which design
+rules keep the resource cost under control.
+
+The chapter then applies the same ideas to a second workload: the five-class
+jet-tagging network from the first part. A fully parallel implementation would
+need more multipliers than the target device provides, so the jet example
+introduces \emph{lane reuse}: a smaller bank of physical neurons is
+time-multiplexed across the output neurons.
+
+The structure follows the classic \gls{fpga} neural-network tutorial series by
+Menon\cite{menon_nn_fpga_playlist,menon_nn_fpga_repo}: start with one neuron,
+add an activation function and a weight memory, stack neurons into a layer,
+stack layers into a network, and finally add a sequencer and a testbench. The
+repository implementation is parameterised and verified against a bit-exact
+Python model.
+
+\section{Introduction and Objectives}
+\label{sec:fcnn_introduction}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\linewidth]{figures/fcnn/fcnn_connected_layers.png}
+    % \caption{Enter Caption}
+    % \label{fig:placeholder}
+\end{figure}
+A fully connected layer computes
+\begin{equation}
+    y_j = \phi\!\left(b_j + \sum_{i=0}^{N-1} x_i\,w_{ij}\right),
+    \qquad j = 0,\ldots,M-1,
+    \label{eq:dense_layer}
+\end{equation}
+where $x_i$ are the layer inputs, $w_{ij}$ are the weights, $b_j$ is the bias of
+neuron $j$, and $\phi$ is the activation function. In software this is one
+matrix-vector product. In hardware it is a collection of multiply-accumulate
+operations plus a small amount of control logic.
+
+The first example network is
+\begin{equation}
+    784 \;\rightarrow\; 16 \;\rightarrow\; 16 \;\rightarrow\; 10 .
+\end{equation}
+The 784 inputs are the $28\times28$ grayscale pixels of one digit, flattened
+into a vector. The two hidden layers use \gls{relu}; the output layer is
+linear and produces ten logits. The predicted class is the index of the
+largest logit. The topology is deliberately small: it fits comfortably on a
+Zynq-7010 / Artix-7 device, yet it is large enough to reach about 95\,\% test
+accuracy after a few training epochs.
+
+By the end of this chapter you should be able to:
+\begin{itemize}
+    \item map a dense layer onto neurons, multipliers, accumulators, and weight
+          memories;
+    \item choose a fixed-point format from measured activation ranges and
+          explain saturation and wrap-around;
+    \item apply practical thumb rules for parallelism, bit width, memory,
+          pipelining, activation, and I/O;
+    \item read and modify the RTL in \texttt{sources/rtl/fcnn};
+    \item regenerate the weight memories from a trained Keras model; and
+    \item verify the RTL against a bit-exact software model and estimate the
+          resulting latency and resource use;
+    \item reuse a limited bank of neuron lanes when a layer has more outputs
+          than the device has multipliers.
+\end{itemize}
+
+\section{Hardware Mapping: Neuron by Neuron}
+\label{sec:fcnn_mapping}
+
+\subsection{One Neuron}
+\label{sec:fcnn_neuron_mapping}
+
+A single neuron needs four things:
+\begin{enumerate}
+    \item a memory that stores its $N$ weights and its bias;
+    \item a multiplier and an accumulator that evaluate the dot product;
+    \item an activation function; and
+    \item valid/ready handshaking so that the surrounding logic knows when the
+          result is available.
+\end{enumerate}
+
+The neuron owns its weights. For layer 1, $N=784$ and each neuron stores
+$784$ sixteen-bit words, i.e.\ about $12.5$\,kb. The inputs are broadcast to
+all neurons of the layer, so the same pixel is multiplied by a different weight
+in every neuron at the same time.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        box/.style={draw, rounded corners=2pt, minimum width=2.3cm,
+                    minimum height=0.85cm, align=center, font=\small},
+        arr/.style={->, thick}
+    ]
+        \node[box] (x)   at (0.0,0.0) {input\\$x_i$};
+        \node[box] (mul) at (3.6,0.0) {multiplier};
+        \node[box] (acc) at (7.2,0.0) {accumulator\\$+$ bias};
+        \node[box] (act) at (10.8,0.0) {activation\\\& saturate};
+        \node[box] (y)   at (14.0,0.0) {$y_j$};
+
+        \draw[arr] (x)   -- (mul);
+        \draw[arr] (mul) -- (acc);
+        \draw[arr] (acc) -- (act);
+        \draw[arr] (act) -- (y);
+
+        \node[box, above=0.7cm of mul, minimum width=2.3cm] (w)
+             {weight \gls{rom}\\$w_{ij}$};
+        \draw[arr] (w) -- (mul);
+    \end{tikzpicture}
+    \caption{Neuron datapath. The weight \gls{rom} belongs to the neuron; the
+    input is shared with the other neurons of the same layer.}
+    \label{fig:fcnn_neuron}
+\end{figure}
+
+\subsection{One Layer}
+\label{sec:fcnn_layer_mapping}
+
+A layer instantiates $M$ copies of the neuron. All copies receive the same
+$N$-element input vector and all produce their result in parallel. If each
+neuron issues one multiply-accumulate per clock, the layer takes approximately
+$N$ clocks to consume the vector and a few extra clocks to flush the pipeline
+and apply the activation.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        box/.style={draw, rounded corners=2pt, minimum width=2.0cm,
+                    minimum height=0.75cm, align=center, font=\small},
+        arr/.style={->, thick}
+    ]
+        \node[box] (in) at (0.0,0.0) {input\\vector $x$};
+        \node[box] (n0) at (4.2, 1.5) {neuron 0};
+        \node[box] (n1) at (4.2, 0.0) {neuron 1};
+        \node[box] (n2) at (4.2,-1.5) {neuron $M{-}1$};
+        \node[box] (out) at (8.4,0.0) {output\\vector $y$};
+
+        \draw[arr] (in) -- (n0);
+        \draw[arr] (in) -- (n1);
+        \draw[arr] (in) -- (n2);
+        \draw[arr] (n0) -- (out);
+        \draw[arr] (n1) -- (out);
+        \draw[arr] (n2) -- (out);
+        \node[font=\small] at (4.2,-2.5) {$\vdots$};
+    \end{tikzpicture}
+    \caption{Layer datapath. The neurons run in parallel; they differ only in
+    their local weight and bias memories.}
+    \label{fig:fcnn_layer}
+\end{figure}
+
+\subsection{One Network}
+\label{sec:fcnn_network_mapping}
+
+The layers run one after another. The output vector of layer $\ell$ becomes the
+input vector of layer $\ell+1$. The network therefore needs a buffer between
+adjacent layers, a finite-state machine that streams the buffers, and a
+register that holds the final ten logits. The input image itself is buffered
+because the pixels arrive serially and the first layer consumes them one per
+clock.
+
+This is the ``neuron by neuron'' implementation: the parallelism is inside a
+layer (all neurons work together), while the layers themselves are sequential.
+It keeps the control simple and makes the resource cost predictable. The MNIST
+network fits this model directly. The jet case study in
+Section~\ref{sec:jet_fcnn} shows what changes when a layer has more neurons
+than the device can instantiate in parallel.
+
+\section{Fixed-Point Arithmetic}
+\label{sec:fcnn_fixed_point}
+
+\gls{fpga} logic does not provide efficient native floating-point arithmetic.
+A $16$-bit fixed-point format is usually the sweet spot for small neural
+networks: it is narrow enough to fit a $16\times16$ multiplier into one
+\gls{dsp} block and wide enough to preserve accuracy.
+
+\subsection{Choosing the Number of Fractional Bits}
+\label{sec:fcnn_q_format}
+
+A signed $W$-bit fixed-point value with $F$ fractional bits represents
+\begin{equation}
+    x = \frac{q}{2^{F}}, \qquad q \in \left[-2^{W-1},\,2^{W-1}-1\right],
+\end{equation}
+where $q$ is the stored two's-complement integer. The representable range is
+\begin{equation}
+    \left[-2^{W-1-F},\; 2^{W-1-F}-2^{-F}\right].
+\end{equation}
+The notation $Q(W-F).F$ is used below, so a $16$-bit value with $9$ fractional
+bits is written as Q7.9 and covers approximately $[-64, +64)$ with a resolution
+of $2^{-9}\approx0.002$.
+
+The fractional-bit budget is a trade-off:
+\begin{itemize}
+    \item too few fractional bits destroy small weights and fine differences
+          between logits;
+    \item too few integer bits make the activations saturate.
+\end{itemize}
+The correct choice is obtained by \emph{measuring} the ranges of the
+intermediate activations, not by guessing. For the trained example network the
+observed ranges on the test set are shown in Table~\ref{tab:fcnn_ranges}. The
+largest magnitude is about $39$, so Q7.9 (range $\pm64$) leaves useful
+headroom. Q4.12 (range $\pm8$) is too narrow: the hidden activations exceed it
+and accuracy falls from $95.4\,\%$ to about $89.6\,\%$.
+
+\begin{table}[H]
+    \centering
+    \caption{Measured ranges of the trained example network on the MNIST test
+    set, and the fixed-point format chosen for the hardware. The last column
+    gives the 99.9th percentile for the hidden layers and the 99.9th / 0.1th
+    percentiles for the logits.}
+    \label{tab:fcnn_ranges}
+    \begin{tabular}{lrrr}
+        \toprule
+        Tensor & Minimum & Maximum & 99.9th percentile \\
+        \midrule
+        Hidden layer 1 (after ReLU) & $0.0$  & $26.1$  & $18.9$ \\
+        Hidden layer 2 (after ReLU) & $0.0$  & $27.8$  & $20.1$ \\
+        Output logits               & $-38.9$ & $22.9$ & $16.8$ / $-27.9$ \\
+        \midrule
+        Chosen format               & \multicolumn{3}{c}{Q7.9, range $\approx[-64,64)$} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Bias Alignment and the Accumulator}
+\label{sec:fcnn_accumulator}
+
+Inputs and weights are both Q7.9, so their product is Q14.18. The accumulator
+therefore carries twice as many fractional bits as the operands. The bias is
+stored in Q7.9 like any other constant; before it is added to the accumulator
+it is shifted left by $F$ bits. At the end of the dot product the accumulator
+is shifted right by $F$ bits to return to Q7.9. The shift is an arithmetic
+shift: negative values must remain negative.
+
+The accumulator must be wide enough to hold the worst-case sum. A practical
+thumb rule is
+\begin{equation}
+    W_{\text{acc}} \ge W_{\text{in}} + W_{\text{w}} + \lceil\log_2 N\rceil + 2 .
+\end{equation}
+The extra two bits absorb the bias and provide a little headroom. The RTL uses
+a 48-bit accumulator, which is far more than needed for $N=784$ but costs very
+little compared with the multiplier.
+
+\subsection{Saturation, Wrap-Around, and ReLU}
+\label{sec:fcnn_saturation}
+
+When the final value does not fit in the output word, hardware has two
+choices: wrap around or saturate. Saturation is the safer default for
+activations: a value that is too large becomes the largest representable
+positive number instead of a large negative number. Wrap-around is cheaper and
+is sometimes used deliberately for modular arithmetic, but it is rarely what a
+neural network wants.
+
+The \gls{relu} activation is particularly cheap:
+\begin{equation}
+    \mathrm{ReLU}(x) = \max(x, 0).
+\end{equation}
+In hardware it is one sign-bit test and a multiplexer. Sigmoid and tanh require
+a lookup table, a piecewise-linear approximation, or a small polynomial; avoid
+them unless the model needs them. The output layer of this design is linear,
+so the ten logits are produced directly and the class decision (argmax) can be
+made in software or in a tiny comparison tree.
+
+\section{Design Thumb Rules}
+\label{sec:fcnn_thumb_rules}
+
+The following rules are the practical summary of this design. They are not
+absolute laws, but they are a good starting point for small \gls{fcnn}
+accelerators.
+
+\begin{enumerate}
+    \item \textbf{Quantize before you optimise the RTL.}
+          Choose the bit width and fractional bits from measured data first.
+          An over-wide datapath wastes \glspl{dsp}, \gls{bram}, and routing;
+          an over-narrow one silently destroys accuracy.
+
+    \item \textbf{One multiplier per neuron is a good default.}
+          It gives one multiply-accumulate per clock per neuron and keeps the
+          control trivial. For a layer with $M$ neurons, expect $M$
+          multipliers. On a Zynq-7010 (80 \glspl{dsp}) the MNIST network uses
+          $16+16+10=42$ multipliers, i.e.\ about half of the available
+          \glspl{dsp}. When $M$ exceeds the \glspl{dsp} budget, time-multiplex
+          a smaller bank of lanes; the jet example replaces 133 neurons with 53
+          lanes.
+
+    \item \textbf{Match the multiplier to the \gls{dsp} primitive.}
+          A 7-series \gls{dsp} block contains a $25\times18$ multiplier. A
+          $16\times16$ signed multiply therefore maps to one \gls{dsp} block,
+          while a $32\times32$ multiply would need several. Keep operands at
+          16 bits or below when possible.
+
+    \item \textbf{Give every neuron its own weight memory.}
+          A per-neuron \gls{rom} has a single read port and maps cleanly to
+          \gls{bram}. A shared multi-read-port memory forces replication or
+          banking and is usually more expensive than the simple solution. Layer
+          1 needs $16\times784\times16\approx200$\,kb of weights, which fits in
+          about 16 \gls{bram}18 blocks.
+
+    \item \textbf{Pipeline the multiply-accumulate path.}
+          Register the captured input, the product, and the accumulator. A
+          three-stage pipeline lets the design close timing at a comfortable
+          clock while still issuing one operation per cycle. Do not combine a
+          wide multiplier, a 48-bit adder, and the activation function into one
+          long combinational path.
+
+    \item \textbf{Make the layer latency explicit.}
+          With one operation per clock and $N$ inputs, a layer needs about $N$
+          clocks plus pipeline depth. For the example network the layer compute
+          time is about
+          \begin{equation}
+              784 + 16 + 16 + \text{overhead} \approx 820 \text{ clocks}.
+          \end{equation}
+          The serial input load adds another 784 clocks, so the end-to-end
+          latency of this implementation is about 1{,}600 clocks: roughly
+          $16.1\,\mu$s at $100$\,MHz and $8.0\,\mu$s at $200$\,MHz. If the input
+          is streamed into layer 1 while it arrives, the load can overlap the
+          first layer and the latency drops toward 820 clocks. With back-to-back
+          inferences this is about 62 thousand images/s at 100\,MHz and 124
+          thousand images/s at 200\,MHz. Latency scales with the largest layer,
+          not with the total number of weights.
+
+    \item \textbf{Spend parallelism where the latency is.}
+          If latency matters, parallelise the largest layer or split it into
+          several banks. If \glspl{dsp} are scarce, time-multiplex a smaller
+          number of multipliers across neurons. The product
+          \begin{equation}
+              \text{multipliers} \times \text{clock frequency}
+          \end{equation}
+          is the throughput budget; the number of neurons per layer is the
+          latency budget.
+
+    \item \textbf{Balance the layers.}
+          A layer with 784 inputs dominates the latency even if its weight
+          memory is small. Do not over-provision the small layers while
+          starving the large one. In this design the first layer is the
+          bottleneck; layers 2 and 3 are almost free.
+
+    \item \textbf{Keep the activation cheap.}
+          ReLU is a sign test. If a model insists on sigmoid or tanh, use a
+          small \gls{rom} or a piecewise-linear approximation and verify the
+          approximation error against the software model.
+
+    \item \textbf{Serialize the I/O, not the arithmetic.}
+          A single input stream (one pixel per clock) needs only 16 data wires
+          and keeps the pin count low. The internal arithmetic can still be
+          fully parallel. Avoid wide parallel I/O unless the board and the
+          data source really provide it.
+
+    \item \textbf{Verify bit-exactly.}
+          Write a software model of the fixed-point datapath and compare every
+          output word with the RTL. ``Looks approximately right'' is not enough
+          when a sign error or an off-by-one shift can flip a class. The
+          testbench in this chapter compares all ten logits bit-for-bit.
+
+    \item \textbf{Measure the final resource use.}
+          Estimates are useful for planning, but only synthesis and
+          implementation tell you the real \gls{lut}, \gls{ff}, \gls{bram},
+          and \gls{dsp} counts and whether timing closes. Run the provided
+          Vivado script on the exact device and clock constraint you intend to
+          use.
+\end{enumerate}
+
+\begin{table}[H]
+    \centering
+    \caption{Planning estimate and measured out-of-context synthesis result for
+    the 784--16--16--10 network on an Artix-7/Zynq-7010 device
+    (\texttt{xc7z010clg400-1}, Vivado 2025.2, 100\,MHz constraint).}
+    \label{tab:fcnn_budget}
+    \begin{tabular}{lrrl}
+        \toprule
+        Resource & Estimate & Measured & Dominant contributor \\
+        \midrule
+        Multipliers & 42 & 42 & $16+16+10$ neurons, one each \\
+        \gls{dsp} blocks & 42 of 80 & 42 of 80 & one $16\times16$ multiply per \gls{dsp} \\
+        Weight storage & $\approx200$\,kb & 16 RAMB18 & layer-1 weights \\
+        Input buffer & $\approx12.5$\,kb & 1 RAMB18 & $784\times16$ pixels \\
+        \gls{bram}18 blocks & $\approx16$ & 17 & weights plus input buffer \\
+        \gls{lut} & device dependent & 6{,}846 & multipliers, muxes, control \\
+        \gls{ff} & device dependent & 4{,}068 & accumulators, pipeline, control \\
+        Compute after load & $\approx820$ clocks & 823 clocks & three layers plus handshake \\
+        End-to-end latency & $\approx1{,}600$ clocks & 1{,}607 clocks & load plus compute \\
+        Timing at 100\,MHz & positive slack & $+0.275$\,ns & synthesis estimate \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{RTL Implementation}
+\label{sec:fcnn_rtl}
+
+The RTL lives in \texttt{sources/rtl/fcnn}. The hand-written modules are
+\texttt{fcnn\_neuron.v}, \texttt{fcnn\_sequencer.v}, and \texttt{fcnn\_top.v}.
+The sequencer holds the finite-state machine and the inter-layer buffers;
+\texttt{fcnn\_top.v} only instantiates the sequencer and the layers. The three
+layer wrappers and the parameter header are generated by the export script,
+because they contain the repetitive per-neuron memory file names.
+
+\subsection{The Neuron}
+\label{sec:fcnn_rtl_neuron}
+
+The neuron accepts one input value per clock while \texttt{in\_valid} is high.
+An internal counter walks through its weight \gls{rom}. Two pipeline stages are
+used: input capture and multiply-accumulate. When the last product has been
+accumulated, the bias is already in the accumulator, the result is shifted,
+saturated, optionally rectified, and announced with \texttt{out\_valid}. The
+product and the accumulator are written as a single expression so that Vivado
+can fold the operation into one \gls{dsp} per neuron.
+
+The core of the datapath is:
+\begin{lstlisting}[language=C, caption={Multiply-accumulate and output stage of \texttt{fcnn\_neuron.v}.}]
+if (accept) begin
+    x_d <= in_data;
+    w_q <= weight_mem[addr];
+    if (count == 0)
+        acc <= bias_shifted;
+    count <= count + 1'b1;
+    if (count < (NUM_INPUTS - 1))
+        addr <= addr + 1'b1;
+end
+
+if (v1) begin
+    if ((count == NUM_INPUTS) && !accept) begin
+        out_data  <= activate(last_sum);
+        out_valid <= 1'b1;
+    end else begin
+        acc <= last_sum;
+    end
+end
+\end{lstlisting}
+
+The activation function saturates before it rectifies:
+\begin{lstlisting}[language=C, caption={Saturation and ReLU.}]
+shifted = value >>> FRAC_BITS;
+if (shifted > MAX_OUT)
+    activate = MAX_OUT[OUT_WIDTH-1:0];
+else if (shifted < MIN_OUT)
+    activate = MIN_OUT[OUT_WIDTH-1:0];
+else
+    activate = shifted[OUT_WIDTH-1:0];
+
+if ((RELU != 0) && (activate < 0))
+    activate = 0;
+\end{lstlisting}
+
+\subsection{The Layer Wrappers}
+\label{sec:fcnn_rtl_layer}
+
+Each generated layer module instantiates one neuron per output and wires all of
+them to the same input stream. The output is a flat vector of
+\texttt{NUM\_OUTPUTS}$\times$\texttt{DATA\_WIDTH} bits, and \texttt{y\_valid}
+is the AND of all neuron valid signals:
+\begin{lstlisting}[language=C, caption={One neuron instance inside a generated layer wrapper.}]
+fcnn_neuron #(
+    .NUM_INPUTS(784),
+    .IN_WIDTH(16),
+    .W_WIDTH(16),
+    .ACC_WIDTH(48),
+    .OUT_WIDTH(16),
+    .FRAC_BITS(9),
+    .RELU(1),
+    .WEIGHT_FILE("mem/w1_0.mem"),
+    .BIAS_FILE("mem/b1_0.mem")
+) u_neuron_0 (
+    .clk(clk), .rst(rst), .clear(clear),
+    .in_data(x_in), .in_valid(x_valid),
+    .out_data(y_out[15:0]), .out_valid(valid_vec[0])
+);
+\end{lstlisting}
+
+\subsection{The Network Sequencer}
+\label{sec:fcnn_rtl_top}
+
+\texttt{fcnn\_sequencer.v} contains the finite-state machine and the buffers
+between layers; \texttt{fcnn\_top.v} is a small structural wrapper around the
+sequencer and the three generated layers. A new inference starts with a
+one-cycle \texttt{start} pulse. The host then presents the 784 input values
+with \texttt{x\_valid} high. The state machine streams the input buffer into
+layer 1, captures the 16 results, streams them into layer 2, and so on. When
+the last layer has produced its ten logits, \texttt{done} pulses for one clock
+and the logits remain stable until the next inference.
+
+The main states are:
+\begin{center}
+\begin{tabular}{ll}
+    \toprule
+    State & Action \\
+    \midrule
+    \texttt{S\_IDLE}   & wait for \texttt{start} \\
+    \texttt{S\_LOAD}   & store the incoming pixels in the input buffer \\
+    \texttt{S\_L1}     & stream 784 values into layer 1 \\
+    \texttt{S\_L1\_WAIT} & capture the 16 hidden activations \\
+    \texttt{S\_L2}     & stream 16 values into layer 2 \\
+    \texttt{S\_L2\_WAIT} & capture the 16 hidden activations \\
+    \texttt{S\_L3}     & stream 16 values into layer 3 \\
+    \texttt{S\_L3\_WAIT} & capture the ten logits and pulse \texttt{done} \\
+    \texttt{S\_DONE}   & keep the logits stable, wait for the next start \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Visualising the Hierarchy with Block Designs}
+\label{sec:fcnn_block_designs}
+
+The RTL hierarchy can also be inspected as IP Integrator block designs. Each
+project script creates one top-level diagram: \texttt{fcnn\_top\_bd} for MNIST
+and \texttt{jet\_top\_bd} for jet tagging. Each top contains the sequencer and
+expandable layer hierarchies; the MNIST layers contain neuron instances, and
+the Jet layers contain reusable neuron lanes. Open the generated \texttt{.xpr}
+file in the Vivado GUI and expand \textbf{IP Integrator} to browse the
+hierarchy.
+
+The block-design Tcl scripts are deliberately example-specific:
+\texttt{sources/bd/fcc\_block\_designs.tcl} is sourced only by the MNIST build
+script, and \texttt{sources/bd/jet\_block\_designs.tcl} only by the jet build
+script. Parameterized wrappers in \texttt{fcnn\_bd\_refs.v} and
+\texttt{jet\_bd\_refs.v} expose neuron and controller settings to IP
+Integrator, while each cell's weight/bias memory-file parameters identify its
+generated data.
+
+In \texttt{jet\_top\_bd}, each layer is a hierarchical block design rather
+than an opaque RTL module reference. Double-click \texttt{layer1\_0} through
+\texttt{layer4\_0} to inspect its controller and physical neuron lanes. The
+lane counts are 16, 16, 16, and 5 respectively; these are the reused hardware
+lanes, not the logical neuron counts.
+
+Each \texttt{neuron\_lane\_N} is expandable and contains its actual
+\texttt{neuron\_engine}, along with \texttt{neuron\_0}, \texttt{neuron\_1},
+and so on for the logical outputs assigned to that lane. These neuron cells
+are visualization-only markers, not additional datapaths: the engine reuses
+one MAC datapath to compute them over successive passes. Each marker displays
+its logical output index at the lane boundary; indices are not aggregated
+above the lane.
+
+The MNIST layer hierarchy contains one \texttt{neuron\_N} instance per logical
+neuron. Customize each cell to edit \texttt{NUM\_INPUTS},
+\texttt{IN\_WIDTH}, \texttt{W\_WIDTH}, \texttt{ACC\_WIDTH},
+\texttt{OUT\_WIDTH}, \texttt{FRAC\_BITS}, \texttt{RELU}, and its weight/bias
+memory-file parameters.
+
+The Jet controller and neuron-lane cells use parameterized module references.
+To tune a Jet layer, open its hierarchy, then double-click (or right-click and
+choose \textit{Customize Block}) \texttt{ctrl\_0} for
+\texttt{NUM\_INPUTS}, \texttt{NUM\_OUTPUTS}, \texttt{NUM\_LANES},
+\texttt{OUTPUTS\_PER\_LANE}, \texttt{SEL\_WIDTH}, and \texttt{DW}. Customize
+the \texttt{neuron\_engine} inside each lane for its datapath parameters, including
+\texttt{NUM\_INPUTS}, \texttt{OUTPUTS\_PER\_LANE}, \texttt{SEL\_WIDTH},
+\texttt{DW}, \texttt{ACC\_WIDTH}, \texttt{FRAC\_BITS}, and \texttt{RELU}; the
+weight and bias memory-file
+parameters are editable there as well. Keep the controller and lane values
+consistent. Changing the lane count or bus widths also requires updating the
+block-design structure (lane cells, concatenators, and connections).
+
+Block designs are created by default when the project script runs. To skip
+them for a faster synthesis-only build, or to synthesise the generated
+wrapper instead of the plain-RTL top, use:
+\begin{lstlisting}[language=bash, caption={Block-design options for both project scripts.}]
+vivado -mode batch -source vivado/build_ml_pitaya_fcc.tcl -tclargs --no-bd
+vivado -mode batch -source vivado/build_ml_pitaya_fcc.tcl -tclargs --bd-top
+vivado -mode batch -source vivado/build_ml_pitaya_jet_fcc.tcl -tclargs --no-bd
+vivado -mode batch -source vivado/build_ml_pitaya_jet_fcc.tcl -tclargs --bd-top
+\end{lstlisting}
+Both build scripts accept \texttt{--no-synth} to create and validate the
+project and block design without launching synthesis.
+The default synthesis top remains the plain-RTL \texttt{fcnn\_top} or
+\texttt{jet\_top}, so the reference resource numbers are unchanged.
+Use \texttt{--no-synth} with either build script to create and validate its
+project hierarchy without launching synthesis.
+
+\section{From Keras to Weight Memories}
+\label{sec:fcnn_export}
+
+The flow is deliberately split into small scripts:
+\begin{enumerate}
+    \item \texttt{scripts/6\_fetch\_mnist.py} downloads MNIST and stores it as
+          \texttt{dataset/mnist/mnist.npz};
+    \item \texttt{scripts/7\_train\_mnist\_fcnn.py} trains the
+          784--16--16--10 model and saves
+          \texttt{models/fcnn\_mnist.keras};
+    \item \texttt{scripts/8\_export\_fcnn\_rtl.py} quantises the weights,
+          writes one \texttt{.mem} file per neuron, generates the layer
+          wrappers, and produces the simulation vectors; and
+    \item \texttt{scripts/9\_run\_fcnn\_sim.sh} compiles and runs the
+          self-checking testbench with Icarus Verilog.
+\end{enumerate}
+
+\subsection{Weight and Bias Files}
+\label{sec:fcnn_mem_files}
+
+Each neuron has a weight file and a bias file. The file format is plain
+hexadecimal, one word per line, most significant nibble first:
+\begin{lstlisting}[language=bash, caption={First lines of a Q7.9 weight file.}]
+fd50
+0213
+ff9c
+...
+\end{lstlisting}
+The neuron loads its files with \texttt{\$readmemh}. In simulation the
+\texttt{mem} directory is reachable from \texttt{sources/sim/fcnn}. In Vivado,
+the project script \texttt{vivado/build\_ml\_pitaya\_fcc.tcl} copies the
+memory files into the synthesis run directory, so the same relative paths
+resolve without changing the RTL.
+
+\subsection{Quantisation}
+\label{sec:fcnn_quantisation}
+
+The export script rounds each floating-point constant to the nearest Q7.9
+integer and clips it to the representable range. It then re-evaluates the
+network with integer arithmetic that mirrors the RTL:
+\begin{lstlisting}[language=python, caption={Bit-accurate fixed-point evaluation used for the golden model.}]
+acc = x_q @ w_q + (b_q << FRAC_BITS)
+out = acc >> FRAC_BITS
+out = clip(out, -2**(W-1), 2**(W-1)-1)
+if relu:
+    out = maximum(out, 0)
+\end{lstlisting}
+This is the same operation the hardware performs, so the testbench can demand
+an exact match instead of a loose tolerance.
+
+The default run gives:
+\begin{center}
+\begin{tabular}{ll}
+    \toprule
+    Model & Test accuracy \\
+    \midrule
+    Floating-point Keras model & $95.39\,\%$ \\
+    Q7.9 fixed-point model     & $95.41\,\%$ \\
+    \bottomrule
+\end{tabular}
+\end{center}
+The two numbers are almost identical. The small difference is expected: the
+quantised model is a different (slightly perturbed) classifier, and on MNIST it
+can occasionally classify one more test image correctly. Accuracy is not
+monotonic in precision; what matters is that the loss is small.
+
+\section{Verification}
+\label{sec:fcnn_verification}
+
+The testbench reads \texttt{test\_inputs.mem}, \texttt{test\_expected.mem}, and
+\texttt{test\_labels.mem}, runs each selected MNIST sample through the RTL, and
+compares all ten logits with the golden model. A mismatch prints the sample,
+the logit index, and both values, and stops the simulation.
+
+Run the complete flow from the repository root:
+\begin{lstlisting}[language=bash, caption={Training, export, and RTL verification.}]
+python scripts/6_fetch_mnist.py
+python scripts/7_train_mnist_fcnn.py --epochs 20
+python scripts/8_export_fcnn_rtl.py
+bash scripts/9_run_fcnn_sim.sh
+\end{lstlisting}
+
+The last command should end with:
+\begin{lstlisting}[language=bash]
+All 20 samples passed.
+\end{lstlisting}
+Each sample also reports its start-to-done latency (1{,}607 clocks in the
+reference run, i.e.\ 16.1\,$\mu$s at 100\,MHz) and its true label and hardware
+prediction, so the log is a useful sanity check even when the bit-exact
+comparison passes.
+
+\section{Synthesis and Resource Measurement}
+\label{sec:fcnn_synthesis}
+
+A generic synthesis estimate is useful, but the real numbers come from Vivado.
+The project script \texttt{vivado/build\_ml\_pitaya\_fcc.tcl} creates a
+persistent project for the Red Pitaya part \texttt{xc7z010clg400-1} in
+\texttt{vivado/ml\_pitaya\_fcc}, adds the RTL and all 84 memory files, and runs
+synthesis. Run it from the repository root:
+\begin{lstlisting}[language=bash, caption={Create the project, synthesize, and write resource reports.}]
+vivado -mode batch -source vivado/build_ml_pitaya_fcc.tcl
+\end{lstlisting}
+Add \texttt{-tclargs --impl} to also run implementation and bitstream
+generation, but only after adding board-specific pin constraints or wrapping
+\texttt{fcnn\_top} in an AXI peripheral.
+
+The reports are written to \texttt{sources/rtl/fcnn/fcnn\_utilization.rpt} and
+\texttt{sources/rtl/fcnn/fcnn\_timing.rpt}. The reference run with Vivado 2025.2
+gives 42
+\glspl{dsp}, 17 RAMB18 tiles, 6{,}846 \glspl{lut}, 4{,}068 \glspl{ff}, and
+positive slack at the 100\,MHz constraint ($+0.275$\,ns in the synthesis
+estimate). These are the numbers in Table~\ref{tab:fcnn_budget}; implementation
+after place-and-route will differ slightly. Check at least:
+\begin{itemize}
+    \item the number of \glspl{dsp} used by the multipliers;
+    \item the number of \gls{bram} tiles used by the weight and input
+          memories;
+    \item the \gls{lut} and \gls{ff} counts of the accumulators and control;
+    \item the worst negative slack (WNS) at the target clock period; and
+    \item any inferred-latch or multi-driven-net warnings.
+\end{itemize}
+If the design does not fit or does not close timing, the thumb rules in
+Section~\ref{sec:fcnn_thumb_rules} tell you where to look first: reduce the
+bit width, reduce the number of parallel neurons, or add pipeline registers.
+
+One synthesis detail is worth remembering. In an early version of the neuron,
+the product and the accumulator were written as two separate statements
+(\texttt{prod <= x * w} followed by \texttt{acc <= acc + prod}). Vivado then
+mapped the multiplier and the independent adder to two \glspl{dsp} per neuron,
+for a total of 84 \glspl{dsp}---more than the 80 available on the
+\texttt{xc7z010}. Writing the operation as one expression and using the same
+sum for both the accumulator and the output
+(\texttt{acc <= last\_sum}) let the tool fold the addition into the
+\gls{dsp}'s accumulator and halved the count to 42. Always check the
+post-synthesis cell report: ``the RTL looks like one MAC'' does not
+automatically mean ``one \gls{dsp}''.
+
+\section{Case Study: Jet Tagging with Lane Reuse}
+\label{sec:jet_fcnn}
+
+The first part of the course classified particle jets with an HGQ2/hls4ml
+model. This section implements a plain-Keras version of the same topology with
+the RTL flow. The network has 16 input features, hidden layers of 64, 32, and
+32 ReLU neurons, and five output logits for the classes $g$, $q$, $t$, $w$,
+and $z$. The dataset contains 830{,}000 jets, split deterministically into
+80\,\% training and 20\,\% test data. After 20 epochs of Adam at $10^{-3}$,
+the float model reaches $75.03\,\%$ test accuracy; the Q7.9 implementation
+reaches $75.06\,\%$.
+
+\subsection{Input Scaling and Quantisation}
+\label{sec:jet_scaling}
+
+The jet features have very different ranges. In particular, features 14 and 15
+reach values of several hundred, while most of the other features are much
+smaller. Applying one global scale would either saturate the large features or
+throw away resolution on the small ones. The export flow therefore uses a
+per-feature power-of-two right shift, computed from the training-set maximum
+with a target of about 56:
+\begin{equation}
+    x_i^{\text{scaled}} = \left\lfloor x_i / 2^{s_i} \right\rfloor .
+\end{equation}
+The resulting shifts are
+\begin{equation}
+    s = [0,0,\ldots,0,4,2],
+\end{equation}
+i.e.\ feature 14 is divided by 16 and feature 15 by 4, while the other
+features are unchanged. The shifts are part of the hardware interface: the
+training script, exporter, and testbench apply exactly the same operation.
+They are not learned parameters.
+
+The quantisation itself is the same Q7.9 format used for MNIST. The largest
+observed hidden activation is about 32, so Q7.9 has ample headroom.
+
+\subsection{Why Lane Reuse?}
+\label{sec:jet_lane_reuse}
+
+A fully parallel jet implementation would instantiate
+\begin{equation}
+    64 + 32 + 32 + 5 = 133
+\end{equation}
+multipliers. The Zynq-7010 has only 80 \glspl{dsp}, so this does not fit. The
+design instead instantiates
+\begin{equation}
+    16,\;16,\;16,\;5
+\end{equation}
+physical neuron lanes per layer. Each lane holds several output neurons:
+\begin{equation}
+    4,\;2,\;2,\;1
+\end{equation}
+respectively. A layer is evaluated in that many sequential passes, so the
+number of physical multipliers is
+\begin{equation}
+    16 + 16 + 16 + 5 = 53 .
+\end{equation}
+The arithmetic work is unchanged; only the throughput is reduced.
+
+Each lane stores a weight \gls{rom} of depth
+\texttt{NUM\_INPUTS}$\times$\texttt{NUM\_NEURONS} and a matching bias array.
+The \texttt{neuron\_sel} input selects which output neuron of the lane is
+active. The layer controller walks through the passes, broadcasts the input
+vector, collects one 16-bit result per lane, and writes it into the correct
+slice of the layer output. The first layer takes four passes, each over the
+16 input features. Layers 2 and 3 take two passes, each over their 64- and
+32-element input vectors. The last layer takes one pass over its 32 inputs.
+
+\subsection{Logical Neurons and Physical Lanes in Verilog}
+\label{sec:jet_neuron_lane_rtl}
+
+In the network equation, a \emph{neuron} means one logical output $y_j$: it
+has its own weight vector $w_{ij}$ and bias $b_j$, and computes one
+dot-product result followed by the activation function. This is a mathematical
+role; it does not require a separate multiplier circuit for every output.
+
+The MNIST RTL uses one \texttt{fcnn\_neuron} module instance per logical
+output. The Jet RTL makes a different hardware trade-off. Its
+\texttt{jet\_neuron\_lane} module is one physical, reusable MAC datapath. The
+\texttt{NUM\_NEURONS} parameter says how many logical outputs' weights and
+biases are stored by that lane; it does not create that many MAC units. The
+lane implementation makes this distinction visible in the memory dimensions:
+\begin{lstlisting}[language=C, caption={One MAC datapath with storage for several logical outputs in \texttt{jet\_neuron\_lane.v}.}]
+localparam integer MEM_DEPTH = NUM_INPUTS * NUM_NEURONS;
+reg signed [W_WIDTH-1:0] weight_mem [0:MEM_DEPTH-1];
+reg signed [OUT_WIDTH-1:0] bias_mem [0:NUM_NEURONS-1];
+
+wire [AW-1:0] w_addr =
+    (neuron_sel * NUM_INPUTS) + count[AW-1:0];
+wire signed [IN_WIDTH+W_WIDTH-1:0] mult = x_d * w_q;
+\end{lstlisting}
+For a selected output, \texttt{neuron\_sel} chooses its weight-vector slice
+and bias. The input counter walks that vector, and the same multiplier and
+accumulator process its products. Once the output is complete, the lane is
+cleared and reused for the next selected output.
+
+The layer controller schedules which logical output each physical lane
+computes. In \texttt{jet\_layer\_ctrl.v}, \texttt{pass} selects the output
+within a lane, while \texttt{lane} selects the physical lane. The result is
+written at logical output index
+\texttt{pass*NUM\_LANES + lane}. For example, layer 1 has 16 lanes and four
+outputs per lane: lane 0 computes logical outputs 0, 16, 32, and 48 over four
+passes; lane 1 computes 1, 17, 33, and 49. The input features are streamed
+again on each pass. Thus, 64 logical neurons are implemented with 16
+concurrent MAC datapaths, trading throughput for fewer multipliers.
+
+The generated \texttt{jet\_layer1} RTL instantiates one
+\texttt{jet\_neuron\_lane} per physical lane and gives each lane its own
+weight and bias files. The block-design-only \texttt{neuron\_0},
+\texttt{neuron\_1}, etc.\ cells inside a lane are index markers for those
+logical outputs, not RTL inference neurons and not extra hardware. The
+\texttt{neuron\_engine} inside the lane is the actual shared datapath. This is
+why expanding a Jet lane in Vivado shows several logical neuron markers but
+only one engine.
+
+The hand-written RTL is in \texttt{sources/rtl/jet\_fcnn}:
+\texttt{jet\_neuron\_lane.v} contains the lane datapath,
+\texttt{jet\_layer\_ctrl.v} contains the per-layer pass sequencer,
+\texttt{jet\_sequencer.v} sequences the four layers and their buffers, and
+\texttt{jet\_top.v} is a structural wrapper around the sequencer and layers.
+The layer wrappers are generated by the export script because they contain the
+repetitive per-lane memory file names.
+
+\subsection{Pipelining the Final Accumulator}
+\label{sec:jet_pipeline}
+
+The first synthesis run at 100\,MHz failed by $0.149$\,ns. The critical path
+started at the \gls{dsp} output, passed through the 48-bit final adder and the
+shift/saturate/ReLU stage, and ended at the output register. That is exactly
+the long path warned about in the thumb rules.
+
+The fix is one additional pipeline register. The lane now captures the final
+sum into \texttt{final\_sum} and applies the activation in the following
+cycle:
+\begin{lstlisting}[language=C, caption={Extra pipeline stage before the jet lane activation.}]
+if (v1) begin
+    if ((count == NUM_INPUTS) && !accept) begin
+        final_sum   <= last_sum;
+        final_valid <= 1'b1;
+    end else begin
+        acc <= last_sum;
+    end
+end
+
+if (final_valid) begin
+    out_data    <= activate(final_sum);
+    out_valid   <= 1'b1;
+    final_valid <= 1'b0;
+end
+\end{lstlisting}
+This adds one clock per pass, or nine clocks for the four layers, and moves
+the activation into its own short path. The measured latency went from 352 to
+361 clocks, and the worst slack improved from $-0.149$\,ns to $+1.946$\,ns.
+
+\subsection{Results and Reproduction}
+\label{sec:jet_results}
+
+The complete flow is:
+\begin{lstlisting}[language=bash, caption={Train, export, verify, and synthesize the jet example.}]
+python scripts/10_train_jet_fcnn.py
+python scripts/11_export_jet_fcnn_rtl.py --frac-bits 9
+bash scripts/12_run_jet_fcnn_sim.sh
+vivado -mode batch -source vivado/build_ml_pitaya_jet_fcc.tcl
+\end{lstlisting}
+The exporter writes 106 memory files (one weight and one bias file for each of
+the 53 lanes), the generated layer wrappers, the parameter header, and the
+simulation vectors. The testbench compares all five logits of 20 selected jets
+bit-for-bit against the Python golden model and reports the end-to-end
+latency.
+
+\begin{table}[H]
+    \centering
+    \caption{Reference results for the jet-tagging example on an
+    Artix-7/Zynq-7010 device (\texttt{xc7z010clg400-1}, Vivado 2025.2,
+    100\,MHz constraint).}
+    \label{tab:jet_budget}
+    \begin{tabular}{lr}
+        \toprule
+        Metric & Result \\
+        \midrule
+        Float test accuracy & $75.03\,\%$ \\
+        Q7.9 test accuracy & $75.06\,\%$ \\
+        Bit-exact RTL simulation & 20/20 samples \\
+        Physical neuron lanes & $16+16+16+5=53$ \\
+        \gls{dsp} blocks & 53 of 80 \\
+        \gls{bram}18 blocks & 0 \\
+        \gls{lut} & 8{,}945 \\
+        \gls{ff} & 13{,}047 \\
+        End-to-end latency & 361 clocks (3.61\,$\mu$s at 100\,MHz) \\
+        Timing at 100\,MHz & $+1.946$\,ns WNS \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Vivado mapped the lane weight \glspl{rom} to \gls{lut} logic rather than
+\gls{bram}, so the design reports zero \gls{bram}18 blocks. The total weight
+storage is only $4{,}256$ 16-bit words, because each lane stores weights only
+for its assigned output neurons rather than a full copy of every neuron. This
+is the resource advantage of reuse: the multiplier count drops from 133 to 53,
+and the weight memories shrink with it. The cost is the extra passes, which
+dominate the latency.
+
+\section{Hands-On Exercises}
+\label{sec:fcnn_exercises}
+
+%--------------------------------------------------
+\subsection{Exercise \thechapter.1: Train, Export, and Quantise}
+Run the four commands in Section~\ref{sec:fcnn_verification}. Record the
+floating-point and fixed-point test accuracy. Then rerun the export with a
+different number of fractional bits, for example:
+\begin{lstlisting}[language=bash]
+python scripts/8_export_fcnn_rtl.py --frac-bits 8
+python scripts/8_export_fcnn_rtl.py --frac-bits 10
+\end{lstlisting}
+\textbf{Questions:}
+\begin{enumerate}
+    \item At which format does accuracy start to drop sharply, and why?
+    \item What is the representable range of Q6.10 and Q8.8? Which one would
+          saturate the hidden activations of Table~\ref{tab:fcnn_ranges}?
+    \item Why is it important to use the same quantisation in the golden model
+          and in the RTL?
+\end{enumerate}
+
+%--------------------------------------------------
+\subsection{Exercise \thechapter.2: Read the Neuron and the Sequencer}
+Read \texttt{fcnn\_neuron.v} and \texttt{fcnn\_sequencer.v}. Draw the pipeline
+for one neuron and label the cycle in which each input is captured,
+multiplied, and accumulated. Then confirm that \texttt{fcnn\_top.v} only wires
+the sequencer and the generated layers together.
+\textbf{Questions:}
+\begin{enumerate}
+    \item How many clocks pass between the last input value and
+          \texttt{out\_valid}? Confirm your answer with a waveform.
+    \item Why is the bias pre-loaded into the accumulator instead of being
+          added at the end?
+    \item What happens if \texttt{clear} is asserted in the middle of a
+          vector? Why does the sequencer only assert it before a layer starts?
+\end{enumerate}
+
+%--------------------------------------------------
+\subsection{Exercise \thechapter.3: Measure Resources and Latency}
+Run the Vivado synthesis script. Record the \gls{dsp}, \gls{bram}, \gls{lut},
+and \gls{ff} counts and the timing slack.
+\textbf{Questions:}
+\begin{enumerate}
+    \item How close is the \gls{dsp} count to the 42 predicted in
+          Table~\ref{tab:fcnn_budget}?
+    \item How many \gls{bram} tiles are used by the layer-1 weight memories and
+          by the input buffer?
+    \item Measure the number of clocks per inference in simulation. Compare it
+          with the estimate of about 820 clocks.
+    \item Estimate the throughput at $100$\,MHz and at $200$\,MHz.
+\end{enumerate}
+
+%--------------------------------------------------
+\subsection{Exercise \thechapter.4: Change the Parallelism}
+Modify the generated layer wrapper (or the export script) so that only eight
+neurons of layer 1 are instantiated in parallel; the remaining eight are
+evaluated in a second pass. This halves the number of layer-1 multipliers but
+roughly doubles the layer-1 latency.
+\textbf{Questions:}
+\begin{enumerate}
+    \item How do the \gls{dsp} count and the latency change?
+    \item What additional control logic is needed to select the second group of
+          neurons and to merge their outputs?
+    \item When is this trade-off worthwhile?
+\end{enumerate}
+
+%--------------------------------------------------
+\subsection{Exercise \thechapter.5: Optional Board Integration}
+The design exposes a simple \texttt{start}/\texttt{x\_valid}/\texttt{done}
+interface. Integrate it with the AXI infrastructure used in the first part of
+the course (or an AXI-Stream wrapper) and run one MNIST image from the Red
+Pitaya processing system.
+\textbf{Questions:}
+\begin{enumerate}
+    \item How do you map the 784 input words and the ten output words onto the
+          register map?
+    \item Where should the argmax be computed: in hardware or in software?
+    \item Compare the measured inference time with the estimate from
+          Exercise~\thechapter.3.
+\end{enumerate}
+
+%--------------------------------------------------
+\subsection{Exercise \thechapter.6: Vary the Jet Lane Count}
+Modify \texttt{scripts/11\_export\_jet\_fcnn\_rtl.py} so that layer 1 uses 8
+lanes instead of 16. This doubles the number of passes for that layer and
+roughly halves its multipliers.
+\textbf{Questions:}
+\begin{enumerate}
+    \item How do the \gls{dsp} count and the end-to-end latency change?
+    \item Which layer becomes the bottleneck after the change?
+    \item What happens to the total weight storage?
+    \item Why is it important that the controller and the generated layer
+          wrappers agree on the pass count?
+\end{enumerate}
+
+%------------------------------------------------------------
+\begin{customblock}{Outcome}
+At the end of this exercise you should be able to explain how a dense layer
+becomes a bank of neurons, how fixed-point formats are chosen from measured
+activation ranges, and how resource use and latency trade against each other.
+You should also have a bit-exact verification flow and a synthesis report that
+you can compare with the planning estimates in
+Table~\ref{tab:fcnn_budget}, and you should be able to explain when lane reuse
+is preferable to one multiplier per neuron.
+\end{customblock}

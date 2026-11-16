@@ -1,0 +1,52 @@
+{
+  "topology": [
+    784,
+    16,
+    16,
+    10
+  ],
+  "data_width": 16,
+  "acc_width": 48,
+  "frac_bits": 9,
+  "float_test_accuracy": 0.9539,
+  "fixed_test_accuracy": 0.9541,
+  "sim_samples": 20,
+  "sim_indices": [
+    165,
+    409,
+    751,
+    1750,
+    2693,
+    3073,
+    5032,
+    5102,
+    5435,
+    5598,
+    6062,
+    6320,
+    6358,
+    6488,
+    7292,
+    8124,
+    8490,
+    9120,
+    9350,
+    9702
+  ],
+  "num_weight_words": 12960,
+  "quantized_weight_range": [
+    [
+      -688,
+      506
+    ],
+    [
+      -472,
+      667
+    ],
+    [
+      -609,
+      543
+    ]
+  ],
+  "float_metrics_file_exists": true
+}

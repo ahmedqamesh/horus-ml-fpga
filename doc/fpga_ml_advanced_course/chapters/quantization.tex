@@ -2,12 +2,19 @@
 \label{ch:qat_fpga}
 %===========================================================
 
-This chapter introduces quantization-aware training (\gls{qat}) with the \gls{hgq} framework\cite{hgq}. You will follow a small jet-classification model from data preparation through training and hardware-oriented evaluation. The aim is to understand how numerical precision affects both predictive performance and the resources required by an \gls{fpga}, then see how \texttt{hls4ml} translates a trained model into an HLS project.
+This chapter introduces quantization-aware training (\gls{qat}) with the \gls{hgq} framework\cite{hgq}. You will follow a small jet-classification model from data preparation through training and hardware-oriented evaluation. The aim is to understand how numerical precision affects both predictive performance and the resources required by an \gls{fpga}, then see how \texttt{hls4ml} translates a trained model into an \gls{hls} project.
 
 \section{Introduction and Objectives}
 \label{sec:introduction}
 
 At CERN's \gls{lhc}, fast jet classification is one example of a task that can benefit from inference on \glspl{fpga}\cite{Duarte_2018}. A model trained with ordinary floating-point arithmetic does not automatically make an efficient hardware design: the chosen numeric precision, network structure, and input/output interface all affect the implementation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures/quatization/jet-tagging.png}
+    \caption{Illustration of jet tagging at the CERN \gls{lhc}. High-energy proton-proton collisions at the LHC can produce new unstable particles that decay and yield a collimated spray of outgoing particles~\cite{Qu:2802264}.}
+    \label{fig:cern_jet}
+\end{figure}
 
 \subsection{Dataset and Classification Task}
 \label{sec:jet_dataset_task}
@@ -16,7 +23,14 @@ This exercise uses the \texttt{hls4ml\_lhc\_jets\_hlf} dataset, downloaded by \t
 
 The goal is to train a supervised classifier that takes one 16-feature jet as input and produces five class scores (logits). The largest score gives the model's predicted class. During training, the labels are encoded for the loss function, and the data are divided into training, validation, and held-out test sets. The held-out test set is used to evaluate the trained model on examples it did not use for learning.
 
-The hardware part of the exercise asks a second question: can this classification model be represented and run efficiently with limited numerical precision on an FPGA? You will train with quantization-aware layers, inspect how the resulting model is converted to HLS C++, and relate its fixed-point inputs and outputs to the Red Pitaya interface. The aim is to understand and measure the trade-offs among classification performance, numerical precision, and hardware cost—not merely to produce a bitstream.
+The hardware part of the exercise asks a second question: can this classification model be represented and run efficiently with limited numerical precision on an FPGA? You will train with quantization-aware layers, inspect how the resulting model is converted to \gls{hls} C++, and relate its fixed-point inputs and outputs to the Red Pitaya interface. The aim is to understand and measure the trade-offs among classification performance, numerical precision, and hardware cost—not merely to produce a bitstream.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/quatization/project_workflow_steps.png}
+    \caption{Step-by-step learning progression: from dataset ingestion and \gls{qat} training to hls4ml C++ translation.}
+    \label{fig:workflow_steps}
+\end{figure}
 
 By completing this exercise, you will be able to:
 \begin{itemize}
@@ -28,6 +42,7 @@ By completing this exercise, you will be able to:
 \end{itemize}
 
 The work is organized as a sequence: prepare and train the model, convert it to an \gls{hls} project, inspect and synthesize the generated design, and—when a configured board is available—test one inference on hardware. The software and \gls{hls} stages can be completed without a board.
+
 
 \section{Theoretical Background}
 \label{sec:theory}
@@ -148,12 +163,12 @@ The example classifier has the layer-width sequence $16 \rightarrow 64 \rightarr
 \section{hls4ml Generated Project Directory}
 \label{sec:directory_structure}
 
-The conversion script, \texttt{scripts/3\_convert\_model.py}, writes an \texttt{hls4ml} project under \texttt{scripts/models/hgq\_jet\_model\_hls\_pitaya}. The project contains generated C++ code, model parameters, testbench files, and scripts/configuration for the HLS flow. The precise contents can vary with the \texttt{hls4ml} version.
+The conversion script, \texttt{scripts/3\_convert\_model.py}, writes an \texttt{hls4ml} project under \texttt{scripts/models/hgq\_jet\_model\_hls\_pitaya}. The project contains generated C++ code, model parameters, testbench files, and scripts/configuration for the \gls{hls} flow. The precise contents can vary with the \texttt{hls4ml} version.
 
 \begin{lstlisting}[language=bash, caption={Overview of the generated hls4ml output directory structure.}]
 .
 |-- build_lib.sh            # Builds shared library (.so) for software simulation
-|-- build_prj.tcl           # HLS project creation/build script
+|-- build_prj.tcl           # \gls{hls} project creation/build script
 |-- firmware
 |   |-- ap_types            # FPGA fixed-point/arbitrary precision types (ap_fixed)
 |   |-- defines.h           # Global definitions and data types
@@ -167,83 +182,15 @@ The conversion script, \texttt{scripts/3\_convert\_model.py}, writes an \texttt{
 |-- keras_model.keras       # Original Keras trained model
 |-- myproject_bridge.cpp    # Python/C++ interface bridge for C-simulation
 |-- myproject_test.cpp      # C++ testbench
-|-- project.tcl             # HLS project configuration
+|-- project.tcl             # \gls{hls} project configuration
 |-- tb_data                 # Testbench input/output data, when generated
 `-- vivado_synth.tcl        # FPGA synthesis script for Vivado
 \end{lstlisting}
 
-In the conversion script, \texttt{hls\_model.compile()} builds the C++ interface used for software-side evaluation. It does not by itself run HLS C synthesis or generate a bitstream. Use the generated project and the installed, compatible HLS tool to run C simulation and C synthesis; examine the reports for latency, initiation interval, timing, and estimated resource use.
+In the conversion script, \texttt{hls\_model.compile()} builds the C++ interface used for software-side evaluation. It does not by itself run \gls{hls} C synthesis or generate a bitstream. Use the generated project and the installed, compatible \gls{hls} tool to run C simulation and C synthesis; examine the reports for latency, initiation interval, timing, and estimated resource use.
 
 
-%==============================================================0
-\section{Hardware description}
-\Gls{sram}-based \glspl{fpga} are increasingly being recognized as potent alternatives to \glsname{asic} technologies in various high-stakes environments, including particle physics experiments and space applications~\cite{sram_Wirthlin,sram_Quinn_2017}. These devices offer high densities and the ability for in-system re-programmability that offer significant advantages over traditional \glsname{asic} technologies. 
-
-Throughout this course, we will be using two evaluation \gls{sram}-based \gls{fpga}s board  ( \textbf{\href{https://redpitaya.readthedocs.io/en/latest/}{Red Pitaya Development Board}} and KRIA) as the primary hardware for experiments and practical implementations.
-
-\subsection{Red Pitaya Development Board}
-\label{sec:redpitya_1}
-Red Pitaya is an \gls{sram}-based \gls{fpga} board  that combines high-speed analog-to-digital and digital-to-analog converters with a powerful programmable logic fabric.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.75\linewidth]{figures//hw/Red_Pitaya_-_Skica_vectors_-za-letak_transparent-1024x644.jpg}
-    \caption{Red Pitaya Development Board}
-    \label{fig:Red_Pitaya}
-\end{figure}
-The Red Pitaya’s programmable logic fabric is implemented using an Artix-7 FPGA (\href{https://www.mouser.de/ProductDetail/AMD-Xilinx/XC7A35T-1CPG236C?qs=rrS6PyfT74dN8MpbG%2FkjTw%3D%3D}{XC7A35T-CPG236-1}) at the core of the Zynq 7010 \gls{soc}, providing sufficient logic cells, block \gls{ram}, and \gls{dsp} resources for custom hardware designs (Mre details are available in the Appendix~\ref{ch:appendix_hw}.
-
-
-\subsubsection{System Preparation}
-Before starting, ensure you have:
-\begin{itemize}
-    \item Xilinx Vivado (2025.2 or newer) installed
-    \item USB port available on your computer
-    \item Administrator/sudo privileges for driver installation
-\end{itemize}
-We will need to program the \gls{fpga} via \gls{jtag}, so please follow the instructions on \href{https://redpitaya.readthedocs.io/en/latest/developerGuide/fpga/advanced/jtag_programming.html#jtag-pinout}{Software 
-Installation for Red Pitaya}. \\ 
-
-Install the following packages from \href{https://digilent.com/reference/software/adept/start}{digilent} (Adept 2 Runtime and Adept 2 Utilities).  \\ After Installation, run 
-    \begin{lstlisting}[language=bash,
-                    label=lst:djtgcfg]
-      djtgcfg enum
-    \end{lstlisting}
-Expected output: 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.5\linewidth]{figures//hw/jtag_djtgcfg.png}
-\end{figure}
-
-\subsection{Red Pitaya Bitstream Loading}
-\label{sec:bitstream_laoding}
-On \textbf{Red Pitaya (STEMlab 125-14)}, which utilizes a Zynq-7000 \gls{soc}, the \gls{fpga} bitstream can be loaded using two distinct mechanisms. Unlike traditional FPGA boards that rely on flash-only configuration (e.g., MCS files stored in QSPI), the Red Pitaya primarily uses an SD-card–based boot architecture and also supports runtime reconfiguration under Linux.
-
-
-\subsection*{Method 1: SD Card Boot (Power-On Configuration)}
-
-The default configuration method uses a \textbf{multi-stage SD card boot flow}. In this approach, the FPGA bitstream is bundled together with the \gls{fsbl} and optional software components into a single \texttt{BOOT.BIN} file. This file resides on the \texttt{FAT32} partition of the microSD card and is loaded automatically at power-up.
-
-\subsection*{Method 2: Runtime FPGA Reconfiguration (Linux-Based)}
-
-In addition to boot-time configuration, the Red Pitaya supports \textbf{runtime FPGA reconfiguration} without rebooting the board. This method leverages the Linux operating system running on the Zynq Processing System and provides a flexible alternative to flash-based update mechanisms.
-
-\begin{enumerate}
-\item \textbf{Transfer the Bitstream:} Copy the \texttt{.bit} file to the Red Pitaya using SSH or SCP\footnote{XXXXXX: corresponds to the number indicated on the Ethernet socket (e.g. f064d7)}:
-\begin{lstlisting}[language=bash]
-scp top_led_reconfig.bit root@rp-xxxxxx.local:/tmp/
-\end{lstlisting}
-
-\item \textbf{Program the FPGA:} Load the new bitstream through the Linux device configuration interface:
-\begin{lstlisting}[language=bash]
-# Sign in to the board terminal
-ssh -o PubkeyAuthentication=no root@rp-f064d7.local ## Password: root 
-## Load the Firmware
-cat /tmp/top_led_reconfig.bit > /dev/xdevcfg
-\end{lstlisting}
-\end{enumerate}
-
-
-\section{Hands-On Exercises}
+\section{Hands-On Quantization-Aware Training on FPGA}
 \label{sec:exercises}
 
 %--------------------------------------------------
@@ -253,7 +200,7 @@ The objective is to train the quantized classifier and investigate how the \gls{
 \textbf{Task:} From the repository root, enter the \texttt{scripts} directory. If the dataset is not already present, download it; then run the training script:
 \begin{lstlisting}[language=bash, label=lst:qat_train]
 cd scripts
-python 1_fetch_data.py       # Skip if dataset/X_jets.npy and y_jets.npy exist
+python 1_fetch_data.py
 python 2_train_model.py
 \end{lstlisting}
 
@@ -265,6 +212,7 @@ The script uses $\beta=5\times10^{-6}$ by default, trains for 10 epochs, prints 
     \item Did the result support the expected trade-off? Give at least one reason your result might differ from another group's.
     \item Why should the test set be used for final evaluation rather than for choosing $\beta$?
 \end{enumerate}
+
 
 %--------------------------------------------------
 \subsection{Exercise \the\numexpr\value{chapter}-2\relax.2: HLS C-Simulation and Synthesis}

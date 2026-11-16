@@ -1,0 +1,11 @@
+`ifndef JET_FCNN_TEST_CONFIG_VH
+`define JET_FCNN_TEST_CONFIG_VH
+
+`define JET_SIM_SAMPLES 20
+`define JET_SIM_INPUT_WORDS 320
+`define JET_SIM_OUTPUT_WORDS 100
+`define JET_L1_IN 16
+`define JET_L4_OUT 5
+`define JET_DW 16
+
+`endif

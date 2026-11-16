@@ -1,0 +1,150 @@
+`timescale 1ns / 1ps
+// -----------------------------------------------------------------------------
+// Self-checking testbench for the jet-tagging FCNN.
+//
+// It reads the vectors produced by scripts/11_export_jet_fcnn_rtl.py, runs
+// every sample through jet_top, and compares the five hardware logits with
+// the exact fixed-point golden model (bit-for-bit).
+// -----------------------------------------------------------------------------
+`include "test_config.vh"
+
+module jet_fcnn_tb;
+
+    localparam integer DW = `JET_DW;
+    localparam integer L1_IN = `JET_L1_IN;
+    localparam integer L4_OUT = `JET_L4_OUT;
+    localparam integer NUM_SAMPLES = `JET_SIM_SAMPLES;
+
+    reg clk = 1'b0;
+    reg rst = 1'b1;
+    reg start = 1'b0;
+    reg x_valid = 1'b0;
+    reg signed [DW-1:0] x_in = {DW{1'b0}};
+
+    wire [L4_OUT*DW-1:0] logits;
+    wire done;
+    wire busy;
+
+    reg signed [DW-1:0] inputs [0:`JET_SIM_INPUT_WORDS-1];
+    reg signed [DW-1:0] expected [0:`JET_SIM_OUTPUT_WORDS-1];
+    reg [7:0] labels [0:NUM_SAMPLES-1];
+
+    integer sample;
+    integer k;
+    integer input_base;
+    integer output_base;
+    integer errors;
+    time t_start;
+    integer argmax_hw;
+    integer argmax_gold;
+    reg signed [DW-1:0] got;
+    reg signed [DW-1:0] exp;
+    reg signed [DW-1:0] best_hw;
+    reg signed [DW-1:0] best_gold;
+
+    always #5 clk = ~clk;
+
+    jet_top dut (
+        .clk(clk),
+        .rst(rst),
+        .start(start),
+        .x_in(x_in),
+        .x_valid(x_valid),
+        .logits(logits),
+        .done(done),
+        .busy(busy)
+    );
+
+    task check_sample;
+        input integer s;
+        begin
+            input_base = s * L1_IN;
+            output_base = s * L4_OUT;
+            errors = 0;
+            argmax_hw = 0;
+            argmax_gold = 0;
+            got = logits[0 +: DW];
+            exp = expected[output_base];
+            best_hw = got;
+            best_gold = exp;
+
+            for (k = 0; k < L4_OUT; k = k + 1) begin
+                got = logits[k*DW +: DW];
+                exp = expected[output_base + k];
+                if (got !== exp) begin
+                    $display("  MISMATCH sample %0d logit %0d: hw=%0d golden=%0d",
+                             s, k, got, exp);
+                    errors = errors + 1;
+                end
+                if (got > best_hw) begin
+                    best_hw = got;
+                    argmax_hw = k;
+                end
+                if (exp > best_gold) begin
+                    best_gold = exp;
+                    argmax_gold = k;
+                end
+            end
+
+            if (argmax_hw != argmax_gold)
+                $display("  ARGMAX sample %0d: hw=%0d golden=%0d",
+                         s, argmax_hw, argmax_gold);
+
+            if (errors == 0)
+                $display("PASS sample %0d: hardware matches golden model (label %0d, prediction %0d)",
+                         s, labels[s], argmax_hw);
+            else
+                $display("FAIL sample %0d: %0d logit mismatches", s, errors);
+
+            if ((errors != 0) || (argmax_hw != argmax_gold))
+                $fatal(1, "test failed on sample %0d", s);
+        end
+    endtask
+
+    initial begin
+        $readmemh("test_inputs.mem", inputs);
+        $readmemh("test_expected.mem", expected);
+        $readmemh("test_labels.mem", labels);
+
+        $display("Jet FCNN testbench: %0d samples, %0d inputs, %0d logits",
+                 NUM_SAMPLES, L1_IN, L4_OUT);
+
+        repeat (4) @(negedge clk);
+        rst = 1'b0;
+        @(negedge clk);
+
+        for (sample = 0; sample < NUM_SAMPLES; sample = sample + 1) begin
+            @(negedge clk);
+            t_start = $time;
+            start = 1'b1;
+            x_valid = 1'b0;
+            @(negedge clk);
+            start = 1'b0;
+
+            input_base = sample * L1_IN;
+            for (k = 0; k < L1_IN; k = k + 1) begin
+                x_in = inputs[input_base + k];
+                x_valid = 1'b1;
+                @(negedge clk);
+            end
+            x_valid = 1'b0;
+
+            @(posedge done);
+            $display("  latency sample %0d: %0d ns (%0d clocks)",
+                     sample, $time - t_start, ($time - t_start) / 10);
+            @(negedge clk);
+            check_sample(sample);
+
+            repeat (2) @(negedge clk);
+        end
+
+        $display("All %0d samples passed.", NUM_SAMPLES);
+        $finish;
+    end
+
+    initial begin
+        #1_000_000;
+        $fatal(1, "timeout waiting for the network");
+    end
+
+endmodule
