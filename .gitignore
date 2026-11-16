@@ -6,10 +6,14 @@ env/
 .Xil
 vivado/*
 !vivado/*.tcl
-/vivado/.Xil
-vivado.jou
-vivado.log
-
+/vivado/*.Xil
+/vivado/*.jou
+/vivado/*.log
+vivado/*
+*.tcl
+*.Xil
+*.jou
+*.log
 # Node.js
 node_modules/
 
