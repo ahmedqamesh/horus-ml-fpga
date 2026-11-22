@@ -1,5 +1,5 @@
-Backend: Vivado
-ClockPeriod: 5
+Backend: Vitis
+ClockPeriod: 10
 ClockUncertainty: 12.5%
 HLSConfig:
   LayerName:
@@ -72,8 +72,8 @@ InputData: null
 InputShapes:
   input_layer:
   - 16
-KerasModel: !keras_model 'pitaya_hls_hgq_jet_model/keras_model.keras'
-OutputDir: pitaya_hls_hgq_jet_model
+KerasModel: !keras_model 'hgq_jet_model_hls_pitaya/keras_model.keras'
+OutputDir: hgq_jet_model_hls_pitaya
 OutputPredictions: null
 OutputShapes:
   layer12_out:

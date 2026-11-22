@@ -10,23 +10,28 @@
 # Optional:
 #   vivado -mode batch -source vivado/build_ml_pitaya_jet_fcc.tcl -tclargs --impl
 #   vivado -mode batch -source vivado/build_ml_pitaya_jet_fcc.tcl -tclargs --no-bd
-#   vivado -mode batch -source vivado/build_ml_pitaya_jet_fcc.tcl -tclargs --bd-top
+#   vivado -mode batch -source vivado/build_ml_pitaya_jet_fcc.tcl -tclargs --rtl-top
 #   vivado -mode batch -source vivado/build_ml_pitaya_jet_fcc.tcl -tclargs --no-synth
 #
 # The project is created in vivado/ml_pitaya_jet_fcc.  Synthesis reports are
 # written to sources/rtl/jet_fcnn/jet_utilization.rpt and
 # sources/rtl/jet_fcnn/jet_timing.rpt.
 #
-# By default the script creates jet_top_bd, which contains expandable layer
-# and neuron-lane hierarchies.
-# Use --no-bd to skip them for a faster synthesis-only build.  Use --bd-top to
-# synthesize the jet_top_bd wrapper instead of the plain jet_top RTL.
-# Use --no-synth to create and validate the project/block designs without
-# launching synthesis.
+# By default the script creates the PS-controlled jet_top_bd.  The block
+# design contains the Zynq processing system, an AXI SmartConnect, AXI GPIO
+# control/status registers, and the expandable layer/neuron-lane hierarchies.
+# The synthesized top is jet_top_bd_wrapper, which exposes only DDR and
+# FIXED_IO.  The FCNN is controlled by software running on the PS through the
+# AXI GPIO register map.
 #
-# NOTE: jet_top has a simple start/x_valid/done interface, not an AXI
-# interface.  Use --impl only after adding board-specific pin constraints or
-# wrapping the design in an AXI peripheral.
+# Use --no-bd to skip the block design and synthesize the plain-RTL jet_top
+# for a standalone resource report.  Use --rtl-top to create the block design
+# but keep the plain-RTL top.  Use --no-synth to create and validate the
+# project/block design without launching synthesis.
+#
+# NOTE: with the default PS-controlled block design, --impl can generate a
+# bitstream without adding board-specific FCNN pin constraints.  The plain-RTL
+# top still needs pin constraints before implementation.
 #*****************************************************************************************
 
 set script_dir [file dirname [file normalize [info script]]]
@@ -39,7 +44,7 @@ set top        jet_top
 
 set run_impl 0
 set run_bd   1
-set bd_top   0
+set bd_top   1
 set run_synth 1
 if {[info exists ::argv]} {
     foreach option $::argv {
@@ -47,9 +52,10 @@ if {[info exists ::argv]} {
             "--impl"   { set run_impl 1 }
             "--no-bd"  { set run_bd 0 }
             "--bd-top" { set bd_top 1 }
+            "--rtl-top" { set bd_top 0 }
             "--no-synth" { set run_synth 0 }
             "--help" {
-                puts "Usage: vivado -mode batch -source vivado/build_ml_pitaya_jet_fcc.tcl \[-tclargs --impl | --no-bd | --bd-top | --no-synth\]"
+                puts "Usage: vivado -mode batch -source vivado/build_ml_pitaya_jet_fcc.tcl \[-tclargs --impl | --no-bd | --bd-top | --rtl-top | --no-synth\]"
                 exit 0
             }
         }
@@ -57,6 +63,9 @@ if {[info exists ::argv]} {
 }
 if {$bd_top} {
     set run_bd 1
+}
+if {!$run_bd} {
+    set bd_top 0
 }
 
 puts "INFO: Vivado [version -short]"
@@ -83,6 +92,7 @@ add_files -norecurse [list \
     [file join $rtl_dir jet_sequencer.v] \
     [file join $rtl_dir jet_bd_refs.v] \
     [file join $rtl_dir jet_top.v] \
+    [file join $repo_root sources rtl common axi_gpio_glue.v] \
 ]
 
 set params_file [file join $rtl_dir jet_params.vh]
@@ -100,7 +110,11 @@ if {[llength $mem_files]} {
     error "No .mem files found in $mem_dir. Run scripts/11_export_jet_fcnn_rtl.py first."
 }
 
-add_files -fileset constrs_1 -norecurse [file join $rtl_dir jet_timing.xdc]
+# Timing constraint for the standalone RTL top.  The PS block design gets its
+# 100 MHz clock from FCLK_CLK0, and the top-level wrapper has no "clk" port.
+if {!$bd_top} {
+    add_files -fileset constrs_1 -norecurse [file join $rtl_dir jet_timing.xdc]
+}
 
 # Teaching block designs. They are generated before the top is fixed so that
 # Vivado cannot accidentally leave a BD wrapper as the synthesis top.
@@ -145,7 +159,7 @@ if {!$run_synth} {
     exit 0
 }
 
-launch_runs synth_1 -jobs 8
+launch_runs synth_1 -jobs 4
 wait_on_run synth_1
 if {[get_property PROGRESS [get_runs synth_1]] != "100%"} {
     error "Synthesis failed. Check [file join $proj_dir ${proj_name}.runs synth_1 runme.log]"
@@ -157,9 +171,12 @@ puts "INFO: Wrote [file join $rtl_dir jet_utilization.rpt]"
 puts "INFO: Wrote [file join $rtl_dir jet_timing.rpt]"
 
 if {$run_impl} {
-    puts "WARNING: --impl uses the bare jet_top interface. Add board pin"
-    puts "WARNING: constraints or an AXI wrapper before expecting placement to pass."
-    launch_runs impl_1 -to_step write_bitstream -jobs 8
+    if {!$bd_top} {
+        puts "WARNING: --impl uses the bare jet_top interface, which has no"
+        puts "WARNING: board pin constraints. Use the default PS-controlled"
+        puts "WARNING: block design or add board-specific pin constraints."
+    }
+    launch_runs impl_1 -to_step write_bitstream -jobs 4
     wait_on_run impl_1
     if {[get_property PROGRESS [get_runs impl_1]] != "100%"} {
         error "Implementation failed. Check [file join $proj_dir ${proj_name}.runs impl_1 runme.log]"

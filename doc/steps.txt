@@ -1,4 +1,4 @@
-cp -r scripts/pitaya_hls_hgq_jet_model/firmware/weights sources/components/pitaya_hls_component/pitaya_hls_component/hls/csim/build/
+cp -r scripts/models/hgq_jet_model_hls_pitaya/firmware/weights sources/components/pitaya_hls_component/pitaya_hls_component/hls/csim/build/
 
 3. run simulation
 Success
@@ -8,6 +8,8 @@ Success
 vivado -mode batch -source vivado/build_ml_pitaya_quantization.tcl
 # Project: vivado/ml_pitaya_quantization/ml_pitaya_quantization.xpr
 # BD sources: sources/bd/ml_pitaya_quantization_bd.{bd,tcl}
+# FCLK_CLK0: 100 MHz; implementation WNS +0.821 ns, WHS +0.015 ns
+# Reports: sources/rtl/pitaya_ml_bd_impl_timing.rpt, pitaya_ml_bd_impl_utilization.rpt
 
 # Part 2: FCNN on FPGA (plain Verilog RTL)
 python scripts/6_fetch_mnist.py
@@ -15,34 +17,36 @@ python scripts/7_train_mnist_fcnn.py --epochs 20
 python scripts/8_export_fcnn_rtl.py --frac-bits 9
 bash scripts/9_run_fcnn_sim.sh
 
-# Vivado 2025.2 project / synthesis / resource report (run from repo root)
+# Vivado 2025.2 PS-controlled project / synthesis / resource report
 vivado -mode batch -source vivado/build_ml_pitaya_fcc.tcl
 # Project: vivado/ml_pitaya_fcc/ml_pitaya_fcc.xpr
 # Reports: sources/rtl/fcnn/fcnn_utilization.rpt, fcnn_timing.rpt
-# Teaching block design (created by default): fcnn_top_bd with expandable
-# layer and neuron hierarchies. Use -tclargs --no-bd to skip it,
-# -tclargs --bd-top to synthesize fcnn_top_bd_wrapper, or -tclargs --no-synth
-# to create/validate it without launching synthesis.
-# Optional implementation: append -tclargs --impl (needs board pin constraints
-# or an AXI wrapper around fcnn_top).
+# Default top: fcnn_top_bd_wrapper (Zynq PS + AXI GPIO control + FCNN layers).
+# The wrapper exposes only DDR and FIXED_IO; software controls the FCNN over
+# AXI-Lite. Use -tclargs --no-bd for the plain-RTL top, -tclargs --rtl-top to
+# create the PS block design but keep the plain-RTL top, or -tclargs --no-synth
+# to create/validate the project without launching synthesis.
+# Optional implementation: append -tclargs --impl (the default PS design is
+# deployment-ready). PS driver: scripts/13_run_fcnn_axi.py --model mnist
 
 # Part 2b: Jet-tagging FCNN with neuron-lane reuse
 python scripts/10_train_jet_fcnn.py
 python scripts/11_export_jet_fcnn_rtl.py --frac-bits 9
 bash scripts/12_run_jet_fcnn_sim.sh
 
-# Vivado 2025.2 jet project / synthesis / resource report (run from repo root)
+# Vivado 2025.2 PS-controlled jet project / synthesis / resource report
 vivado -mode batch -source vivado/build_ml_pitaya_jet_fcc.tcl
 # Project: vivado/ml_pitaya_jet_fcc/ml_pitaya_jet_fcc.xpr
 # Reports: sources/rtl/jet_fcnn/jet_utilization.rpt, jet_timing.rpt
-# Teaching block design (created by default): jet_top_bd with expandable
-# layer and neuron-lane hierarchies. Use -tclargs --no-bd to skip it, or
-# -tclargs --bd-top to synthesize jet_top_bd_wrapper.
-# Optional implementation: append -tclargs --impl (needs board pin constraints
-# or an AXI wrapper around jet_top).
+# Default top: jet_top_bd_wrapper (Zynq PS + AXI GPIO control + lane-reuse
+# layers). Use -tclargs --no-bd for the plain-RTL top, -tclargs --rtl-top to
+# create the PS block design but keep the plain-RTL top, or -tclargs --no-synth
+# to create/validate the project without launching synthesis.
+# Optional implementation: append -tclargs --impl (the default PS design is
+# deployment-ready). PS driver: scripts/13_run_fcnn_axi.py --model jet
 
-# Build the course PDF
-cd doc/fpga_ml_advanced_course
+# Build the course PDF (documentation lives next to the repository)
+cd ../doc-fpga-ml-advanced-course
 latexmk -pdf main.tex
 makeglossaries main
 latexmk -pdf main.tex

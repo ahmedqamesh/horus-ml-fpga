@@ -9,10 +9,17 @@ import os
 # Force Keras to use the Google TensorFlow library to train the neural network.
 os.environ['KERAS_BACKEND'] = 'tensorflow'
 
+from pathlib import Path
+
 import numpy as np
 import keras
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+DATASET_DIR = SCRIPT_DIR / "dataset"
+MODELS_DIR = SCRIPT_DIR / "models"
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Import HGQ2 configurations, layers, and tracking utilities
 from hgq.layers import QDense
@@ -20,8 +27,8 @@ from hgq.config import QuantizerConfigScope, LayerConfigScope
 from hgq.utils.sugar import FreeEBOPs
 
 print("Step 1: Loading raw data files...")
-X = np.load('dataset/X_jets.npy', allow_pickle=True)
-y = np.load('dataset/y_jets.npy', allow_pickle=True)
+X = np.load(DATASET_DIR / 'X_jets.npy', allow_pickle=True)
+y = np.load(DATASET_DIR / 'y_jets.npy', allow_pickle=True)
 
 print("Step 2: Preprocessing labels...")
 # Convert text labels ('g', 'q', w, z, t.) to integers (0 to 4)
@@ -44,12 +51,13 @@ beta_value = 5e-6
 
 # We open the HGQ2 scopes to define our hardware optimization goals
 with (
-    # Weights default to symmetric saturation, starting at 6 bits total, 2 integer bits
+    # Weights default to symmetric saturation, starting from b0=6 and i0=2.
+    # HGQ2 learns the final widths, so these are initial values, not final types.
     QuantizerConfigScope(place='weight', overflow_mode='SAT_SYM', b0=6, i0=2),
-    # Activations/Datalanes default to wrap around mode
+    # Activations/Datalanes default to wrap-around mode with initial i0=4, f0=4.
     QuantizerConfigScope(place='datalane', overflow_mode='WRAP', i0=4, f0=4),
-    # Enable Effective Bit Operations tracking with our penalty coefficient beta
-    LayerConfigScope(enable_ebops=True, beta=beta_value)
+    # Enable Effective Bit Operations tracking. HGQ2 reads beta0, not beta.
+    LayerConfigScope(enable_ebops=True, beta0=beta_value)
     # - there is no LayerConfigScope for bias
 ):
     model = keras.Sequential([
@@ -86,5 +94,6 @@ print(f"\n--- Final Test Evaluation ---")
 print(f"Test Accuracy: {acc*100:.2f}%")
 
 print("Step 5: Saving the trained HGQ2 Keras model...")
-model.save("models/hgq_jet_model.keras")
-print("Saved successfully as 'hgq_jet_model.keras'!")
+model_path = MODELS_DIR / "hgq_jet_model.keras"
+model.save(model_path)
+print(f"Saved successfully as '{model_path}'!")

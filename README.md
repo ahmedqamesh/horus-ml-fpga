@@ -32,7 +32,7 @@ The repo includes several packages, specially made for educational purposes.
 │   ├── 1_fetch_data.py      # Downloads raw particle jet dataset from CERN open data
 │   ├── 2_train_model.py     # Trains a quantized Neural Network (HGQ2) in Keras/TensorFlow
 │   ├── 3_convert_model.py   # Translates Keras model into C++ FPGA code via hls4ml
-│   ├── 4.data_generator.py  # Generates custom test samples (X_jets.npy, y_jets.npy)
+│   ├── 4_data_generator.py  # Generates custom test samples (X_jets.npy, y_jets.npy)
 │   ├── 5_Jet_scanner.py     # Hardware driver script (runs on Red Pitaya /dev/mem)
 │   ├── 6_fetch_mnist.py     # Part 2: download and cache the MNIST dataset
 │   ├── 7_train_mnist_fcnn.py# Part 2: train the 784-16-16-10 FCNN
@@ -41,26 +41,28 @@ The repo includes several packages, specially made for educational purposes.
 │   ├── 10_train_jet_fcnn.py # Part 2: train the 16-64-32-32-5 jet model
 │   ├── 11_export_jet_fcnn_rtl.py # Part 2: quantize and generate jet RTL
 │   ├── 12_run_jet_fcnn_sim.sh    # Part 2: jet Icarus Verilog testbench
+│   ├── 13_run_fcnn_axi.py   # Part 2: PS AXI driver for MNIST and jet FCNNs
 │   ├── dataset/             # Storage folder for downloaded datasets
-│   ├── models/              # Saved Keras models and training metrics
-│   └── pitaya_hls_hgq_jet_model/ # Generated HLS C++ firmware directory
+│   └── models/              # Saved Keras models, HLS firmware, training metrics
 ├── sources/                 # Hardware source files (RTL, block designs, IP cores)
 │   ├── bd/ml_pitaya_quantization_bd.bd  # Part 1: quantization block design
 │   ├── bd/ml_pitaya_quantization_bd.tcl # Part 1: BD recreation script
-│   ├── bd/fcc_block_designs.tcl         # Part 2: MNIST teaching block designs
-│   ├── bd/jet_block_designs.tcl         # Part 2: jet teaching block designs
+│   ├── bd/fcc_block_designs.tcl         # Part 2: PS-controlled MNIST block design
+│   ├── bd/jet_block_designs.tcl         # Part 2: PS-controlled jet block design
+│   ├── rtl/common/          # Part 2: AXI GPIO control/status glue
 │   ├── rtl/fcnn/            # Part 2: MNIST neuron, sequencer, layers, memories
 │   ├── rtl/jet_fcnn/        # Part 2: jet lane, pass controller, generated layers
 │   ├── sim/fcnn/            # Part 2: MNIST testbench, vectors, export report
-│   └── sim/jet_fcnn/        # Part 2: jet testbench, vectors, export report
+│   ├── sim/jet_fcnn/        # Part 2: jet testbench, vectors, export report
+│   └── sim/common/          # Part 2: AXI GPIO glue testbench
 └── vivado/
     ├── build_ml_pitaya_quantization.tcl # Part 1: quantization/bitstream project
-    ├── build_ml_pitaya_fcc.tcl          # Part 2: MNIST project and synthesis
-    └── build_ml_pitaya_jet_fcc.tcl      # Part 2: jet project and synthesis
+    ├── build_ml_pitaya_fcc.tcl          # Part 2: MNIST PS project and synthesis
+    └── build_ml_pitaya_jet_fcc.tcl      # Part 2: jet PS project and synthesis
 ```
 # Quickstart Guide
 ## Environment Setup
-Make sure you have Python 3.12, Jupyter Notebook, and a virtual environment set up:
+Make sure you have Python 3.11, Jupyter Notebook, and a virtual environment set up:
 ```Bash
 # Create the environment
 python3 -m venv installations/python_envs/ml_fpga_env
@@ -80,16 +82,18 @@ python scripts/1_fetch_data.py
 Trains a 5-class particle classifier using Quantization-Aware Training (QAT). This compresses the model so it can fit on small FPGA chips.
 ```Bash
 python scripts/2_train_model.py
-Output: Saves hgq_jet_model.keras
+Output: Saves `scripts/models/hgq_jet_model.keras`.
 ```
 3. Step 3: Convert Model to FPGA C++ (hls4ml)
-Converts the trained Keras model into high-level synthesis (HLS) C++ code and runs software C-simulation.
+Converts the trained Keras model into high-level synthesis (HLS) C++ code and runs software C-simulation. The script uses the `Vitis` backend at 100 MHz; the retired `Vivado` backend needs `vivado_hls`, which Vivado 2025.2 no longer ships.
 ```Bash
 python scripts/3_convert_model.py
-Output: Generates the pitaya_hls_hgq_jet_model/ project folder.
+Output: Generates the `scripts/models/hgq_jet_model_hls_pitaya/` project folder.
 ```
+To rebuild the exported IP, open that folder in Vitis HLS (2022.2 or newer) or call
+`hls_model.build(csim=True, synth=True, export=True)` with `vitis_hls` on `PATH`.
 4. Step 4: Generate Hardware Test Samples
-Extracts clean test samples from the dataset and packages them into standard NumPy arrays (X_jets.npy and y_jets.npy) to feed into the hardware.
+Generates a small synthetic dataset (X_jets.npy and y_jets.npy) in `scripts/dataset/` for quick hardware smoke tests.
 ```Bash
 python scripts/4_data_generator.py
 ```
@@ -103,9 +107,9 @@ cd vivado
 # 3. Launch Vivado and build project from TCL script
 vivado -mode batch -source build_ml_pitaya_quantization.tcl
 ```
+The Part 1 block design runs the HLS IP and all AXI GPIO registers from a 100 MHz `FCLK_CLK0`. The bitstream is written to `vivado/ml_pitaya_quantization/ml_pitaya_quantization.runs/impl_1/pitaya_ml_bd_wrapper.bit`. The reference implementation closes at `+0.821 ns` WNS and `+0.015 ns` WHS; reports are in `sources/rtl/pitaya_ml_bd_impl_timing.rpt` and `sources/rtl/pitaya_ml_bd_impl_utilization.rpt`.
 
-5. Configure your FPGA with the bitstream file
-6. Step 6: Run Inference on Red Pitaya Board
+6. Step 6: Configure your FPGA and Run Inference on the Red Pitaya
 Copy the generated bitstream, X_jets.npy, and 5_Jet_scanner.py to your Red Pitaya board over SSH/SCP, then run:
 ```Bash
 #To Access the Pitaya
@@ -113,7 +117,7 @@ ssh -o PubkeyAuthentication=no root@rp-XXXXXX.local
 passwort: root             
 python3 5_Jet_scanner.py --input dataset/X_jets.npy --index 42
 What happens:
-a. The script loads row 42 from the dataset then converts feature floats into 16-bit fixed-point format (`ap_fixed<16,6>`).
+a. The script loads row 42 and converts the 16 features into signed 13-bit fixed-point fields (`ap_fixed<13,10>`, 3 fractional bits), then packs them into the 208-bit AXI GPIO input vector. The five outputs are decoded as signed 20-bit fields (`ap_fixed<20,10>`, 10 fractional bits).
 b. Writes packed features directly into physical FPGA registers via /dev/mem.
 c. Reads raw output logits from the hardware registers and prints the predicted particle classification in real time!
 ```
@@ -165,6 +169,17 @@ bash scripts/12_run_jet_fcnn_sim.sh
 # Expected: "All 20 samples passed."
 ```
 
+The AXI GPIO control/status glue has its own testbench. It checks the register
+bit order (`done` in bit 0, `busy` in bit 1), the latched done flag, and the
+one-clock start/valid pulses:
+
+```bash
+iverilog -g2012 -o /tmp/axi_gpio_glue_tb.vvp \
+  sources/rtl/common/axi_gpio_glue.v sources/sim/common/axi_gpio_glue_tb.v
+vvp /tmp/axi_gpio_glue_tb.vvp
+# Expected: "axi_gpio_glue_tb: PASS"
+```
+
 Reference results: float test accuracy `75.03 %`, Q7.9 test accuracy `75.06 %`,
 20/20 bit-exact samples, and 361 clocks end-to-end (3.61 µs at 100 MHz).
 
@@ -177,43 +192,82 @@ vivado -mode batch -source vivado/build_ml_pitaya_jet_fcc.tcl
 ```
 
 The first creates `vivado/ml_pitaya_fcc/ml_pitaya_fcc.xpr`, adds the MNIST RTL
-and all 84 weight/bias memories, and runs synthesis. The second creates
+and all 84 weight/bias memories, and synthesizes the PS-controlled
+`fcnn_top_bd_wrapper`. The second creates
 `vivado/ml_pitaya_jet_fcc/ml_pitaya_jet_fcc.xpr`, adds the jet lane RTL and 106
-memories, and runs synthesis. Reports are written to `sources/rtl/fcnn/` and
-`sources/rtl/jet_fcnn/`. Add `-tclargs --impl` only after adding board pin
-constraints or an AXI wrapper.
+memories, and synthesizes `jet_top_bd_wrapper`. Reports are written to
+`sources/rtl/fcnn/` and `sources/rtl/jet_fcnn/`.
 
-Each project creates a teaching block design by default:
+Each project creates a PS-controlled block design by default:
 
-- MNIST: `fcnn_top_bd`, containing expandable layers and neuron instances
-- Jet: `jet_top_bd`, containing expandable layer and neuron-lane hierarchies
+- MNIST: `fcnn_top_bd`, with the Zynq PS, AXI SmartConnect, AXI GPIO registers,
+  and expandable layer/neuron hierarchies
+- Jet: `jet_top_bd`, with the Zynq PS, AXI SmartConnect, AXI GPIO registers,
+  and expandable layer/neuron-lane hierarchies
 
-The block-design Tcl scripts live under `sources/bd/`; the scripts that create
-and synthesize the projects remain under `vivado/`.
+The synthesized top exposes only the Zynq `DDR` and `FIXED_IO` pins. The FCNN
+`start`/`x_valid`/`logits` signals stay inside the block design and are
+reached from software through AXI-Lite. The block-design Tcl scripts live under
+`sources/bd/`; the scripts that create and synthesize the projects remain under
+`vivado/`.
 
 Open the `.xpr` file in the Vivado GUI and expand **IP Integrator** to inspect
-the MNIST or Jet network hierarchies. Add
-`-tclargs --no-bd` to skip the block designs for a faster synthesis-only run,
-`-tclargs --bd-top` to synthesize the generated block-design wrapper instead
-of the plain-RTL top, or `-tclargs --no-synth` to create and validate the
-project without launching synthesis.
+the Zynq, AXI, and neural-network hierarchies. Add `-tclargs --impl` to run
+implementation and generate a bitstream with the default PS design. Add
+`-tclargs --no-bd` to skip the block design and synthesize the plain-RTL top
+for a standalone resource report, `-tclargs --rtl-top` to create the PS block
+design but keep the plain-RTL top, or `-tclargs --no-synth` to create and
+validate the project without launching synthesis.
 
-Reference MNIST synthesis on `xc7z010clg400-1` with a 100 MHz constraint:
+### PS AXI Register Map
+
+Both block designs use the same base address `0x40000000` and a 64 KiB window
+per register block. The control register packs the input stream and the
+start/valid toggles:
+
+| Address | Register | Description |
+|---|---|---|
+| `0x40000000` | Control/input | `[15:0]` input feature, `[16]` x-valid toggle, `[17]` start toggle |
+| `0x40010000` | Status | `[0]` done (latched until the next start), `[1]` busy |
+| `0x40020000` | Logits 0 | `[15:0]` output 0, `[31:16]` output 1 |
+| `0x40030000` | Logits 1 | `[15:0]` output 2, `[31:16]` output 3 |
+| `0x40040000` | Logits 2 | `[15:0]` output 4; `[31:16]` output 5 (MNIST only) |
+| `0x40050000` | Logits 3 | MNIST outputs 6 and 7 |
+| `0x40060000` | Logits 4 | MNIST outputs 8 and 9 |
+
+The MNIST design uses five logit words (10 outputs); the jet design uses three
+words (5 outputs), with the last jet word carrying one valid output in its low
+half. Each write to the control register with the x-valid bit
+toggled produces a one-clock `x_valid` pulse in hardware, and each start-bit
+toggle produces a one-clock `start` pulse. The glue logic is in
+`sources/rtl/common/axi_gpio_glue.v`.
+
+Run the exported test vectors directly on the Red Pitaya processing system:
+
+```bash
+python3 scripts/13_run_fcnn_axi.py --model mnist --index 0
+python3 scripts/13_run_fcnn_axi.py --model jet --index 0
+```
+
+Plain-RTL (`--no-bd`) reference synthesis for MNIST on `xc7z010clg400-1` with a 100 MHz constraint:
 
 | Resource | Result |
 |---|---|
 | DSP48E1 | 42 / 80 |
 | RAMB18 | 17 |
-| LUT | 6,846 |
-| FF | 4,068 |
-| Timing | +0.275 ns WNS (synthesis estimate) |
-| End-to-end latency | 1,607 clocks (16.1 µs at 100 MHz) |
+| LUT | 6,578 |
+| FF | 5,790 |
+| Timing | +1.946 ns WNS (synthesis estimate) |
+| End-to-end latency | 1,610 clocks (16.1 µs at 100 MHz) |
+
+The PS-controlled implementation closes timing at `+1.054 ns` WNS and
+`+0.009 ns` WHS at 100 MHz.
 
 Training reference: `95.39 %` float test accuracy and `95.41 %` with the Q7.9
 fixed-point model. The testbench compares all ten logits bit-for-bit against
 the Python golden model; all 20 exported samples pass.
 
-Reference jet synthesis:
+Plain-RTL (`--no-bd`) reference synthesis for jet:
 
 | Resource | Result |
 |---|---|
@@ -227,20 +281,3 @@ Reference jet synthesis:
 The jet design registers the final accumulator sum before the activation
 stage. That extra pipeline stage took the latency from 352 to 361 clocks and
 moved timing from `-0.149 ns` to `+1.946 ns` at 100 MHz.
-
-The full derivation, fixed-point analysis, design thumb rules, RTL walkthrough,
-lane-reuse case study, and exercises are in
-`doc/fpga_ml_advanced_course/chapters/fcnn_fpga.tex`.
-
-### Building the Course PDF
-
-```bash
-cd doc/fpga_ml_advanced_course
-latexmk -pdf main.tex
-makeglossaries main
-latexmk -pdf main.tex
-```
-
-The generated PDF is `doc/fpga_ml_advanced_course/main.pdf`. It includes the
-fixed-point derivation, the MNIST walkthrough, the jet lane-reuse case study,
-and the exercises.

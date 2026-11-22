@@ -107,7 +107,7 @@ set origin_dir [file dirname [info script]]
 
 # Create project
 #create_project ${_xil_proj_name_} ./${_xil_proj_name_} -part xc7z010clg400-1
-create_project ${_xil_proj_name_} $origin_dir/${_xil_proj_name_}  -part xc7z010clg400-1
+create_project ${_xil_proj_name_} $origin_dir/${_xil_proj_name_} -part xc7z010clg400-1 -force
 
 # Set the directory path for the new project
 set proj_dir [get_property directory [current_project]]
@@ -150,17 +150,12 @@ update_ip_catalog -rebuild
 
 source $origin_dir/../sources/bd/ml_pitaya_quantization_bd.tcl
 
-# Set 'sources_1' fileset file properties for remote files
-# None
-
-# Set 'sources_1' fileset file properties for local files
-set file "$origin_dir/../sources/bd/ml_pitaya_quantization_bd.bd"
-after 2000
-open_bd_design $origin_dir/../sources/bd/$design_name.bd 
+# The sourced BD script creates and saves pitaya_ml_bd in the project. Use that
+# design directly; the checked-in sources/bd/ml_pitaya_quantization_bd.bd is a
+# reference copy for GUI use.
 regenerate_bd_layout
 validate_bd_design -force
 
-#make_wrapper -files [get_files $origin_dir/../sources/bd/pitaya_ml_bd/ml_pitaya_quantization_bd.bd] -top
 add_files -norecurse $origin_dir/../sources/rtl/pitaya_ml_bd_wrapper.v
 
 # Set 'sources_1' fileset properties
@@ -169,9 +164,21 @@ set_property -name "dataflow_viewer_settings" -value "min_width=16" -objects $ob
 set_property -name "top" -value "pitaya_ml_bd_wrapper" -objects $obj
 set_property -name "top_auto_set" -value "0" -objects $obj
 
-launch_runs synth_1 -jobs 8
-after 5000
-launch_runs impl_1 -jobs 8
-after 5000
-launch_runs impl_1 -to_step write_bitstream -jobs 8
+launch_runs synth_1 -jobs 4
+wait_on_run synth_1
+if {[get_property PROGRESS [get_runs synth_1]] != "100%"} {
+    error "Synthesis failed. Check [get_property DIRECTORY [get_runs synth_1]]/runme.log"
+}
+
+launch_runs impl_1 -to_step write_bitstream -jobs 4
+wait_on_run impl_1
+if {[get_property PROGRESS [get_runs impl_1]] != "100%"} {
+    error "Implementation failed. Check [get_property DIRECTORY [get_runs impl_1]]/runme.log"
+}
+
+open_run impl_1
+report_utilization -file [file join $origin_dir ../sources/rtl/pitaya_ml_bd_impl_utilization.rpt]
+report_timing_summary -file [file join $origin_dir ../sources/rtl/pitaya_ml_bd_impl_timing.rpt]
+puts "INFO: Part 1 implementation complete"
+close_project
 

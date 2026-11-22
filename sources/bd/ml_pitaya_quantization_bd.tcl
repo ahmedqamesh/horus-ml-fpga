@@ -211,11 +211,14 @@ proc create_root_design { parentCell } {
 
   # Create instance: processing_system7_0, and set properties
   set processing_system7_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7:5.5 processing_system7_0 ]
-  set_property CONFIG.PCW_FPGA_FCLK0_ENABLE {1} $processing_system7_0
+  set_property -dict [list \
+    CONFIG.PCW_FPGA_FCLK0_ENABLE {1} \
+    CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ {100} \
+  ] $processing_system7_0
 
 
-  # Create instance: rst_ps7_0_50M, and set properties
-  set rst_ps7_0_50M [ create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 rst_ps7_0_50M ]
+  # Create instance: rst_ps7_0_100M, and set properties
+  set rst_ps7_0_100M [ create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 rst_ps7_0_100M ]
 
   # Create instance: axi_gpio_in_0, and set properties
   set axi_gpio_in_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 axi_gpio_in_0 ]
@@ -417,7 +420,7 @@ proc create_root_design { parentCell } {
   [get_bd_pins xlconcat_ctrl/In4]
   connect_bd_net -net processing_system7_0_FCLK_CLK0  [get_bd_pins processing_system7_0/FCLK_CLK0] \
   [get_bd_pins myproject_0/ap_clk] \
-  [get_bd_pins rst_ps7_0_50M/slowest_sync_clk] \
+  [get_bd_pins rst_ps7_0_100M/slowest_sync_clk] \
   [get_bd_pins processing_system7_0/M_AXI_GP0_ACLK] \
   [get_bd_pins axi_smc/aclk] \
   [get_bd_pins axi_gpio_ctrl/s_axi_aclk] \
@@ -429,8 +432,8 @@ proc create_root_design { parentCell } {
   [get_bd_pins axi_gpio_out_1/s_axi_aclk] \
   [get_bd_pins axi_gpio_out_3/s_axi_aclk]
   connect_bd_net -net processing_system7_0_FCLK_RESET0_N  [get_bd_pins processing_system7_0/FCLK_RESET0_N] \
-  [get_bd_pins rst_ps7_0_50M/ext_reset_in]
-  connect_bd_net -net rst_ps7_0_50M_peripheral_aresetn  [get_bd_pins rst_ps7_0_50M/peripheral_aresetn] \
+  [get_bd_pins rst_ps7_0_100M/ext_reset_in]
+  connect_bd_net -net rst_ps7_0_100M_peripheral_aresetn  [get_bd_pins rst_ps7_0_100M/peripheral_aresetn] \
   [get_bd_pins axi_gpio_ctrl/s_axi_aresetn] \
   [get_bd_pins axi_smc/aresetn] \
   [get_bd_pins axi_gpio_in_0/s_axi_aresetn] \
@@ -440,7 +443,7 @@ proc create_root_design { parentCell } {
   [get_bd_pins axi_gpio_out_0/s_axi_aresetn] \
   [get_bd_pins axi_gpio_out_1/s_axi_aresetn] \
   [get_bd_pins axi_gpio_out_3/s_axi_aresetn]
-  connect_bd_net -net rst_ps7_0_50M_peripheral_reset  [get_bd_pins rst_ps7_0_50M/peripheral_reset] \
+  connect_bd_net -net rst_ps7_0_100M_peripheral_reset  [get_bd_pins rst_ps7_0_100M/peripheral_reset] \
   [get_bd_pins myproject_0/ap_rst]
   connect_bd_net -net xlconcat_0_dout  [get_bd_pins xlconcat_in/dout] \
   [get_bd_pins myproject_0/input_layer]

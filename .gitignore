@@ -66,5 +66,3 @@ sources/rtl/jet_fcnn/jet_impl_timing.rpt
 *.acr
 *.alg
 *.xdy
-doc/fpga_ml_advanced_course/main.pdf
-doc/fpga_ml_advanced_course/main.log
