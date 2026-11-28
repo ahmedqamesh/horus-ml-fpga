@@ -34,6 +34,8 @@ module fcnn_tb;
     integer input_base;
     integer output_base;
     integer errors;
+    integer total_errors;
+    integer class_correct;
     time t_start;
     integer argmax_hw;
     integer argmax_gold;
@@ -90,6 +92,14 @@ module fcnn_tb;
                 $display("  ARGMAX sample %0d: hw=%0d golden=%0d",
                          s, argmax_hw, argmax_gold);
 
+            total_errors = total_errors + errors;
+            if (labels[s] === argmax_hw)
+                class_correct = class_correct + 1;
+            $display("TRIAL %0d: bit-exact %0d/%0d = %0.2f%%, class correct %0d/%0d = %0.2f%%",
+                     s, L3_OUT - errors, L3_OUT,
+                     100.0 * (L3_OUT - errors) / L3_OUT,
+                     class_correct, s + 1, 100.0 * class_correct / (s + 1));
+
             if (errors == 0)
                 $display("PASS sample %0d: hardware matches golden model (label %0d, prediction %0d)",
                          s, labels[s], argmax_hw);
@@ -108,6 +118,8 @@ module fcnn_tb;
 
         $display("FCNN testbench: %0d samples, %0d inputs, %0d logits",
                  NUM_SAMPLES, L1_IN, L3_OUT);
+        total_errors = 0;
+        class_correct = 0;
 
         repeat (4) @(negedge clk);
         rst = 1'b0;
@@ -142,6 +154,10 @@ module fcnn_tb;
             repeat (2) @(negedge clk);
         end
 
+        $display("FINAL FC NN: bit-exact %0d/%0d = %0.2f%%, class accuracy %0d/%0d = %0.2f%%",
+                 NUM_SAMPLES * L3_OUT - total_errors, NUM_SAMPLES * L3_OUT,
+                 100.0 * (NUM_SAMPLES * L3_OUT - total_errors) / (NUM_SAMPLES * L3_OUT),
+                 class_correct, NUM_SAMPLES, 100.0 * class_correct / NUM_SAMPLES);
         $display("All %0d samples passed.", NUM_SAMPLES);
         $finish;
     end

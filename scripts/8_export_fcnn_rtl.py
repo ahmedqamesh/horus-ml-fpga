@@ -14,6 +14,15 @@ range is about +/-64 with a resolution of 2^-9:
 
 The script also emulates the RTL arithmetic in Python so the self-checking
 testbench compares against an exact golden model, not against the float model.
+
+Command-line example:
+    python3 scripts/8_export_fcnn_rtl.py --frac-bits 9
+
+Parameters (defaults in parentheses):
+    --data-width N    signed activation/weight width (16)
+    --frac-bits F     fractional bits (9)
+    --acc-width N     accumulator width (48)
+    --sim-samples N   exported simulation vectors (20)
 """
 
 import argparse

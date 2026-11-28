@@ -7,6 +7,14 @@ hls4ml from the trained HGQ2 model.  The AXI GPIO block design concatenates
 six 32-bit words and one 16-bit word into a 208-bit input vector.  That vector
 holds sixteen signed 13-bit fields (ap_fixed<13,10>).  The five outputs are
 signed 20-bit fields (ap_fixed<20,10>).
+
+Command-line example for the board:
+    python3 5_Jet_scanner.py --input /root/X_jets.npy --index 42
+
+Parameters:
+    --input PATH    .npy feature file, required
+    --index N       sample row, default 0
+    --timeout-ms T  ap_done timeout in ms, default 100
 """
 
 import argparse

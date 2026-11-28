@@ -1,0 +1,146 @@
+stages:
+  - styling
+  - build
+  - simulation_and_bitstream
+
+variables:
+  VIVADO_PATH: "/home/hgcal_pc/Xilinx/2025.2/Vivado/bin/vivado"
+  VIVADO_SETTINGS: "/home/hgcal_pc/Xilinx/2025.2/Vivado/settings64.sh"
+  ARTIFACTS_DIR: "artifacts"
+
+before_script:
+  - source "$VIVADO_SETTINGS"
+  - mkdir -p "${HOME}/.Xilinx/Vivado/tclapp"
+
+styling:
+  stage: styling
+  tags:
+    - xilinx
+    - vivado
+  before_script: []
+  script:
+    - |
+      if command -v python3 >/dev/null 2>&1; then PYTHON=python3; else PYTHON=python; fi
+      set +e
+      "$PYTHON" test/check_style.py > styling-result.txt 2>&1
+      STYLE_STATUS=$?
+      set -e
+      cat styling-result.txt
+      exit "$STYLE_STATUS"
+  artifacts:
+    when: always
+    paths:
+      - styling-result.txt
+    expire_in: 1 week
+
+.build_exercise:
+  stage: build
+  timeout: 4h
+  tags:
+    - xilinx
+    - vivado
+  script:
+    - python3 test/ci_exercises.py build "$EXERCISE"
+  artifacts:
+    when: always
+    paths:
+      - build/
+      - logs/
+    expire_in: 1 week
+
+.bitstream_exercise:
+  stage: simulation_and_bitstream
+  timeout: 4h
+  tags:
+    - xilinx
+    - vivado
+  script:
+    - python3 test/ci_exercises.py bitstream "$EXERCISE"
+    - find "$ARTIFACTS_DIR" -type f -name '*.bit' -print
+  artifacts:
+    when: always
+    paths:
+      - artifacts/
+      - logs/
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_TAG
+    - when: on_success
+
+.simulate_exercise:
+  stage: simulation_and_bitstream
+  timeout: 1h
+  tags:
+    - xilinx
+    - vivado
+  script:
+    - python3 test/ci_exercises.py wave "$EXERCISE"
+  artifacts:
+    when: always
+    paths:
+      - artifacts/
+      - build/
+      - logs/
+    expire_in: 1 week
+
+ex1-quantization-build:
+  extends: .build_exercise
+  variables:
+    EXERCISE: "quantization"
+
+ex2-mnist-fcnn-build:
+  extends: .build_exercise
+  variables:
+    EXERCISE: "mnist-fcnn"
+
+ex3-jet-fcnn-build:
+  extends: .build_exercise
+  variables:
+    EXERCISE: "jet-fcnn"
+
+ex1-quantization-bitstream:
+  extends: .bitstream_exercise
+  needs:
+    - job: ex1-quantization-build
+      artifacts: true
+  variables:
+    EXERCISE: "quantization"
+
+ex2-mnist-fcnn-bitstream:
+  extends: .bitstream_exercise
+  needs:
+    - job: ex2-mnist-fcnn-build
+      artifacts: true
+  variables:
+    EXERCISE: "mnist-fcnn"
+
+ex3-jet-fcnn-bitstream:
+  extends: .bitstream_exercise
+  needs:
+    - job: ex3-jet-fcnn-build
+      artifacts: true
+  variables:
+    EXERCISE: "jet-fcnn"
+
+ex1-quantization-simulation:
+  extends: .simulate_exercise
+  variables:
+    EXERCISE: "quantization"
+
+ex2-mnist-fcnn-simulation:
+  extends: .simulate_exercise
+  variables:
+    EXERCISE: "mnist-fcnn"
+
+ex3-jet-fcnn-simulation:
+  extends: .simulate_exercise
+  variables:
+    EXERCISE: "jet-fcnn"
+
+ex0-no-nn-glue-simulation:
+  extends: .simulate_exercise
+  variables:
+    EXERCISE: "axi-glue"

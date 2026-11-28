@@ -101,7 +101,7 @@ python scripts/4_data_generator.py
 Once the HLS code is exported, build the complete hardware platform using AMD Vivado:
 ```Bash
 #1. Source Vivado tools environment (adjust path as needed)
-source /Xilinx/Vivado/2025.2/settings64.sh
+source /opt/Xilinx/Vivado/2025.2/settings64.sh
 # 2. Go to the vivado directory
 cd vivado
 # 3. Launch Vivado and build project from TCL script

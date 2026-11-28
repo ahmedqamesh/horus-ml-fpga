@@ -11,6 +11,19 @@ hardware only has to produce ten signed scores; the class is the argmax.
 The weights are trained in floating point.  Fixed-point quantisation is done
 by 8_export_fcnn_rtl.py, which also reports the accuracy loss caused by the
 Q7.9 representation used in hardware by default.
+
+Command-line example:
+    python3 scripts/7_train_mnist_fcnn.py --epochs 20
+
+Parameters (defaults in parentheses):
+    --epochs N       training epochs (20)
+    --batch-size N   minibatch size (128)
+    --hidden-1 N     first hidden width (16)
+    --hidden-2 N     second hidden width (16)
+    --seed N         random seed (42)
+
+Input: scripts/dataset/mnist/mnist.npz
+Output: scripts/models/fcnn_mnist.keras and fcnn_mnist_metrics.json
 """
 
 import argparse

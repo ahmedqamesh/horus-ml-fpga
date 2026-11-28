@@ -51,10 +51,13 @@ beta_value = 5e-6
 
 # We open the HGQ2 scopes to define our hardware optimization goals
 with (
-    # Weights default to symmetric saturation, starting from b0=6 and i0=2.
-    # HGQ2 learns the final widths, so these are initial values, not final types.
+    # Weight scope: learned weights are constant values. SAT_SYM clamps updates
+    # that exceed the representable range, keeping the network stable.
+    # b0=6 and i0=2 are initial settings; HGQ2 learns the final per-layer widths.
     QuantizerConfigScope(place='weight', overflow_mode='SAT_SYM', b0=6, i0=2),
-    # Activations/Datalanes default to wrap-around mode with initial i0=4, f0=4.
+    # Datalane scope: activations are dynamic values. WRAP maps overflow back
+    # into the representable range, like a clock wrapping around at 12.
+    # i0=4 and f0=4 are initial settings; HGQ2 learns the final per-layer ranges.
     QuantizerConfigScope(place='datalane', overflow_mode='WRAP', i0=4, f0=4),
     # Enable Effective Bit Operations tracking. HGQ2 reads beta0, not beta.
     LayerConfigScope(enable_ebops=True, beta0=beta_value)

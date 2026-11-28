@@ -16,6 +16,16 @@ one slice with neuron_sel.  The total multiplier count is 53 DSPs.
 All values use the same signed Q7.9 format as the MNIST example.  The input
 features are scaled by the per-feature power-of-two shifts saved by
 scripts/10_train_jet_fcnn.py before they are quantised.
+
+Command-line example:
+    python3 scripts/11_export_jet_fcnn_rtl.py --frac-bits 9
+
+Parameters (defaults in parentheses):
+    --data-width N    signed activation/weight width (16)
+    --frac-bits F     fractional bits (9)
+    --acc-width N     accumulator width (48)
+    --sim-samples N   exported simulation vectors (20)
+    --max-lanes N     physical lanes per layer (16)
 """
 
 import argparse

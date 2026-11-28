@@ -14,6 +14,22 @@ can exceed the Q7.9 range (+/-64), so this script computes a fixed per-feature
 power-of-two right shift from the training set and trains on the scaled
 features.  The shift is a single bit-select in hardware and the same shift is
 reused by the export script and the testbench.
+
+Command-line example:
+    python3 scripts/10_train_jet_fcnn.py
+
+Parameters (defaults in parentheses):
+    --epochs N          training epochs (20)
+    --batch-size N      minibatch size (1024)
+    --hidden-1 N        first hidden width (64)
+    --hidden-2 N        second hidden width (32)
+    --hidden-3 N        third hidden width (32)
+    --test-fraction F   held-out test fraction (0.2)
+    --max-scaled X      safety scale used to choose input shifts (56.0)
+    --seed N            random seed (42)
+
+Input: scripts/dataset/X_jets.npy and scripts/dataset/y_jets.npy
+Output: scripts/models/jet_fcnn.keras and jet_fcnn_export.json
 """
 
 import argparse

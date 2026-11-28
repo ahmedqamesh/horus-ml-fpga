@@ -42,6 +42,10 @@ set proj_name  ml_pitaya_jet_fcc
 set part       xc7z010clg400-1
 set top        jet_top
 
+if {[info exists ::env(HOME)]} {
+    file mkdir [file join $::env(HOME) .Xilinx Vivado tclapp]
+}
+
 set run_impl 0
 set run_bd   1
 set bd_top   1
@@ -159,7 +163,8 @@ if {!$run_synth} {
     exit 0
 }
 
-launch_runs synth_1 -jobs 4
+reset_run synth_1
+launch_runs synth_1 -jobs 1
 wait_on_run synth_1
 if {[get_property PROGRESS [get_runs synth_1]] != "100%"} {
     error "Synthesis failed. Check [file join $proj_dir ${proj_name}.runs synth_1 runme.log]"
@@ -176,7 +181,8 @@ if {$run_impl} {
         puts "WARNING: board pin constraints. Use the default PS-controlled"
         puts "WARNING: block design or add board-specific pin constraints."
     }
-    launch_runs impl_1 -to_step write_bitstream -jobs 4
+    reset_run impl_1
+    launch_runs impl_1 -to_step write_bitstream -jobs 1
     wait_on_run impl_1
     if {[get_property PROGRESS [get_runs impl_1]] != "100%"} {
         error "Implementation failed. Check [file join $proj_dir ${proj_name}.runs impl_1 runme.log]"

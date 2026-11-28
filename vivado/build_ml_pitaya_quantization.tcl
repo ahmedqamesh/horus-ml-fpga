@@ -54,6 +54,10 @@ if { [info exists ::user_project_name] } {
 variable script_file
 set script_file "build_ml_pitaya_quantization.tcl"
 
+if {[info exists ::env(HOME)]} {
+  file mkdir [file join $::env(HOME) .Xilinx Vivado tclapp]
+}
+
 # Help information for this script
 proc print_help {} {
   variable script_file
