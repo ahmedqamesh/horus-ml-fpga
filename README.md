@@ -3,7 +3,7 @@ The repo includes several packages, specially made for educational purposes.
 ### Instructions:
 # Machine Learning to FPGA Acceleration (hls4ml)
 
-![Project Architecture Pipeline](https://github.com/ahmedqamesh/horus-ml-fpga/blob/main/.assets/images/overview.jpg)
+![Project Architecture Pipeline](.assets/images/overview.jpg)
 
 > **What is this project about?**  
 > High-energy physics experiments produce vast amounts of data every second. This project demonstrates how to take a **Machine Learning model** (trained to identify subatomic particle "jets"), compress it (**Quantization-Aware Training**), convert it to hardware description code via **hls4ml**, and run ultra-fast inference on a **Red Pitaya FPGA**.
@@ -11,7 +11,7 @@ The repo includes several packages, specially made for educational purposes.
 > The second part goes one level deeper: it implements fully connected neural
 > networks **neuron by neuron** in plain Verilog, including fixed-point
 > arithmetic, per-neuron weight memories, layer sequencers, bit-exact
-> verification, and a Vivado 2025.2 synthesis flow. Two examples are provided:
+> verification, and a synthesis flow. Two examples are provided:
 > an MNIST digit classifier and a five-class jet-tagging model that reuses
 > neuron lanes to fit the available DSPs.
 
@@ -92,6 +92,7 @@ Output: Generates the `scripts/models/hgq_jet_model_hls_pitaya/` project folder.
 ```
 To rebuild the exported IP, open that folder in Vitis HLS (2022.2 or newer) or call
 `hls_model.build(csim=True, synth=True, export=True)` with `vitis_hls` on `PATH`.
+
 4. Step 4: Generate Hardware Test Samples
 Generates a small synthetic dataset (X_jets.npy and y_jets.npy) in `scripts/dataset/` for quick hardware smoke tests.
 ```Bash
@@ -183,7 +184,7 @@ vvp /tmp/axi_gpio_glue_tb.vvp
 Reference results: float test accuracy `75.03 %`, Q7.9 test accuracy `75.06 %`,
 20/20 bit-exact samples, and 361 clocks end-to-end (3.61 µs at 100 MHz).
 
-### Vivado 2025.2 Projects
+### Building the Projects
 
 ```bash
 # From the repository root
@@ -248,36 +249,3 @@ Run the exported test vectors directly on the Red Pitaya processing system:
 python3 scripts/13_run_fcnn_axi.py --model mnist --index 0
 python3 scripts/13_run_fcnn_axi.py --model jet --index 0
 ```
-
-Plain-RTL (`--no-bd`) reference synthesis for MNIST on `xc7z010clg400-1` with a 100 MHz constraint:
-
-| Resource | Result |
-|---|---|
-| DSP48E1 | 42 / 80 |
-| RAMB18 | 17 |
-| LUT | 6,578 |
-| FF | 5,790 |
-| Timing | +1.946 ns WNS (synthesis estimate) |
-| End-to-end latency | 1,610 clocks (16.1 µs at 100 MHz) |
-
-The PS-controlled implementation closes timing at `+1.054 ns` WNS and
-`+0.009 ns` WHS at 100 MHz.
-
-Training reference: `95.39 %` float test accuracy and `95.41 %` with the Q7.9
-fixed-point model. The testbench compares all ten logits bit-for-bit against
-the Python golden model; all 20 exported samples pass.
-
-Plain-RTL (`--no-bd`) reference synthesis for jet:
-
-| Resource | Result |
-|---|---|
-| DSP48E1 | 53 / 80 |
-| RAMB18 | 0 |
-| LUT | 8,945 |
-| FF | 13,047 |
-| Timing | +1.946 ns WNS (synthesis estimate) |
-| End-to-end latency | 361 clocks (3.61 µs at 100 MHz) |
-
-The jet design registers the final accumulator sum before the activation
-stage. That extra pipeline stage took the latency from 352 to 361 clocks and
-moved timing from `-0.149 ns` to `+1.946 ns` at 100 MHz.
