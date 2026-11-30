@@ -4,13 +4,13 @@ __pycache__/
 .venv/
 env/
 .Xil
-vivado/*
-!vivado/*.tcl
-/vivado/*.Xil
-/vivado/*.jou
-/vivado/*.log
-vivado/*
 *.tcl
+!test/build_project.tcl
+!1-hgq-quantization-exercise/test/run_quantization_sim.tcl
+!2-ml-rtl-exercise/2-1-mnist-fcnn/test/run_fcnn_sim.tcl
+!2-ml-rtl-exercise/2-1-mnist-fcnn/test/run_axi_glue_sim.tcl
+!2-ml-rtl-exercise/2-2-jet-fcnn/test/run_jet_fcnn_sim.tcl
+!2-ml-rtl-exercise/2-2-jet-fcnn/test/run_axi_glue_sim.tcl
 *.Xil
 *.jou
 *.log
@@ -22,6 +22,11 @@ node_modules/
 dist/
 build/
 artifacts/
+logs/
+**/vivado/*
+!1-hgq-quantization-exercise/vivado/build_ml_pitaya_quantization_project.tcl
+!2-ml-rtl-exercise/2-1-mnist-fcnn/vivado/build_ml_pitaya_fcc_project.tcl
+!2-ml-rtl-exercise/2-2-jet-fcnn/vivado/build_ml_pitaya_jet_fcc_project.tcl
 
 # IDE
 .vscode/
@@ -37,14 +42,6 @@ scripts/dataset/X_jets.npy
 
 # Part 2: FCNN RTL flow
 scripts/dataset/mnist/
-sources/rtl/fcnn/fcnn_utilization.rpt
-sources/rtl/fcnn/fcnn_timing.rpt
-sources/rtl/fcnn/fcnn_impl_utilization.rpt
-sources/rtl/fcnn/fcnn_impl_timing.rpt
-sources/rtl/jet_fcnn/jet_utilization.rpt
-sources/rtl/jet_fcnn/jet_timing.rpt
-sources/rtl/jet_fcnn/jet_impl_utilization.rpt
-sources/rtl/jet_fcnn/jet_impl_timing.rpt
 *.vvp
 *.vcd
 

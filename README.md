@@ -2,9 +2,6 @@
 The repo includes several packages, specially made for educational purposes.
 ### Instructions:
 # Machine Learning to FPGA Acceleration (hls4ml)
-
-![Project Architecture Pipeline](.assets/images/overview.jpg)
-
 > **What is this project about?**  
 > High-energy physics experiments produce vast amounts of data every second. This project demonstrates how to take a **Machine Learning model** (trained to identify subatomic particle "jets"), compress it (**Quantization-Aware Training**), convert it to hardware description code via **hls4ml**, and run ultra-fast inference on a **Red Pitaya FPGA**.
 >
@@ -44,22 +41,44 @@ The repo includes several packages, specially made for educational purposes.
 │   ├── 13_run_fcnn_axi.py   # Part 2: PS AXI driver for MNIST and jet FCNNs
 │   ├── dataset/             # Storage folder for downloaded datasets
 │   └── models/              # Saved Keras models, HLS firmware, training metrics
-├── sources/                 # Hardware source files (RTL, block designs, IP cores)
-│   ├── bd/ml_pitaya_quantization_bd.bd  # Part 1: quantization block design
-│   ├── bd/ml_pitaya_quantization_bd.tcl # Part 1: BD recreation script
-│   ├── bd/fcc_block_designs.tcl         # Part 2: PS-controlled MNIST block design
-│   ├── bd/jet_block_designs.tcl         # Part 2: PS-controlled jet block design
-│   ├── rtl/common/          # Part 2: AXI GPIO control/status glue
-│   ├── rtl/fcnn/            # Part 2: MNIST neuron, sequencer, layers, memories
-│   ├── rtl/jet_fcnn/        # Part 2: jet lane, pass controller, generated layers
-│   ├── sim/fcnn/            # Part 2: MNIST testbench, vectors, export report
-│   ├── sim/jet_fcnn/        # Part 2: jet testbench, vectors, export report
-│   └── sim/common/          # Part 2: AXI GPIO glue testbench
-└── vivado/
-    ├── build_ml_pitaya_quantization.tcl # Part 1: quantization/bitstream project
-    ├── build_ml_pitaya_fcc.tcl          # Part 2: MNIST PS project and synthesis
-    └── build_ml_pitaya_jet_fcc.tcl      # Part 2: jet PS project and synthesis
+├── 1-hgq-quantization-exercise/
+│   ├── components/      # Part 1: Vitis HLS component and generated IP
+│   ├── sim/             # Part 1: HLS self-checking testbench
+│   ├── sources/
+│   │   ├── bd/ml_pitaya_quantization_bd.{bd,tcl}
+│   │   ├── ip_repo/     # Part 1: Vivado IP definitions
+│   │   └── pitaya_ml_bd_wrapper.v
+│   ├── test/run_quantization_sim.tcl
+│   └── vivado/build_ml_pitaya_quantization_project.tcl
+├── 2-ml-rtl-exercise/
+│   ├── 2-1-mnist-fcnn/
+│   │   ├── sources/
+│   │   │   ├── bd/fcc_block_designs.tcl
+│   │   │   ├── axi_gpio_glue.v
+│   │   │   └── ml design sources
+│   │   ├── sim/        # MNIST and glue testbenches, vectors, export report
+│   │   ├── test/run_fcnn_sim.tcl
+│   │   ├── test/run_axi_glue_sim.tcl
+│   │   └── vivado/build_ml_pitaya_fcc_project.tcl
+│   └── 2-2-jet-fcnn/
+│       ├── sources/
+│       │   ├── bd/jet_block_designs.tcl
+│       │   ├── axi_gpio_glue.v
+│       │   └── jet design sources
+│       ├── sim/         # jet and glue testbenches, vectors, export report
+│       ├── test/run_jet_fcnn_sim.tcl
+│       ├── test/run_axi_glue_sim.tcl
+│       └── vivado/build_ml_pitaya_jet_fcc_project.tcl
+└── test/
+    ├── build.sh
+    ├── build_project.tcl
+    ├── bitstream.sh
+    └── simulate.sh
 ```
+
+Each exercise keeps generated outputs under its own `artifacts/`, `build/`,
+`logs/`, and `vivado/` directories, so an exercise can be copied or committed
+without collecting outputs from the other exercises.
 # Quickstart Guide
 ## Environment Setup
 Make sure you have Python 3.11, Jupyter Notebook, and a virtual environment set up:
@@ -103,12 +122,14 @@ Once the HLS code is exported, build the complete hardware platform using AMD Vi
 ```Bash
 #1. Source Vivado tools environment (adjust path as needed)
 source /opt/Xilinx/Vivado/2025.2/settings64.sh
-# 2. Go to the vivado directory
-cd vivado
-# 3. Launch Vivado and build project from TCL script
-vivado -mode batch -source build_ml_pitaya_quantization.tcl
+# 2. Stay in the repository root
+# 3. Create the exercise project, then synthesize, implement, and write the bitstream
+bash test/build.sh quantization
+bash test/bitstream.sh quantization
 ```
-The Part 1 block design runs the HLS IP and all AXI GPIO registers from a 100 MHz `FCLK_CLK0`. The bitstream is written to `vivado/ml_pitaya_quantization/ml_pitaya_quantization.runs/impl_1/pitaya_ml_bd_wrapper.bit`. The reference implementation closes at `+0.821 ns` WNS and `+0.015 ns` WHS; reports are in `sources/rtl/pitaya_ml_bd_impl_timing.rpt` and `sources/rtl/pitaya_ml_bd_impl_utilization.rpt`.
+The project creation TCL lives in the exercise's `vivado/` directory; the shared
+build TCL is `test/build_project.tcl`. The Part 1 block design runs the HLS IP
+and all AXI GPIO registers from a 100 MHz `FCLK_CLK0`.
 
 6. Step 6: Configure your FPGA and Run Inference on the Red Pitaya
 Copy the generated bitstream, X_jets.npy, and 5_Jet_scanner.py to your Red Pitaya board over SSH/SCP, then run:
@@ -145,7 +166,7 @@ python scripts/7_train_mnist_fcnn.py --epochs 20
 python scripts/8_export_fcnn_rtl.py --frac-bits 9
 
 # 3. Run the bit-exact RTL testbench
-bash scripts/9_run_fcnn_sim.sh
+bash test/simulate.sh 2-1-mnist-fcnn
 # Expected: "All 20 samples passed."
 ```
 
@@ -166,7 +187,7 @@ python scripts/10_train_jet_fcnn.py
 python scripts/11_export_jet_fcnn_rtl.py --frac-bits 9
 
 # 3. Run the bit-exact lane-reuse testbench
-bash scripts/12_run_jet_fcnn_sim.sh
+bash test/simulate.sh 2-2-jet-fcnn
 # Expected: "All 20 samples passed."
 ```
 
@@ -175,10 +196,9 @@ bit order (`done` in bit 0, `busy` in bit 1), the latched done flag, and the
 one-clock start/valid pulses:
 
 ```bash
-iverilog -g2012 -o /tmp/axi_gpio_glue_tb.vvp \
-  sources/rtl/common/axi_gpio_glue.v sources/sim/common/axi_gpio_glue_tb.v
-vvp /tmp/axi_gpio_glue_tb.vvp
-# Expected: "axi_gpio_glue_tb: PASS"
+bash test/simulate.sh axi-glue-2-1
+bash test/simulate.sh axi-glue-2-2
+# Expected: "SIMULATION_PASS axi-glue-2-1" and "SIMULATION_PASS axi-glue-2-2"
 ```
 
 Reference results: float test accuracy `75.03 %`, Q7.9 test accuracy `75.06 %`,
@@ -188,38 +208,18 @@ Reference results: float test accuracy `75.03 %`, Q7.9 test accuracy `75.06 %`,
 
 ```bash
 # From the repository root
-vivado -mode batch -source vivado/build_ml_pitaya_fcc.tcl
-vivado -mode batch -source vivado/build_ml_pitaya_jet_fcc.tcl
+bash test/build.sh quantization # Create the quantization project
+bash test/build.sh 2-1-mnist-fcnn # Create the MNIST project with RTL, weight/bias memories, and the PS-controlled design
+bash test/build.sh 2-2-jet-fcnn # Create the jet project with lane-reuse RTL and 106 memories
+
+bash test/bitstream.sh quantization # Synthesize, implement, and write the bitstream
+bash test/bitstream.sh 2-1-mnist-fcnn
+bash test/bitstream.sh 2-2-jet-fcnn
 ```
 
-The first creates `vivado/ml_pitaya_fcc/ml_pitaya_fcc.xpr`, adds the MNIST RTL
-and all 84 weight/bias memories, and synthesizes the PS-controlled
-`fcnn_top_bd_wrapper`. The second creates
-`vivado/ml_pitaya_jet_fcc/ml_pitaya_jet_fcc.xpr`, adds the jet lane RTL and 106
-memories, and synthesizes `jet_top_bd_wrapper`. Reports are written to
-`sources/rtl/fcnn/` and `sources/rtl/jet_fcnn/`.
-
-Each project creates a PS-controlled block design by default:
-
-- MNIST: `fcnn_top_bd`, with the Zynq PS, AXI SmartConnect, AXI GPIO registers,
-  and expandable layer/neuron hierarchies
-- Jet: `jet_top_bd`, with the Zynq PS, AXI SmartConnect, AXI GPIO registers,
-  and expandable layer/neuron-lane hierarchies
-
-The synthesized top exposes only the Zynq `DDR` and `FIXED_IO` pins. The FCNN
-`start`/`x_valid`/`logits` signals stay inside the block design and are
-reached from software through AXI-Lite. The block-design Tcl scripts live under
-`sources/bd/`; the scripts that create and synthesize the projects remain under
-`vivado/`.
-
-Open the `.xpr` file in the Vivado GUI and expand **IP Integrator** to inspect
-the Zynq, AXI, and neural-network hierarchies. Add `-tclargs --impl` to run
-implementation and generate a bitstream with the default PS design. Add
-`-tclargs --no-bd` to skip the block design and synthesize the plain-RTL top
-for a standalone resource report, `-tclargs --rtl-top` to create the PS block
-design but keep the plain-RTL top, or `-tclargs --no-synth` to create and
-validate the project without launching synthesis.
-
+Project creation scripts are `vivado/build_ml_pitaya_*_project.tcl` inside each
+exercise. Synthesis, implementation, and bitstream generation use the shared
+`test/build_project.tcl` driver.
 ### PS AXI Register Map
 
 Both block designs use the same base address `0x40000000` and a 64 KiB window
@@ -241,7 +241,8 @@ words (5 outputs), with the last jet word carrying one valid output in its low
 half. Each write to the control register with the x-valid bit
 toggled produces a one-clock `x_valid` pulse in hardware, and each start-bit
 toggle produces a one-clock `start` pulse. The glue logic is in
-`sources/rtl/common/axi_gpio_glue.v`.
+`2-1-mnist-fcnn/sources/axi_gpio_glue.v` and
+`2-2-jet-fcnn/sources/axi_gpio_glue.v`.
 
 Run the exported test vectors directly on the Red Pitaya processing system:
 

@@ -38,10 +38,10 @@ MODEL_FILE = SCRIPT_DIR / "models" / "fcnn_mnist.keras"
 METRICS_FILE = SCRIPT_DIR / "models" / "fcnn_mnist_metrics.json"
 DATA_FILE = SCRIPT_DIR / "dataset" / "mnist" / "mnist.npz"
 
-RTL_DIR = REPO_ROOT / "sources" / "rtl" / "fcnn"
+RTL_DIR = REPO_ROOT / "2-ml-rtl-exercise" / "2-1-mnist-fcnn" / "sources"
 MEM_DIR = RTL_DIR / "mem"
 GEN_DIR = RTL_DIR / "generated"
-SIM_DIR = REPO_ROOT / "sources" / "sim" / "fcnn"
+SIM_DIR = REPO_ROOT / "2-ml-rtl-exercise" / "2-1-mnist-fcnn" / "sim"
 
 DEFAULT_DATA_WIDTH = 16
 DEFAULT_FRAC_BITS = 9
@@ -303,10 +303,10 @@ def main() -> None:
 """
     (SIM_DIR / "test_config.vh").write_text(config)
 
-    # Make "mem/..." resolvable when the simulator is started in sources/sim/fcnn
+    # Make "mem/..." resolvable when the simulator is started in the simulation folder
     mem_link = SIM_DIR / "mem"
     if not mem_link.exists():
-        mem_link.symlink_to(Path("..") / ".." / "rtl" / "fcnn" / "mem")
+        mem_link.symlink_to(Path("..") / "sources" / "mem")
 
     report = {
         "topology": topology,

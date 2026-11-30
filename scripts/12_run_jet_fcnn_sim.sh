@@ -4,8 +4,8 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-RTL_DIR="$REPO_ROOT/sources/rtl/jet_fcnn"
-SIM_DIR="$REPO_ROOT/sources/sim/jet_fcnn"
+RTL_DIR="$REPO_ROOT/2-ml-rtl-exercise/2-2-jet-fcnn/sources"
+SIM_DIR="$REPO_ROOT/2-ml-rtl-exercise/2-2-jet-fcnn/sources-sim"
 
 cd "$SIM_DIR"
 

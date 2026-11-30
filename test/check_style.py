@@ -10,12 +10,15 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", "build", "artifacts", "logs", "__pycache__", ".Xil"}
+SKIP_DIRS = {".git", "build", "artifacts", "logs", "vivado", "__pycache__", ".Xil"}
 SKIP_SUFFIXES = {".jou", ".log", ".pb"}
 BUILD_SCRIPTS = {
-    "build_ml_pitaya_quantization.tcl",
-    "build_ml_pitaya_fcc.tcl",
-    "build_ml_pitaya_jet_fcc.tcl",
+    "test/build_project.tcl",
+    "1-hgq-quantization-exercise/vivado/build_ml_pitaya_quantization_project.tcl",
+    "2-ml-rtl-exercise/2-1-mnist-fcnn/vivado/build_ml_pitaya_fcc_project.tcl",
+    "2-ml-rtl-exercise/2-1-mnist-fcnn/sources/bd/fcc_block_designs.tcl",
+    "2-ml-rtl-exercise/2-2-jet-fcnn/vivado/build_ml_pitaya_jet_fcc_project.tcl",
+    "2-ml-rtl-exercise/2-2-jet-fcnn/sources/bd/jet_block_designs.tcl",
 }
 
 TCL_CHECK = """
@@ -35,15 +38,19 @@ def tracked_files() -> list[Path]:
         if not path.is_file():
             continue
         relative = path.relative_to(ROOT)
-        if any(part in SKIP_DIRS for part in relative.parts):
+        rp = relative.as_posix()
+        if any(part in SKIP_DIRS for part in relative.parts) and rp not in BUILD_SCRIPTS:
             continue
         if path.suffix.lower() in SKIP_SUFFIXES:
             continue
-        if relative.as_posix().startswith("sources/components/pitaya_hls_component/"):
+        if "components/pitaya_hls_component/pitaya_hls_component/hls/" in rp:
             continue
-        if relative.parts and relative.parts[0] == "vivado":
-            if len(relative.parts) > 1 and path.name not in BUILD_SCRIPTS:
-                continue
+        if "components/pitaya_hls_component/.cache/" in rp or "components/pitaya_hls_component/.Xil/" in rp:
+            continue
+        if "ip_repo/" in rp or rp.startswith("1-hgq-quantization-exercise/sources/ip_repo/"):
+            continue
+        if rp.startswith("scripts/models/hgq_jet_model_hls_pitaya/"):
+            continue
         result.append(path)
     return sorted(result)
 

@@ -23,7 +23,9 @@ Parameters:
     --timeout T      ap_done timeout in seconds, default 1.0
     --dry-run        prepare/print features without touching hardware
 
-Quantization metadata comes from sources/sim/<model>/export_report.json:
+Quantization metadata comes from
+2-ml-rtl-exercise/2-1-mnist-fcnn/sim/export_report.json or
+2-ml-rtl-exercise/2-2-jet-fcnn/sim/export_report.json:
 data_width and frac_bits define Q7.9 by default; jet also uses input_shifts,
 and MNIST applies /255 scaling unless --input-scale is provided.
 """
@@ -139,7 +141,9 @@ class AxiFcnn:
 
 def read_report(model):
     repo_root = Path(__file__).resolve().parent.parent
-    sim_dir = repo_root / "sources" / "sim" / ("fcnn" if model == "mnist" else "jet_fcnn")
+    sim_dir = repo_root / "2-ml-rtl-exercise" / (
+        "2-1-mnist-fcnn" if model == "mnist" else "2-2-jet-fcnn"
+    ) / "sim"
     report = json.loads((sim_dir / "export_report.json").read_text())
     return report, sim_dir
 

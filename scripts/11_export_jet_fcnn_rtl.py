@@ -42,10 +42,10 @@ METRICS_FILE = SCRIPT_DIR / "models" / "jet_fcnn_metrics.json"
 X_FILE = SCRIPT_DIR / "dataset" / "X_jets.npy"
 Y_FILE = SCRIPT_DIR / "dataset" / "y_jets.npy"
 
-RTL_DIR = REPO_ROOT / "sources" / "rtl" / "jet_fcnn"
+RTL_DIR = REPO_ROOT / "2-ml-rtl-exercise" / "2-2-jet-fcnn" / "sources"
 MEM_DIR = RTL_DIR / "mem"
 GEN_DIR = RTL_DIR / "generated"
-SIM_DIR = REPO_ROOT / "sources" / "sim" / "jet_fcnn"
+SIM_DIR = REPO_ROOT / "2-ml-rtl-exercise" / "2-2-jet-fcnn" / "sim"
 
 DEFAULT_DATA_WIDTH = 16
 DEFAULT_FRAC_BITS = 9
@@ -387,7 +387,7 @@ def main() -> None:
 
     mem_link = SIM_DIR / "mem"
     if not mem_link.exists():
-        mem_link.symlink_to(Path("..") / ".." / "rtl" / "jet_fcnn" / "mem")
+        mem_link.symlink_to(Path("..") / "sources" / "mem")
 
     report = {
         "topology": topology,
