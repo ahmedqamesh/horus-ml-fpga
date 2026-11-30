@@ -1,7 +1,7 @@
 # About The Project
 The repo includes several packages, specially made for educational purposes.
 ### Instructions:
-# Machine Learning to FPGA Acceleration (hls4ml)
+# Machine Learning to FPGA Acceleration
 > **What is this project about?**  
 > High-energy physics experiments produce vast amounts of data every second. This project demonstrates how to take a **Machine Learning model** (trained to identify subatomic particle "jets"), compress it (**Quantization-Aware Training**), convert it to hardware description code via **hls4ml**, and run ultra-fast inference on a **Red Pitaya FPGA**.
 >
@@ -91,19 +91,21 @@ source installations/python_envs/ml_fpga_env/bin/activate
 pip install -r requirements.txt
 ```
 ## Step-by-Step Execution Workflow
-Follow the numbered scripts in sequence to move from raw data to hardware inference:
 1. Step 1: Download the Data
+
 Downloads and extracts the particle jet classification dataset into scripts/dataset/.
 ```Bash
 python scripts/1_fetch_data.py
 ```
 2. Step 2: Train the Quantized Model
+
 Trains a 5-class particle classifier using Quantization-Aware Training (QAT). This compresses the model so it can fit on small FPGA chips.
 ```Bash
 python scripts/2_train_model.py
 Output: Saves `scripts/models/hgq_jet_model.keras`.
 ```
 3. Step 3: Convert Model to FPGA C++ (hls4ml)
+
 Converts the trained Keras model into high-level synthesis (HLS) C++ code and runs software C-simulation. The script uses the `Vitis` backend at 100 MHz; the retired `Vivado` backend needs `vivado_hls`, which Vivado 2025.2 no longer ships.
 ```Bash
 python scripts/3_convert_model.py
@@ -113,11 +115,13 @@ To rebuild the exported IP, open that folder in Vitis HLS (2022.2 or newer) or c
 `hls_model.build(csim=True, synth=True, export=True)` with `vitis_hls` on `PATH`.
 
 4. Step 4: Generate Hardware Test Samples
+
 Generates a small synthetic dataset (X_jets.npy and y_jets.npy) in `scripts/dataset/` for quick hardware smoke tests.
 ```Bash
 python scripts/4_data_generator.py
 ```
 5. Step 5: Vivado FPGA Synthesis & Bitstream Generation
+
 Once the HLS code is exported, build the complete hardware platform using AMD Vivado:
 ```Bash
 #1. Source Vivado tools environment (adjust path as needed)
@@ -127,11 +131,9 @@ source /opt/Xilinx/Vivado/2025.2/settings64.sh
 bash test/build.sh quantization
 bash test/bitstream.sh quantization
 ```
-The project creation TCL lives in the exercise's `vivado/` directory; the shared
-build TCL is `test/build_project.tcl`. The Part 1 block design runs the HLS IP
-and all AXI GPIO registers from a 100 MHz `FCLK_CLK0`.
 
 6. Step 6: Configure your FPGA and Run Inference on the Red Pitaya
+
 Copy the generated bitstream, X_jets.npy, and 5_Jet_scanner.py to your Red Pitaya board over SSH/SCP, then run:
 ```Bash
 #To Access the Pitaya
@@ -201,9 +203,6 @@ bash test/simulate.sh axi-glue-2-2
 # Expected: "SIMULATION_PASS axi-glue-2-1" and "SIMULATION_PASS axi-glue-2-2"
 ```
 
-Reference results: float test accuracy `75.03 %`, Q7.9 test accuracy `75.06 %`,
-20/20 bit-exact samples, and 361 clocks end-to-end (3.61 µs at 100 MHz).
-
 ### Building the Projects
 
 ```bash
@@ -217,9 +216,6 @@ bash test/bitstream.sh 2-1-mnist-fcnn
 bash test/bitstream.sh 2-2-jet-fcnn
 ```
 
-Project creation scripts are `vivado/build_ml_pitaya_*_project.tcl` inside each
-exercise. Synthesis, implementation, and bitstream generation use the shared
-`test/build_project.tcl` driver.
 ### PS AXI Register Map
 
 Both block designs use the same base address `0x40000000` and a 64 KiB window
